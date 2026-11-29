@@ -22,6 +22,8 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger,
+            "io.github.simonchung.thoughts_aloud/gemini-settings").setMethodCallHandler(GeminiSettingsStore(this))
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger,
             "io.github.simonchung.thoughts_aloud/voice").setMethodCallHandler { call, result ->
             val path = call.argument<String>("path")
             try {

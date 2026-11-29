@@ -8,6 +8,7 @@ import 'card_store.dart';
 import 'l10n/l10n.dart';
 import 'detail_page.dart';
 import 'studio_page.dart';
+import 'settings_page.dart';
 
 class LibraryPage extends StatefulWidget {
   const LibraryPage({super.key, this.store});
@@ -81,35 +82,38 @@ class _LibraryPageState extends State<LibraryPage> {
             padding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
             child: Row(
               children: [
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: pine,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: SizedBox(
-                    width: 39,
-                    height: 39,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [8.0, 17.0, 25.0, 14.0, 8.0]
-                          .map(
-                            (h) => Container(
-                              margin: const EdgeInsets.symmetric(
-                                horizontal: 1.25,
+                if (MediaQuery.sizeOf(context).width >= 400 ||
+                    MediaQuery.textScalerOf(context).scale(26) <= 34) ...[
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: pine,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: SizedBox(
+                      width: 39,
+                      height: 39,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [8.0, 17.0, 25.0, 14.0, 8.0]
+                            .map(
+                              (h) => Container(
+                                margin: const EdgeInsets.symmetric(
+                                  horizontal: 1.25,
+                                ),
+                                width: 3,
+                                height: h,
+                                decoration: BoxDecoration(
+                                  color: lime,
+                                  borderRadius: BorderRadius.circular(2),
+                                ),
                               ),
-                              width: 3,
-                              height: h,
-                              decoration: BoxDecoration(
-                                color: lime,
-                                borderRadius: BorderRadius.circular(2),
-                              ),
-                            ),
-                          )
-                          .toList(),
+                            )
+                            .toList(),
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 10),
+                  const SizedBox(width: 10),
+                ],
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -126,6 +130,15 @@ class _LibraryPageState extends State<LibraryPage> {
                           ),
                         ),
                     ],
+                  ),
+                ),
+                IconButton(
+                  tooltip: context.l10n.settings,
+                  icon: const Icon(Icons.settings_outlined),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const SettingsPage(),
+                    ),
                   ),
                 ),
                 IconButton(

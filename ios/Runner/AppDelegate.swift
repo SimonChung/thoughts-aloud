@@ -13,6 +13,7 @@ import UIKit
   }
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
+    GeminiSettingsStore.register(messenger: engineBridge.applicationRegistrar.messenger())
     voice = VoiceMedia(messenger: engineBridge.applicationRegistrar.messenger())
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
   }

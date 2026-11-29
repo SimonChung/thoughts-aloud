@@ -1,9 +1,12 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:thoughts_aloud/l10n/l10n.dart';
 import 'package:thoughts_aloud/main.dart';
+import 'package:thoughts_aloud/gemini_api.dart';
+import 'package:thoughts_aloud/gemini_settings.dart';
 import 'package:thoughts_aloud/cards.dart';
 import 'package:thoughts_aloud/card_store.dart';
 import 'package:thoughts_aloud/voice_media.dart';
@@ -69,6 +72,8 @@ Future<void> launch(
   bool micAllowed = true,
   Completer<String?>? setup,
   List<String?>? recordingLocales,
+  GeminiApi geminiApi = const GeminiApi(),
+  Future<String> Function(String)? suggestTitle,
   String recognized = '在窗邊聽見旋律。',
   List<String>? calls,
   MemoryStore? store,
@@ -94,6 +99,10 @@ Future<void> launch(
   ) async {
     calls?.add(call.method);
     switch (call.method) {
+      case 'suggestCardTitle':
+        return suggestTitle!(call.arguments['transcript'] as String);
+      case 'cancelCardTitle':
+        return null;
       case 'access':
         return micAllowed;
       case 'prepareSpeech':
@@ -136,7 +145,9 @@ Future<void> launch(
       'transcribing': recognized.isNotEmpty && start != null,
     };
   });
-  await tester.pumpWidget(ThoughtsAloudApp(store: store ?? MemoryStore()));
+  await tester.pumpWidget(
+    ThoughtsAloudApp(store: store ?? MemoryStore(), geminiApi: geminiApi),
+  );
   await tester.pumpAndSettle();
 }
 
@@ -147,7 +158,160 @@ Future<void> tap(WidgetTester tester, Finder target) async {
   await tester.pumpAndSettle();
 }
 
+class FakeGemini extends GeminiApi {
+  final requests = <({String key, String model, String text})>[];
+  Completer<String>? pending;
+  GeminiFailure? failure;
+
+  @override
+  Future<List<String>> models(String key) async => [
+    defaultGeminiModel,
+    'gemini-test-model',
+  ];
+
+  @override
+  Future<String> title(String key, String model, String transcript) async {
+    requests.add((key: key, model: model, text: transcript));
+    if (failure case final error?) throw error;
+    return pending?.future ?? Future.value('下週再評估');
+  }
+}
+
 void main() {
+  testWidgets(
+    '設定個人金鑰與模型，僅在手動要求時送出最新逐字稿，採用後儲存',
+    (tester) async {
+      String? persisted;
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        geminiStorage,
+        (call) async {
+          switch (call.method) {
+            case 'read':
+              return persisted;
+            case 'write':
+              persisted = call.arguments as String;
+            case 'remove':
+              persisted = null;
+          }
+          return null;
+        },
+      );
+      final api = FakeGemini();
+      final store = MemoryStore();
+      await store.save(
+        VoiceDraft('one', '/original.wav'),
+        (title: '舊標題', transcript: '週五上線'),
+        DateTime(2026),
+        10,
+      );
+      await launch(tester, store: store, geminiApi: api);
+      await tap(tester, find.byTooltip('設定'));
+      expect(
+        tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
+        isFalse,
+      );
+      await tap(tester, find.text('啟用 Gemini'));
+      await tester.enterText(find.byType(TextField), 'test-only-key');
+      await tap(tester, find.text('載入模型清單'));
+      await tap(tester, find.byType(DropdownButton<String>));
+      await tap(tester, find.text('gemini-test-model').last);
+      await tap(tester, find.text('測試連線'));
+      expect(api.requests.single, (
+        key: 'test-only-key',
+        model: 'gemini-test-model',
+        text: geminiConnectionSample,
+      ));
+      await tap(tester, find.text('儲存變更'));
+      expect(jsonDecode(persisted!)['enabled'], true);
+
+      // Start with a fresh settings controller backed by the same stored values.
+      await tester.pumpWidget(const SizedBox());
+      await launch(tester, store: store, geminiApi: api);
+      await tap(tester, find.byTooltip('設定'));
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).controller!.text,
+        isEmpty,
+      );
+      expect(find.text('gemini-test-model'), findsOneWidget);
+      await tap(tester, find.byTooltip('返回'));
+      await tap(tester, find.text('舊標題'));
+      await tap(tester, find.byTooltip('編輯卡片'));
+      final fields = find.byType(TextFormField);
+      await tester.enterText(fields.last, '已改為下週一再評估。');
+      expect(api.requests.length, 1);
+      api.pending = Completer<String>();
+      await tap(tester, find.text('用 Gemini 建議標題'));
+      expect(api.requests.last.text, '已改為下週一再評估。');
+      await tester.enterText(fields.last, '更正，下週三再評估。');
+      api.pending!.complete('過時的建議');
+      api.pending = null;
+      await tester.pumpAndSettle();
+      expect(find.textContaining('過時的建議'), findsNothing);
+      api.failure = GeminiFailure.quota;
+      await tap(tester, find.text('用 Gemini 建議標題'));
+      expect(find.textContaining('已達 Gemini 配額'), findsOneWidget);
+      api.failure = null;
+      await tap(tester, find.text('用 Gemini 建議標題'));
+      expect(api.requests.last, (
+        key: 'test-only-key',
+        model: 'gemini-test-model',
+        text: '更正，下週三再評估。',
+      ));
+      expect(
+        tester.widget<TextFormField>(fields.first).controller!.text,
+        '舊標題',
+      );
+      expect(store.cards.single.content.title, '舊標題');
+      await tap(tester, find.text('採用「下週再評估」'));
+      await tap(tester, find.text('儲存變更'));
+      expect(store.cards.single.content.title, '下週再評估');
+      await tap(tester, find.byTooltip('返回'));
+      await tap(tester, find.byTooltip('設定'));
+      await tap(tester, find.text('移除已儲存的金鑰'));
+      expect(persisted, isNull);
+      expect(
+        tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
+        isFalse,
+      );
+    },
+    variant: TargetPlatformVariant({
+      TargetPlatform.android,
+      TargetPlatform.iOS,
+    }),
+  );
+
+  testWidgets('iOS 完稿後建議標題，採用前可編輯，舊稿的建議會失效', (tester) async {
+    final requests = <String>[];
+    final first = Completer<String>();
+    final store = MemoryStore();
+    await launch(
+      tester,
+      store: store,
+      suggestTitle: (text) {
+        requests.add(text);
+        return requests.length == 1 ? first.future : Future.value('下週一再評估');
+      },
+    );
+    await tap(tester, find.text('開始錄音'));
+    await tester.pump(const Duration(seconds: 2));
+    await tap(tester, find.text('完成錄音'));
+    expect(requests, ['在窗邊聽見旋律。']);
+    final fields = find.byType(TextFormField);
+    await tester.enterText(fields.last, '原訂週五上線，最後取消，下週一再評估。');
+    first.complete('窗邊的旋律');
+    await tester.pumpAndSettle();
+    expect(find.text('採用「窗邊的旋律」'), findsNothing);
+    await tap(tester, find.text('用 Apple 本機模型建議標題'));
+    expect(requests.last, '原訂週五上線，最後取消，下週一再評估。');
+    expect(
+      tester.widget<TextFormField>(fields.first).controller!.text,
+      '在窗邊聽見旋律。',
+    );
+    await tap(tester, find.text('採用「下週一再評估」'));
+    await tap(tester, find.text('儲存卡片'));
+    expect(store.cards.single.content.title, '下週一再評估');
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
   testWidgets('編輯已收藏的錄音卡可以取消、驗證標題、重試並依新逐字稿搜尋', (tester) async {
     final store = MemoryStore();
     final calls = <String>[];

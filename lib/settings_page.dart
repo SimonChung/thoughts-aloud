@@ -1,0 +1,235 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'appearance.dart';
+import 'gemini_api.dart';
+import 'gemini_settings.dart';
+import 'l10n/l10n.dart';
+
+class SettingsPage extends StatefulWidget {
+  const SettingsPage({super.key});
+
+  @override
+  State<SettingsPage> createState() => _SettingsPageState();
+}
+
+class _SettingsPageState extends State<SettingsPage> {
+  final keyField = TextEditingController();
+  String model = defaultGeminiModel;
+  List<String> models = [defaultGeminiModel];
+  bool enabled = false, initialized = false, busy = false;
+  String? status;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final controller = GeminiScope.of(context);
+    if (controller.ready && !controller.storageFailed && !initialized) {
+      final saved = controller.settings;
+      model = saved.model;
+      models = {defaultGeminiModel, model}.toList();
+      enabled = saved.enabled;
+      initialized = true;
+    }
+  }
+
+  @override
+  void dispose() {
+    keyField.dispose();
+    super.dispose();
+  }
+
+  String keyFor(GeminiController controller) {
+    final input = keyField.text.trim();
+    return input.isEmpty ? controller.settings.key : input;
+  }
+
+  Future<void> run(Future<void> Function(GeminiController) action) async {
+    if (busy) return;
+    final controller = GeminiScope.of(context);
+    setState(() {
+      busy = true;
+      status = null;
+    });
+    try {
+      await action(controller);
+    } on GeminiFailure catch (e) {
+      if (mounted) status = geminiErrorMessage(context, e);
+    } catch (_) {
+      if (mounted) status = context.l10n.geminiStorageError;
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  Future<void> loadModels(GeminiController controller) async {
+    final ids = await controller.api.models(keyFor(controller));
+    if (!mounted) return;
+    models = {model, ...ids}.toList();
+    status = context.l10n.geminiModelsLoaded;
+  }
+
+  Future<void> test(GeminiController controller) async {
+    await controller.api.title(
+      keyFor(controller),
+      model,
+      geminiConnectionSample,
+    );
+    if (mounted) status = context.l10n.geminiTestOk;
+  }
+
+  Future<void> save(GeminiController controller) async {
+    final key = keyFor(controller);
+    if (enabled && key.isEmpty) throw GeminiFailure.key;
+    await controller.save(
+      GeminiSettings(key: key, model: model, enabled: enabled),
+    );
+    if (mounted && ModalRoute.of(context)?.isCurrent == true) {
+      Navigator.of(context).pop();
+    }
+  }
+
+  Future<void> remove(GeminiController controller) async {
+    await controller.remove();
+    if (!mounted) return;
+    keyField.clear();
+    model = defaultGeminiModel;
+    models = [model];
+    enabled = false;
+    status = context.l10n.geminiRemoved;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = GeminiScope.of(context);
+    final s = context.l10n;
+    final hasKey = controller.settings.key.isNotEmpty;
+    final canRequest = !busy && keyFor(controller).isNotEmpty;
+    return Scaffold(
+      body: PageBody(
+        child: Column(
+          children: [
+            PageBar(s.settings, onBack: () => Navigator.pop(context)),
+            Expanded(
+              child: !controller.ready
+                  ? const Center(child: CircularProgressIndicator())
+                  : controller.storageFailed
+                  ? ListView(
+                      padding: const EdgeInsets.all(24),
+                      children: [
+                        Text(s.geminiStorageError),
+                        TextButton(
+                          onPressed: busy ? null : () => run((c) => c.load()),
+                          child: Text(s.retry),
+                        ),
+                        TextButton(
+                          onPressed: busy ? null : () => run(remove),
+                          child: Text(s.geminiRemove),
+                        ),
+                      ],
+                    )
+                  : PageSections(
+                      leading: [
+                        Text(s.geminiTitleSettings, style: heading(28)),
+                        SwitchListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(s.geminiEnable),
+                          value: enabled,
+                          onChanged: busy
+                              ? null
+                              : (v) => setState(() {
+                                  enabled = v;
+                                  status = null;
+                                }),
+                        ),
+                        Text(s.geminiPrivacy, style: prose),
+                        const SizedBox(height: 12),
+                        Text(s.geminiDataUse, style: smallText),
+                      ],
+                      trailing: [
+                        TextField(
+                          controller: keyField,
+                          obscureText: true,
+                          enabled: !busy,
+                          enableSuggestions: false,
+                          autocorrect: false,
+                          enableIMEPersonalizedLearning: false,
+                          keyboardType: TextInputType.visiblePassword,
+                          decoration: InputDecoration(
+                            labelText: s.geminiApiKey,
+                            helperText: hasKey ? s.geminiKeySaved : null,
+                            helperMaxLines: 3,
+                            border: const OutlineInputBorder(),
+                          ),
+                          onChanged: (_) => setState(() => status = null),
+                        ),
+                        if (hasKey)
+                          Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: TextButton(
+                              onPressed: busy ? null : () => run(remove),
+                              child: Text(s.geminiRemove),
+                            ),
+                          ),
+                        const SizedBox(height: 16),
+                        InputDecorator(
+                          decoration: InputDecoration(
+                            labelText: s.geminiModel,
+                            border: const OutlineInputBorder(),
+                          ),
+                          child: DropdownButtonHideUnderline(
+                            child: DropdownButton<String>(
+                              isExpanded: true,
+                              value: model,
+                              items: [
+                                for (final id in models)
+                                  DropdownMenuItem(
+                                    value: id,
+                                    child: Text(
+                                      id,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                              ],
+                              onChanged: busy
+                                  ? null
+                                  : (id) => setState(() {
+                                      model = id!;
+                                      status = null;
+                                    }),
+                            ),
+                          ),
+                        ),
+                        Wrap(
+                          children: [
+                            TextButton(
+                              onPressed: canRequest
+                                  ? () => run(loadModels)
+                                  : null,
+                              child: Text(s.geminiLoadModels),
+                            ),
+                            TextButton(
+                              onPressed: canRequest ? () => run(test) : null,
+                              child: Text(s.geminiTest),
+                            ),
+                          ],
+                        ),
+                        if (busy) const LinearProgressIndicator(),
+                        if (status case final message?)
+                          Semantics(
+                            liveRegion: true,
+                            child: Text(message, style: prose),
+                          ),
+                        const SizedBox(height: 16),
+                        FilledButton(
+                          onPressed: busy ? null : () => run(save),
+                          child: Text(s.saveChanges),
+                        ),
+                      ],
+                    ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

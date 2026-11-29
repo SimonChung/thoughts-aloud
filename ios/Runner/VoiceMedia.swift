@@ -22,6 +22,7 @@ final class VoiceMedia: NSObject, AVAudioPlayerDelegate {
   private var player: AVAudioPlayer?
   private var playerCompleted = false
   private var playerPath: String?
+  private var titleTask: Task<Void, Never>?
   private var channel: FlutterMethodChannel
   private var interruption: NSObjectProtocol?
   private var background: NSObjectProtocol?
@@ -41,6 +42,7 @@ final class VoiceMedia: NSObject, AVAudioPlayerDelegate {
   }
 
   deinit {
+    titleTask?.cancel()
     if let interruption { NotificationCenter.default.removeObserver(interruption) }
     if let background { NotificationCenter.default.removeObserver(background) }
   }
@@ -51,6 +53,25 @@ final class VoiceMedia: NSObject, AVAudioPlayerDelegate {
     let locale = args["locale"] as? String ?? Locale.current.identifier
     do {
       switch call.method {
+      case "cancelCardTitle":
+        titleTask?.cancel()
+        result(nil)
+      case "suggestCardTitle":
+        guard #available(iOS 26, *), CardTitleModel.available else {
+          result(FlutterError(code: "modelUnavailable", message: nil, details: nil))
+          return
+        }
+        let text = (args["transcript"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { result(nil); return }
+        titleTask?.cancel()
+        titleTask = Task { @MainActor in
+          do {
+            let suggestion = try await CardTitleModel.suggest(from: text)
+            result(suggestion)
+          } catch {
+            result(FlutterError(code: "titleFailed", message: nil, details: nil))
+          }
+        }
       case "library":
         var root = try files.url(for: .applicationSupportDirectory, in: .userDomainMask,
           appropriateFor: nil, create: true).appendingPathComponent("voice-cards")

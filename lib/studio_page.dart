@@ -490,6 +490,7 @@ class _StudioPageState extends State<StudioPage> with WidgetsBindingObserver {
                       saveLabel: context.l10n.saveCard,
                       busy: busy,
                       onSave: save,
+                      suggestOnOpen: true,
                       onTranscriptChanged: (_) => editedTranscript = true,
                     )
                   : monitor(),
