@@ -19,6 +19,7 @@ enum Topic {
 }
 
 typedef CardText = ({String title, String transcript});
+typedef CardTextChanges = ({String? title, String? transcript});
 
 sealed class VoiceCard {
   const VoiceCard(
@@ -35,6 +36,7 @@ sealed class VoiceCard {
   final Cover cover;
 
   CardText text(AppLocalizations strings);
+  VoiceCard withChanges(CardTextChanges changes);
 }
 
 class RecordedCard extends VoiceCard {
@@ -51,26 +53,60 @@ class RecordedCard extends VoiceCard {
 
   @override
   CardText text(AppLocalizations strings) => content;
+
+  @override
+  RecordedCard withChanges(CardTextChanges changes) => RecordedCard(
+    id,
+    (
+      title: changes.title ?? content.title,
+      transcript: changes.transcript ?? content.transcript,
+    ),
+    createdAt,
+    seconds,
+    audioPath,
+  );
 }
 
-class _SampleCard extends VoiceCard {
-  const _SampleCard(
+class SampleCard extends VoiceCard {
+  const SampleCard(
     super.id,
     this.translation,
     super.createdAt,
     super.seconds,
     super.topic,
-    super.cover,
-  );
+    super.cover, {
+    this.edits = (title: null, transcript: null),
+  });
   final CardText Function(AppLocalizations) translation;
+  final CardTextChanges edits;
 
   @override
-  CardText text(AppLocalizations strings) => translation(strings);
+  CardText text(AppLocalizations strings) {
+    final original = translation(strings);
+    return (
+      title: edits.title ?? original.title,
+      transcript: edits.transcript ?? original.transcript,
+    );
+  }
+
+  @override
+  SampleCard withChanges(CardTextChanges changes) => SampleCard(
+    id,
+    translation,
+    createdAt,
+    seconds,
+    topic,
+    cover,
+    edits: (
+      title: changes.title ?? edits.title,
+      transcript: changes.transcript ?? edits.transcript,
+    ),
+  );
 }
 
 class CardLibrary extends ChangeNotifier {
-  static final _samples = <VoiceCard>[
-    _SampleCard(
+  static final _samples = <SampleCard>[
+    SampleCard(
       'sample-walk',
       (s) => (title: s.walkTitle, transcript: s.walkText),
       DateTime(2026, 11, 26, 9, 12),
@@ -78,7 +114,7 @@ class CardLibrary extends ChangeNotifier {
       Topic.life,
       Cover.sunset,
     ),
-    _SampleCard(
+    SampleCard(
       'sample-ideas',
       (s) => (title: s.ideasTitle, transcript: s.ideasText),
       DateTime(2026, 11, 25, 17, 35),
@@ -86,7 +122,7 @@ class CardLibrary extends ChangeNotifier {
       Topic.ideas,
       Cover.ripple,
     ),
-    _SampleCard(
+    SampleCard(
       'sample-meeting',
       (s) => (title: s.meetingTitle, transcript: s.meetingText),
       DateTime(2026, 11, 24, 13, 40),
@@ -94,7 +130,7 @@ class CardLibrary extends ChangeNotifier {
       Topic.work,
       Cover.steps,
     ),
-    _SampleCard(
+    SampleCard(
       'sample-morning',
       (s) => (title: s.morningTitle, transcript: s.morningText),
       DateTime(2026, 11, 23, 7, 48),
@@ -115,9 +151,11 @@ class CardLibrary extends ChangeNotifier {
     _cards
       ..clear()
       ..addAll(data.cards)
-      ..addAll(
-        _samples.where((card) => !data.deletedSamples.contains(card.id)),
-      );
+      ..addAll([
+        for (final card in _samples)
+          if (!data.deletedSamples.contains(card.id))
+            card.withChanges(data.sampleEdits[card.id] ?? card.edits),
+      ]);
     _bookmarks.clear();
     _bookmarks.add('sample-ideas');
     for (final entry in data.bookmarks.entries) {
@@ -131,6 +169,8 @@ class CardLibrary extends ChangeNotifier {
   }
 
   int get count => _cards.length;
+  VoiceCard? cardById(String id) =>
+      _cards.where((card) => card.id == id).firstOrNull;
   bool isSaved(VoiceCard card) => _bookmarks.contains(card.id);
   bool saving(VoiceCard card) => _saving.contains(card.id);
 
@@ -153,11 +193,11 @@ class CardLibrary extends ChangeNotifier {
   }
 
   Iterable<VoiceCard> related(VoiceCard card) => _cards
-      .where((other) => other != card && other.topic == card.topic)
+      .where((other) => other.id != card.id && other.topic == card.topic)
       .take(2);
 
   Future<void> toggleBookmark(VoiceCard card) async {
-    if (!_cards.contains(card) || !_saving.add(card.id)) return;
+    if (cardById(card.id) == null || !_saving.add(card.id)) return;
     final saved = !isSaved(card);
     notifyListeners();
     try {
@@ -178,8 +218,23 @@ class CardLibrary extends ChangeNotifier {
     notifyListeners();
     try {
       await store.delete(card);
-      _cards.remove(card);
+      _cards.removeWhere((other) => other.id == card.id);
       _bookmarks.remove(card.id);
+    } finally {
+      _saving.remove(card.id);
+      notifyListeners();
+    }
+  }
+
+  Future<void> updateText(VoiceCard card, CardTextChanges changes) async {
+    if (!_cards.contains(card) || !_saving.add(card.id)) {
+      throw StateError('Card is no longer available for editing');
+    }
+    notifyListeners();
+    try {
+      final updated = card.withChanges(changes);
+      await store.updateText(updated);
+      _cards[_cards.indexOf(card)] = updated;
     } finally {
       _saving.remove(card.id);
       notifyListeners();

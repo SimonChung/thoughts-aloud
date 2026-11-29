@@ -12,11 +12,28 @@ class MemoryStore extends CardStore {
   final cards = <RecordedCard>[];
   final bookmarks = <String, bool>{};
   final deletedSamples = <String>{};
+  final sampleEdits = <String, CardTextChanges>{};
+  bool failUpdate = false;
   bool failDelete = false;
 
   @override
-  Future<LibraryContents> load() async =>
-      (cards: cards, bookmarks: bookmarks, deletedSamples: deletedSamples);
+  Future<LibraryContents> load() async => (
+    cards: cards,
+    bookmarks: bookmarks,
+    deletedSamples: deletedSamples,
+    sampleEdits: sampleEdits,
+  );
+
+  @override
+  Future<void> updateText(VoiceCard card) async {
+    if (failUpdate) throw StateError('Storage unavailable');
+    switch (card) {
+      case RecordedCard():
+        cards[cards.indexWhere((other) => other.id == card.id)] = card;
+      case SampleCard():
+        sampleEdits[card.id] = card.edits;
+    }
+  }
 
   @override
   Future<void> delete(VoiceCard card) async {
@@ -131,6 +148,56 @@ Future<void> tap(WidgetTester tester, Finder target) async {
 }
 
 void main() {
+  testWidgets('編輯已收藏的錄音卡可以取消、驗證標題、重試並依新逐字稿搜尋', (tester) async {
+    final store = MemoryStore();
+    final calls = <String>[];
+    await store.save(
+      VoiceDraft('recorded', '/recorded/voice.wav'),
+      (title: '修改前', transcript: '舊逐字稿'),
+      DateTime(2026),
+      12,
+    );
+    await store.bookmark('recorded', true);
+    await launch(tester, store: store, calls: calls);
+    await tap(tester, find.widgetWithText(ChoiceChip, '收藏'));
+    await tap(tester, find.text('修改前'));
+    await tap(tester, find.byTooltip('播放錄音'));
+    await tap(tester, find.byTooltip('編輯卡片'));
+    final fields = find.byType(TextFormField);
+    expect(tester.widget<TextFormField>(fields.first).controller!.text, '修改前');
+    expect(tester.widget<TextFormField>(fields.last).controller!.text, '舊逐字稿');
+    await tester.enterText(fields.first, '放棄的修改');
+    await tap(tester, find.byTooltip('返回'));
+    expect(find.text('修改前'), findsOneWidget);
+    await tap(tester, find.byTooltip('編輯卡片'));
+    await tester.enterText(fields.first, ' ');
+    await tap(tester, find.text('儲存變更'));
+    expect(find.text('請填寫卡片標題。'), findsOneWidget);
+    await tester.enterText(fields.first, '修改後');
+    await tester.enterText(fields.last, '新的關鍵字');
+    store.failUpdate = true;
+    await tap(tester, find.text('儲存變更'));
+    expect(find.text('未能儲存變更，請再試一次。'), findsOneWidget);
+    expect(store.cards.single.content.title, '修改前');
+    store.failUpdate = false;
+    await tap(tester, find.text('儲存變更'));
+    expect(find.text('修改後'), findsOneWidget);
+    expect(find.text('新的關鍵字'), findsOneWidget);
+    expect(find.byTooltip('播放錄音'), findsOneWidget);
+    expect(find.byTooltip('取消收藏'), findsOneWidget);
+    expect(calls, containsAllInOrder(['play', 'stopPlayer']));
+    expect(calls, isNot(contains('start')));
+    await tap(tester, find.byTooltip('返回'));
+    await tap(tester, find.byTooltip('搜尋卡片'));
+    await tester.enterText(find.byType(TextField), '舊逐字稿');
+    await tester.pumpAndSettle();
+    expect(find.text('修改後'), findsNothing);
+    await tester.enterText(find.byType(TextField), '新的關鍵字');
+    await tester.pumpAndSettle();
+    expect(find.text('修改後'), findsOneWidget);
+    expect(find.text('5 張卡片'), findsOneWidget);
+  });
+
   testWidgets('刪除播放中的錄音卡可以取消、失敗可重試，成功後更新收藏與搜尋', (tester) async {
     final store = MemoryStore();
     final calls = <String>[];

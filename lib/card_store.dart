@@ -8,6 +8,7 @@ typedef LibraryContents = ({
   List<RecordedCard> cards,
   Map<String, bool> bookmarks,
   Set<String> deletedSamples,
+  Map<String, CardTextChanges> sampleEdits,
 });
 
 class CardStore {
@@ -23,18 +24,27 @@ class CardStore {
     final cards = <RecordedCard>[];
     final bookmarks = <String, bool>{};
     final deletedSamples = <String>{};
+    final sampleEdits = <String, CardTextChanges>{};
+    final edits = Directory('${directory.path}/sample-edits');
     final deleted = Directory('${directory.path}/deleted');
     final marks = Directory('${directory.path}/bookmarks');
     if (await deleted.exists()) {
       await for (final entry in deleted.list(followLinks: false)) {
         final id = entry.uri.pathSegments.where((s) => s.isNotEmpty).last;
         if (entry is File) deletedSamples.add(id);
-        await _cleanDeleted(entry, File('${marks.path}/$id'));
+        await _cleanDeleted(
+          entry,
+          File('${marks.path}/$id'),
+          File('${edits.path}/$id'),
+        );
       }
     }
     await for (final entry in directory.list(followLinks: false)) {
       final id = entry.uri.pathSegments.where((s) => s.isNotEmpty).last;
-      if (entry is Directory && id != 'bookmarks' && id != 'deleted') {
+      if (entry is Directory &&
+          id != 'bookmarks' &&
+          id != 'deleted' &&
+          id != 'sample-edits') {
         final json = jsonDecode(
           await File('${entry.path}/card.json').readAsString(),
         );
@@ -49,6 +59,18 @@ class CardStore {
         );
       }
     }
+    if (await edits.exists()) {
+      await for (final entry in edits.list(followLinks: false)) {
+        if (entry is! File) continue;
+        final id = entry.uri.pathSegments.last;
+        if (deletedSamples.contains(id)) continue;
+        final json = jsonDecode(await entry.readAsString());
+        sampleEdits[id] = (
+          title: json['title'],
+          transcript: json['transcript'],
+        );
+      }
+    }
     if (await marks.exists()) {
       await for (final entry in marks.list(followLinks: false)) {
         if (entry is File && !entry.path.endsWith('.tmp')) {
@@ -58,7 +80,12 @@ class CardStore {
       }
     }
     cards.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-    return (cards: cards, bookmarks: bookmarks, deletedSamples: deletedSamples);
+    return (
+      cards: cards,
+      bookmarks: bookmarks,
+      deletedSamples: deletedSamples,
+      sampleEdits: sampleEdits,
+    );
   }
 
   Future<void> delete(VoiceCard card) async {
@@ -70,12 +97,21 @@ class CardStore {
     final entry = card is RecordedCard
         ? await Directory('${directory.path}/${card.id}').rename(path)
         : await File(path).create();
-    await _cleanDeleted(entry, File('${directory.path}/bookmarks/${card.id}'));
+    await _cleanDeleted(
+      entry,
+      File('${directory.path}/bookmarks/${card.id}'),
+      File('${directory.path}/sample-edits/${card.id}'),
+    );
   }
 
-  Future<void> _cleanDeleted(FileSystemEntity entry, File bookmark) async {
+  Future<void> _cleanDeleted(
+    FileSystemEntity entry,
+    File bookmark,
+    File sampleEdit,
+  ) async {
     try {
       if (await bookmark.exists()) await bookmark.delete();
+      if (entry is File && await sampleEdit.exists()) await sampleEdit.delete();
       if (entry is Directory) await entry.delete(recursive: true);
     } on FileSystemException {
       // The card is already out of the library. Retry cleanup on next load.
@@ -116,16 +152,46 @@ class CardStore {
     );
   }
 
+  Future<void> updateText(VoiceCard card) async {
+    final directory = await root;
+    switch (card) {
+      case RecordedCard():
+        final file = File('${directory.path}/${card.id}/card.json');
+        final metadata =
+            jsonDecode(await file.readAsString()) as Map<String, dynamic>;
+        metadata['title'] = card.content.title;
+        metadata['transcript'] = card.content.transcript;
+        await _replaceFile(file, jsonEncode(metadata));
+      case SampleCard():
+        final dir = await Directory('${directory.path}/sample-edits').create();
+        await _replaceFile(
+          File('${dir.path}/${card.id}'),
+          jsonEncode({
+            'title': card.edits.title,
+            'transcript': card.edits.transcript,
+          }),
+        );
+    }
+  }
+
   Future<void> bookmark(String id, bool saved) async {
     final dir = await Directory('${(await root).path}/bookmarks')
         .create(recursive: true);
-    final staging = await dir.createTemp('.bookmark-');
+    await _replaceFile(File('${dir.path}/$id'), saved ? '1' : '0');
+  }
+
+  Future<void> _replaceFile(File file, String contents) async {
+    final staging = await file.parent.createTemp('.write-');
     try {
       final tmp = await File('${staging.path}/value')
-          .writeAsString(saved ? '1' : '0', flush: true);
-      await tmp.rename('${dir.path}/$id');
+          .writeAsString(contents, flush: true);
+      await tmp.rename(file.path);
     } finally {
-      await staging.delete(recursive: true);
+      try {
+        await staging.delete(recursive: true);
+      } on FileSystemException {
+        // Readers ignore staging directories after a committed write.
+      }
     }
   }
 }

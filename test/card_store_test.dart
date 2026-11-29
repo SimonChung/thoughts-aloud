@@ -4,9 +4,62 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:thoughts_aloud/card_store.dart';
 import 'package:thoughts_aloud/cards.dart';
 import 'package:thoughts_aloud/l10n/generated/app_localizations_en.dart';
+import 'package:thoughts_aloud/l10n/generated/app_localizations_zh.dart';
 import 'package:thoughts_aloud/voice_media.dart';
 
 void main() {
+  test('編輯舊版錄音卡後重開仍保留音檔、排序與收藏，可以清空逐字稿', () async {
+    final root = await Directory.systemTemp.createTemp();
+    addTearDown(() => root.delete(recursive: true));
+    for (final id in ['older', 'newer']) {
+      final dir = await Directory('${root.path}/$id').create();
+      await File('${dir.path}/voice.wav').writeAsBytes([1, 2, 3]);
+      final day = id == 'older' ? '25' : '26';
+      await File('${dir.path}/card.json').writeAsString(
+        '{"title":"$id","transcript":"原文","createdAt":"2026-11-${day}T00:00:00Z","seconds":7,"audio":"voice.wav"}',
+      );
+    }
+    final store = CardStore(directory: root);
+    final library = CardLibrary(store);
+    await library.load();
+    final card = library.cardById('older')!;
+    await library.toggleBookmark(card);
+    await library.updateText(card, (title: '新版標題', transcript: ''));
+    final data = await CardStore(directory: root).load();
+    expect(data.cards.map((c) => c.id), ['newer', 'older']);
+    final edited = data.cards.last;
+    expect(edited.content, (title: '新版標題', transcript: ''));
+    expect(edited.createdAt.toUtc(), DateTime.utc(2026, 11, 25));
+    expect(edited.seconds, 7);
+    expect(edited.audioPath, '${root.path}/older/voice.wav');
+    expect(await File(edited.audioPath).readAsBytes(), [1, 2, 3]);
+    expect(data.bookmarks, {'older': true});
+  });
+
+  test('範例卡片只保留改寫的欄位，重開與切換語言仍正確，刪除會清除修改', () async {
+    final root = await Directory.systemTemp.createTemp();
+    addTearDown(() => root.delete(recursive: true));
+    final store = CardStore(directory: root);
+    final library = CardLibrary(store);
+    await library.load();
+    await library.updateText(library.cardById('sample-ideas')!, (
+      title: '我的標題',
+      transcript: null,
+    ));
+    final reopened = CardLibrary(CardStore(directory: root));
+    await reopened.load();
+    final edited = reopened.cardById('sample-ideas')!;
+    final en = AppLocalizationsEn();
+    final zh = AppLocalizationsZh();
+    expect(edited.text(en), (title: '我的標題', transcript: en.ideasText));
+    expect(edited.text(zh), (title: '我的標題', transcript: zh.ideasText));
+    expect(reopened.isSaved(edited), isTrue);
+    await reopened.delete(edited);
+    expect((await store.load()).sampleEdits, isEmpty);
+    await library.load();
+    expect(library.cardById('sample-ideas'), isNull);
+  });
+
   test('重新開啟卡片匣保留錄音、原文、排序與收藏；失敗的錄音不會入匣', () async {
     final sandbox = await Directory.systemTemp.createTemp();
     addTearDown(() => sandbox.delete(recursive: true));

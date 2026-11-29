@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'appearance.dart';
 import 'cards.dart';
+import 'card_editor.dart';
 import 'voice_media.dart';
 import 'l10n/l10n.dart';
 
@@ -20,9 +21,6 @@ class StudioPage extends StatefulWidget {
 class _StudioPageState extends State<StudioPage> with WidgetsBindingObserver {
   final title = TextEditingController();
   final transcript = TextEditingController();
-  final form = GlobalKey<FormState>();
-  final titleField = GlobalKey();
-  final transcriptField = GlobalKey();
   Timer? timer;
   VoiceDraft? draft;
   CaptureState? state;
@@ -35,7 +33,6 @@ class _StudioPageState extends State<StudioPage> with WidgetsBindingObserver {
   bool busy = true;
   bool polling = false;
   bool sealed = false;
-  bool showValidation = false;
   bool backgrounded = false;
   String? problem;
   bool preparingSpeech = false;
@@ -201,10 +198,6 @@ class _StudioPageState extends State<StudioPage> with WidgetsBindingObserver {
 
   Future<void> save() async {
     if (leaving || busy) return;
-    if (!form.currentState!.validate()) {
-      setState(() => showValidation = true);
-      return;
-    }
     setState(() {
       busy = true;
     });
@@ -473,58 +466,6 @@ class _StudioPageState extends State<StudioPage> with WidgetsBindingObserver {
     ],
   );
 
-  Widget editor() => Form(
-    key: form,
-    autovalidateMode: showValidation
-        ? AutovalidateMode.always
-        : AutovalidateMode.disabled,
-    child: PageSections(
-      spacing: 16,
-      leading: [
-        Text(context.l10n.editCard, style: heading(32)),
-        const SizedBox(height: 8),
-        Text(
-          context.l10n.recordedDuration(timecode(seconds)),
-          style: smallText,
-        ),
-        const SizedBox(height: 24),
-        TextFormField(
-          key: titleField,
-          controller: title,
-          maxLength: 100,
-          decoration: InputDecoration(
-            labelText: context.l10n.cardTitle,
-            border: const OutlineInputBorder(),
-          ),
-          textInputAction: TextInputAction.next,
-          validator: (s) =>
-              (s ?? '').trim().isEmpty ? context.l10n.missingTitle : null,
-        ),
-      ],
-      trailing: [
-        TextFormField(
-          key: transcriptField,
-          controller: transcript,
-          minLines: 5,
-          maxLines: null,
-          style: prose,
-          onChanged: (_) => editedTranscript = true,
-          decoration: InputDecoration(
-            labelText: context.l10n.transcript,
-            alignLabelWithHint: true,
-            border: const OutlineInputBorder(),
-          ),
-        ),
-        const SizedBox(height: 20),
-        FilledButton.icon(
-          onPressed: busy ? null : save,
-          icon: const Icon(Icons.check),
-          label: Text(context.l10n.saveCard),
-        ),
-      ],
-    ),
-  );
-
   @override
   Widget build(BuildContext context) => PopScope<VoiceCard>(
     canPop: false,
@@ -539,7 +480,20 @@ class _StudioPageState extends State<StudioPage> with WidgetsBindingObserver {
               editing ? context.l10n.studioTitle : context.l10n.voiceCard,
               onBack: back,
             ),
-            Expanded(child: editing ? editor() : monitor()),
+            Expanded(
+              child: editing
+                  ? CardEditor(
+                      title: title,
+                      transcript: transcript,
+                      seconds: seconds,
+                      headingText: context.l10n.editCard,
+                      saveLabel: context.l10n.saveCard,
+                      busy: busy,
+                      onSave: save,
+                      onTranscriptChanged: (_) => editedTranscript = true,
+                    )
+                  : monitor(),
+            ),
           ],
         ),
       ),

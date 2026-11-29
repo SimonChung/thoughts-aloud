@@ -48,6 +48,8 @@
   "discardRecording": "捨棄錄音",
   "keepRecording": "保留錄音",
   "editCard": "整理語音卡片",
+  "editSavedCard": "編輯卡片",
+  "saveChanges": "儲存變更",
   "cardTitle": "卡片標題",
   "missingTitle": "請填寫卡片標題。",
   "saveCard": "儲存卡片",

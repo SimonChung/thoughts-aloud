@@ -96,6 +96,8 @@
   "discardRecording": "Discard recording",
   "keepRecording": "Keep recording",
   "editCard": "Edit voice card",
+  "editSavedCard": "Edit card",
+  "saveChanges": "Save changes",
   "cardTitle": "Card title",
   "missingTitle": "Enter a card title.",
   "saveCard": "Save card",

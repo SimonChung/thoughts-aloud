@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import 'appearance.dart';
+import 'card_editor.dart';
 import 'cards.dart';
 import 'voice_media.dart';
 import 'l10n/l10n.dart';
@@ -118,9 +119,23 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(context.l10n.playError)));
 
-  Future<void> confirmDelete() async {
+  void openEditor(VoiceCard card) {
     setState(pause);
-    final card = widget.card;
+    final initialText = card.text(context.l10n);
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => EditCardPage(
+          library: widget.library,
+          card: card,
+          initialText: initialText,
+        ),
+      ),
+    );
+  }
+
+  Future<void> confirmDelete(VoiceCard card) async {
+    setState(pause);
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) {
@@ -188,14 +203,14 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    final card = widget.card;
     final library = widget.library;
     final strings = context.l10n;
-    final text = card.text(strings);
     final local = MaterialLocalizations.of(context);
     final page = ListenableBuilder(
       listenable: library,
       builder: (context, _) {
+        final card = library.cardById(widget.card.id) ?? widget.card;
+        final text = card.text(strings);
         final saved = library.isSaved(card);
         final related = library.related(card).toList();
         return Scaffold(
@@ -208,6 +223,13 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      IconButton(
+                        tooltip: strings.editSavedCard,
+                        icon: const Icon(Icons.edit_outlined),
+                        onPressed: library.saving(card)
+                            ? null
+                            : () => openEditor(card),
+                      ),
                       IconButton(
                         tooltip: saved
                             ? strings.removeBookmark
@@ -234,7 +256,9 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
                       IconButton(
                         tooltip: strings.deleteCard,
                         icon: const Icon(Icons.delete_outline),
-                        onPressed: library.saving(card) ? null : confirmDelete,
+                        onPressed: library.saving(card)
+                            ? null
+                            : () => confirmDelete(card),
                       ),
                     ],
                   ),
