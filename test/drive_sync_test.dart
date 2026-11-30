@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'package:thoughts_aloud/transcript_timing.dart';
 import 'package:thoughts_aloud/card_store.dart';
 import 'package:thoughts_aloud/cards.dart';
 import 'package:thoughts_aloud/sync/caf_playback.dart';
@@ -118,17 +119,33 @@ void main() {
     await b.db.close();
     await home.delete(recursive: true);
   });
-  Future<void> record() async {
+  Future<void> record([List<SpeechCue> cues = const []]) async {
     final draft = await Directory('${home.path}/drafts/$id')
         .create(recursive: true);
     final f = await File('${draft.path}/voice.wav').writeAsBytes([1, 2, 3, 4]);
     await a.save(
-      VoiceDraft(id, f.path),
+      VoiceDraft(id, f.path, cues),
       (title: 'Notes', transcript: 'First'),
       DateTime.utc(2026),
       8,
     );
   }
+
+  test('speech timestamps sync with card metadata before audio download', () async {
+    const cue = SpeechCue('first', 500, 1250);
+    await record([cue]);
+    await sync(a);
+    await sync(b);
+    final remote = (await b.load()).cards.single;
+    expect(remote.audioPath, isEmpty);
+    expect(remote.cues.single.toJson(), cue.toJson());
+    await b.edit(remote, (title: null, transcript: 'revision'));
+    await sync(b);
+    await sync(a);
+    final local = (await a.load()).cards.single;
+    expect(local.content.transcript, 'revision');
+    expect(local.cues.single.toJson(), cue.toJson());
+  });
 
   test('two devices keep concurrent field edits and expose both text versions even after reordered bootstrap', () async {
     await record();

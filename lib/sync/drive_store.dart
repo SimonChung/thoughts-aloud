@@ -8,6 +8,7 @@ import 'package:uuid/uuid.dart';
 
 import '../card_store.dart';
 import '../cards.dart';
+import '../transcript_timing.dart';
 import '../voice_media.dart';
 import 'card_revision.dart';
 import 'drive_api.dart';
@@ -318,6 +319,8 @@ class DriveStore extends CardStore {
         'record': {
           'createdAt': date.toUtc().toIso8601String(),
           'seconds': seconds,
+          if (draft.cues.isNotEmpty)
+            'cues': draft.cues.map((c) => c.toJson()).toList(),
           'origin': device,
         },
         'title': content.title,
@@ -331,7 +334,14 @@ class DriveStore extends CardStore {
       /* draft cleanup */
     }
     onEdit?.call();
-    return RecordedCard(draft.id, content, date, seconds, audio.path);
+    return RecordedCard(
+      draft.id,
+      content,
+      date,
+      seconds,
+      audio.path,
+      draft.cues,
+    );
   }
 
   Future<void> importLegacy(LibraryContents contents) async {
@@ -368,6 +378,8 @@ class DriveStore extends CardStore {
           'record': {
             'createdAt': c.createdAt.toUtc().toIso8601String(),
             'seconds': c.seconds,
+            if (c.cues.isNotEmpty)
+              'cues': c.cues.map((v) => v.toJson()).toList(),
             'origin': null,
           },
           'title': c.content.title,
@@ -445,6 +457,7 @@ class DriveStore extends CardStore {
           DateTime.parse(record['createdAt'] as String).toLocal(),
           record['seconds'] as int,
           localPaths[id] ?? '',
+          SpeechCue.read(record['cues']),
         ),
       );
     }

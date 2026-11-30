@@ -18,6 +18,10 @@ final class VoiceMedia: NSObject, AVAudioPlayerDelegate {
   private var recognizer: SFSpeechRecognizer?
   private var transcript = [String]()
   private var partial = ""
+  private var cues = [[String: Any]]()
+  private var timingComplete = true
+  private var allWordsTimed = true
+  private var finishedSpeech: (() -> Void)?
   private var generation = 0
   private var player: AVAudioPlayer?
   private var playerCompleted = false
@@ -104,9 +108,26 @@ final class VoiceMedia: NSObject, AVAudioPlayerDelegate {
         result(state())
       case "finish":
         pause()
-        let snapshot = state()
-        reset()
-        result(snapshot)
+        // EOF and final word timings may arrive after a quick tap on Save.
+        let finish = { [weak self] in
+          guard let self else { return }
+          self.finishedSpeech = nil
+          var snapshot = self.state()
+          snapshot["timingComplete"] = self.timingComplete && self.task == nil && self.partial.isEmpty
+          snapshot["cues"] = self.allWordsTimed ? self.cues : []
+          self.reset()
+          result(snapshot)
+        }
+        if task == nil {
+          finish()
+        } else {
+          finishedSpeech = finish
+          let token = generation
+          DispatchQueue.main.asyncAfter(deadline: .now() + 5.0) { [weak self] in
+            guard let self, self.generation == token else { return }
+            self.finishedSpeech?()
+          }
+        }
       case "discard":
         if draftPath == path { reset() }
         let dir = URL(fileURLWithPath: path).deletingLastPathComponent()
@@ -164,6 +185,7 @@ final class VoiceMedia: NSObject, AVAudioPlayerDelegate {
         try file.write(from: buffer)
         self.meterLock.lock()
         let speech = self.request
+        self.frames += Int64(buffer.frameLength)
         self.meterLock.unlock()
         speech?.append(buffer)
         let n = Int(buffer.frameLength)
@@ -172,7 +194,6 @@ final class VoiceMedia: NSObject, AVAudioPlayerDelegate {
           for i in stride(from: 0, to: n, by: 4) { peak = max(peak, abs(data[i])) }
         }
         self.meterLock.lock()
-        self.frames += Int64(n)
         self.level = Double(peak)
         self.meterLock.unlock()
       } catch {
@@ -190,31 +211,58 @@ final class VoiceMedia: NSObject, AVAudioPlayerDelegate {
     closeSpeech()
     guard SFSpeechRecognizer.authorizationStatus() == .authorized,
           let recognizer = SFSpeechRecognizer(locale: Locale(identifier: locale)),
-          recognizer.isAvailable, recognizer.supportsOnDeviceRecognition else { return }
+          recognizer.isAvailable, recognizer.supportsOnDeviceRecognition else { timingComplete = false; return }
     self.recognizer = recognizer
     let speech = SFSpeechAudioBufferRecognitionRequest()
     speech.shouldReportPartialResults = true
     speech.requiresOnDeviceRecognition = true
     meterLock.lock()
+    let firstFrame = frames
+    let rate = audioFile!.processingFormat.sampleRate
     request = speech
     meterLock.unlock()
     let token = generation
     task = recognizer.recognitionTask(with: speech) { [weak self] response, error in
       DispatchQueue.main.async {
         guard let self, self.generation == token else { return }
-        if let response { self.partial = response.bestTranscription.formattedString }
+        if let response {
+          let transcription = response.bestTranscription
+          self.partial = transcription.formattedString
+          if response.isFinal && !self.partial.isEmpty {
+            let segments = transcription.segments
+            if segments.isEmpty || segments.contains(where: {
+              !$0.timestamp.isFinite || $0.timestamp < 0 || !$0.duration.isFinite || $0.duration <= 0
+            }) {
+              self.allWordsTimed = false
+            } else {
+              let offset = Double(firstFrame) / rate
+              for segment in segments {
+                self.cues.append(["text": segment.substring,
+                  "startMs": Int(((offset + segment.timestamp) * 1000).rounded(.down)),
+                  "endMs": Int(((offset + segment.timestamp + segment.duration) * 1000).rounded(.up))])
+              }
+            }
+          }
+          if response.isFinal { self.commitPartial() }
+        }
         if response?.isFinal == true && self.engine.isRunning && error == nil {
           self.startSpeech(locale)
         } else if response?.isFinal == true || error != nil {
+          if error != nil && response?.isFinal != true { self.timingComplete = false }
           self.closeSpeech()
+          self.finishedSpeech?()
         }
       }
     }
   }
 
+  private func commitPartial() {
+    if !partial.isEmpty { transcript.append(partial); partial = "" }
+  }
+
   private func closeSpeech() {
     generation += 1
-    if !partial.isEmpty { transcript.append(partial); partial = "" }
+    if !partial.isEmpty { timingComplete = false; commitPartial() }
     task?.cancel()
     task = nil
     meterLock.lock()
@@ -242,6 +290,7 @@ final class VoiceMedia: NSObject, AVAudioPlayerDelegate {
     engine.stop()
     if tapped { engine.inputNode.removeTap(onBus: 0); tapped = false }
     request?.endAudio()
+    task?.finish()
     try? session.setActive(false, options: .notifyOthersOnDeactivation)
   }
 
@@ -249,6 +298,9 @@ final class VoiceMedia: NSObject, AVAudioPlayerDelegate {
     pause()
     closeSpeech()
     transcript.removeAll()
+    cues.removeAll()
+    timingComplete = true
+    allWordsTimed = true
     audioFile = nil
     draftPath = nil
     meterLock.lock()

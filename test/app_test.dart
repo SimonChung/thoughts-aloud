@@ -10,6 +10,7 @@ import 'package:thoughts_aloud/gemini_settings.dart';
 import 'package:thoughts_aloud/cards.dart';
 import 'package:thoughts_aloud/card_store.dart';
 import 'package:thoughts_aloud/voice_media.dart';
+import 'package:thoughts_aloud/transcript_timing.dart';
 
 class MemoryStore extends CardStore {
   final cards = <RecordedCard>[];
@@ -311,6 +312,25 @@ void main() {
     await tap(tester, find.text('儲存卡片'));
     expect(store.cards.single.content.title, '下週一再評估');
   }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+  testWidgets('卡片可展開整段估計時間，並對照人工改寫的逐字稿', (tester) async {
+    final store = MemoryStore();
+    store.cards.add(
+      RecordedCard(
+        'timed',
+        (title: '今天的筆記', transcript: '修改後的文字'),
+        DateTime(2026),
+        3,
+        '/recorded/voice.wav',
+        const [SpeechCue('原本的語音', 500, 2200, estimated: true)],
+      ),
+    );
+    await launch(tester, store: store);
+    await tap(tester, find.text('今天的筆記'));
+    await tap(tester, find.text('整段語音時間（估計）'));
+    expect(find.text('00:00.500 – 00:02.200   原本的語音'), findsOneWidget);
+    expect(find.text('修改後的文字'), findsOneWidget);
+  });
 
   testWidgets('編輯已收藏的錄音卡可以取消、驗證標題、重試並依新逐字稿搜尋', (tester) async {
     final store = MemoryStore();

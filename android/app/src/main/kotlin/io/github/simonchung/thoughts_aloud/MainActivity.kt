@@ -61,7 +61,7 @@ class MainActivity : FlutterActivity() {
                             result.success(session.status())
                         } else {
                             session.afterSpeechEnd {
-                                val state = session.status()
+                                val state = session.status(final = call.method == "finish")
                                 if (call.method == "finish") {
                                     session.close()
                                     if (capture === session) capture = null

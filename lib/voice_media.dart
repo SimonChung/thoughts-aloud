@@ -1,10 +1,13 @@
 import 'package:flutter/services.dart';
 
+import 'transcript_timing.dart';
+
 /// One foreground recording or playback session owns the device audio hardware.
 const voiceChannel = MethodChannel('io.github.simonchung.thoughts_aloud/voice');
 
 class VoiceDraft {
-  const VoiceDraft(this.id, this.path);
+  const VoiceDraft(this.id, this.path, [this.cues = const []]);
+  final List<SpeechCue> cues;
   final String id;
   final String path;
 
@@ -23,6 +26,8 @@ typedef CaptureState = ({
   double level,
   String text,
   bool transcribing,
+  List<SpeechCue> cues,
+  bool timingComplete,
   bool failed,
 });
 
@@ -40,6 +45,8 @@ Future<CaptureState> capture(
     running: data['running'] as bool,
     level: (data['level'] as num).toDouble(),
     text: data['text'] as String,
+    cues: SpeechCue.read(data['cues']),
+    timingComplete: data['timingComplete'] == true,
     transcribing: data['transcribing'] as bool,
     failed: data['failed'] == true,
   );

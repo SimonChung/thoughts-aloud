@@ -31,6 +31,7 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
   int positionMs = 0;
   bool pending = false;
   bool polling = false;
+  bool showCues = false;
   bool deleting = false;
   int generation = 0;
   String? get audioPath => switch (widget.card) {
@@ -133,6 +134,9 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
       polling = false;
     }
   }
+
+  String cueTime(int milliseconds) =>
+      '${timecode(milliseconds ~/ 1000)}.${(milliseconds % 1000).toString().padLeft(3, '0')}';
 
   void playbackError() =>
       ScaffoldMessenger.of(context)
@@ -471,6 +475,37 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
                         style: prose,
                       ),
                       const SizedBox(height: 20),
+                      if (card is RecordedCard && card.cues.isNotEmpty) ...[
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: TextButton.icon(
+                            onPressed: () =>
+                                setState(() => showCues = !showCues),
+                            icon: Icon(
+                              showCues ? Icons.expand_less : Icons.expand_more,
+                            ),
+                            label: Text(
+                              card.cues.first.estimated
+                                  ? strings.estimatedSpeechTimestamps
+                                  : strings.speechTimestamps,
+                            ),
+                          ),
+                        ),
+                        if (showCues)
+                          SelectableText(
+                            card.cues
+                                .map((cue) {
+                                  final end = cue.endMs;
+                                  final time = end == null
+                                      ? cueTime(cue.startMs)
+                                      : '${cueTime(cue.startMs)} – ${cueTime(end)}';
+                                  return '$time   ${cue.text}';
+                                })
+                                .join('\n'),
+                            style: prose,
+                          ),
+                        const SizedBox(height: 12),
+                      ],
                       Text(strings.relatedCards, style: heading(20)),
                       const SizedBox(height: 6),
                       if (related.isEmpty)

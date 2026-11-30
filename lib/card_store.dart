@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'cards.dart';
+import 'transcript_timing.dart';
 import 'voice_media.dart';
 import 'sync/card_revision.dart' show FieldVersions;
 
@@ -57,6 +58,7 @@ class CardStore {
             DateTime.parse(json['createdAt']).toLocal(),
             json['seconds'],
             '${entry.path}/${json['audio']}',
+            SpeechCue.read(json['cues']),
           ),
         );
       }
@@ -139,6 +141,8 @@ class CardStore {
         'createdAt': date.toUtc().toIso8601String(),
         'seconds': seconds,
         'audio': name,
+        if (draft.cues.isNotEmpty)
+          'cues': draft.cues.map((c) => c.toJson()).toList(),
       }),
       flush: true,
     );
@@ -151,6 +155,7 @@ class CardStore {
       date,
       seconds,
       '${destination.path}/$name',
+      draft.cues,
     );
   }
 

@@ -1,4 +1,6 @@
 {
+  "estimatedSpeechTimestamps": "Estimated speech time",
+  "speechTimestamps": "Original speech timestamps",
   "driveRecovery": "Original card deleted. Review your unsynced text.",
   "driveSaveCopy": "Save as a new card",
   "driveDiscard": "Discard this text",

@@ -8,6 +8,7 @@ import android.os.Looper
 import android.os.Build
 import android.os.Bundle
 import android.os.ParcelFileDescriptor
+import android.speech.RecognitionPart
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
@@ -25,13 +26,20 @@ internal class LiveSpeech(private val context: Context) {
     @Volatile var available = false
         private set
     private val segments = mutableListOf<String>()
+    private val cues = mutableListOf<Map<String, Any>>()
+    private var allWordsTimed = true
+    @Volatile private var complete = true
+    @Volatile private var sessionFrame = -1L
     private var partial = ""
     private var generation = 0
     val text get() = (segments + partial).filter { it.isNotBlank() }.joinToString(" ")
 
     fun start(locale: String?, rate: Int, prepared: SpeechRecognizer? = null) {
         if (available || (prepared != null && recognizer !== prepared)) close() else endSession()
-        if (locale == null || Build.VERSION.SDK_INT < 33 || !SpeechRecognizer.isOnDeviceRecognitionAvailable(context)) return
+        if (locale == null || Build.VERSION.SDK_INT < 33 || !SpeechRecognizer.isOnDeviceRecognitionAvailable(context)) {
+            complete = false
+            return
+        }
         try {
             val sr = prepared ?: recognizer ?: SpeechRecognizer.createOnDeviceSpeechRecognizer(context)
             recognizer = sr
@@ -44,13 +52,13 @@ internal class LiveSpeech(private val context: Context) {
                     if (token == generation) partial = words(bundle).ifBlank { partial }
                 }
                 override fun onSegmentResults(bundle: Bundle) {
-                    if (token == generation) commit(words(bundle))
+                    if (token == generation) commit(words(bundle), bundle, rate)
                 }
                 override fun onResults(bundle: Bundle?) {
                     if (token == generation) {
                         val finalWords = words(bundle)
                         val continueListening = writeEnd != null && finalWords.isNotBlank()
-                        commit(finalWords)
+                        commit(finalWords, bundle, rate)
                         endSession()
                         if (continueListening) start(locale, rate)
                     }
@@ -59,6 +67,8 @@ internal class LiveSpeech(private val context: Context) {
                 override fun onError(error: Int) {
                     if (token == generation) {
                         Log.w("ThoughtsAloudSpeech", "Recognition stopped (Android error $error)")
+                        if (error != SpeechRecognizer.ERROR_NO_MATCH &&
+                            error != SpeechRecognizer.ERROR_SPEECH_TIMEOUT) complete = false
                         close()
                     }
                 }
@@ -71,7 +81,10 @@ internal class LiveSpeech(private val context: Context) {
             })
             val ends = ParcelFileDescriptor.createPipe()
             readEnd = ends[0]
-            writeEnd = ends[1]
+            synchronized(this) {
+                sessionFrame = -1
+                writeEnd = ends[1]
+            }
             Os.fcntlInt(ends[1].fileDescriptor, OsConstants.F_SETFL, OsConstants.O_NONBLOCK)
             val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
                 .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
@@ -82,19 +95,26 @@ internal class LiveSpeech(private val context: Context) {
                 .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, 1)
                 .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING, AudioFormat.ENCODING_PCM_16BIT)
                 .putExtra(RecognizerIntent.EXTRA_SEGMENTED_SESSION, RecognizerIntent.EXTRA_AUDIO_SOURCE)
+            if (Build.VERSION.SDK_INT >= 34) {
+                intent.putExtra(RecognizerIntent.EXTRA_REQUEST_WORD_TIMING, true)
+            }
             sr.startListening(intent)
             available = true
         } catch (error: Exception) {
+            complete = false
             Log.w("ThoughtsAloudSpeech", "Unable to start local recognition", error)
             close()
         }
     }
 
-    @Synchronized fun feed(data: ByteArray, size: Int) {
+    @Synchronized fun feed(data: ByteArray, size: Int, frame: Long) {
         val writer = writeEnd ?: return
         try {
-            Os.write(writer.fileDescriptor, data, 0, size)
+            val count = Os.write(writer.fileDescriptor, data, 0, size)
+            if (count > 0 && sessionFrame < 0) sessionFrame = frame
+            if (count != size) complete = false
         } catch (e: android.system.ErrnoException) {
+            complete = false
             // The model can take time to start. Continue recording independently.
             if (e.errno != OsConstants.EAGAIN) {
                 Log.w("ThoughtsAloudSpeech", "Audio pipe closed (errno ${e.errno})")
@@ -102,6 +122,7 @@ internal class LiveSpeech(private val context: Context) {
                 available = false
             }
         } catch (e: Exception) {
+            complete = false
             Log.w("ThoughtsAloudSpeech", "Audio pipe failed", e)
             endInput()
             available = false
@@ -121,9 +142,31 @@ internal class LiveSpeech(private val context: Context) {
         handler.postDelayed(callback, 2_500)
     }
 
-    private fun commit(final: String) {
+    fun timing(): Map<String, Any> = mapOf(
+        "cues" to if (allWordsTimed && complete) cues.toList() else emptyList(),
+        "timingComplete" to (complete && !available && partial.isBlank() && segments.isNotEmpty())
+    )
+
+    private fun commit(final: String, bundle: Bundle? = null, rate: Int = 16000) {
         val words = final.ifBlank { partial }
-        if (words.isNotBlank()) segments.add(words)
+        if (words.isNotBlank()) {
+            segments.add(words)
+            if (final.isBlank()) complete = false
+            if (Build.VERSION.SDK_INT >= 34 && sessionFrame >= 0 && allWordsTimed) {
+                val parts = bundle?.getParcelableArrayList(SpeechRecognizer.RECOGNITION_PARTS,
+                    RecognitionPart::class.java).orEmpty()
+                // Some services return the whole utterance as one part at zero
+                // even when it follows seconds of silence.
+                if (parts.isEmpty() || parts.any { it.rawText.isBlank() } ||
+                    parts.all { it.timestampMillis == 0L }) {
+                    allWordsTimed = false
+                } else {
+                    val offset = sessionFrame * 1000 / rate
+                    for (part in parts) cues.add(mapOf("text" to part.rawText,
+                        "startMs" to offset + part.timestampMillis))
+                }
+            } else allWordsTimed = false
+        }
         partial = ""
     }
     private fun endSession() {

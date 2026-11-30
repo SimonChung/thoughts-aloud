@@ -9,6 +9,7 @@ import 'appearance.dart';
 import 'cards.dart';
 import 'card_editor.dart';
 import 'voice_media.dart';
+import 'recording_trim.dart';
 import 'l10n/l10n.dart';
 
 class StudioPage extends StatefulWidget {
@@ -33,6 +34,7 @@ class _StudioPageState extends State<StudioPage> with WidgetsBindingObserver {
   bool busy = true;
   bool polling = false;
   bool sealed = false;
+  int? savedMilliseconds;
   bool backgrounded = false;
   String? problem;
   bool preparingSpeech = false;
@@ -205,11 +207,26 @@ class _StudioPageState extends State<StudioPage> with WidgetsBindingObserver {
       if (!sealed) {
         await updateCapture('finish');
         sealed = true;
+        final finished = state!;
+        final path = draft!.path;
+        final prepared = await finishRecording(
+          path,
+          finished.milliseconds,
+          finished.text,
+          finished.cues,
+          complete: finished.timingComplete && !finished.failed,
+        );
+        savedMilliseconds = prepared.milliseconds;
+        draft = VoiceDraft(draft!.id, path, prepared.cues);
       }
-      final card = await widget.library.save(draft!, (
-        title: title.text.trim(),
-        transcript: transcript.text.trim(),
-      ), math.max(1, ((state?.milliseconds ?? 0) / 1000).ceil()));
+      final card = await widget.library.save(
+        draft!,
+        (title: title.text.trim(), transcript: transcript.text.trim()),
+        math.max(
+          1,
+          ((savedMilliseconds ?? state?.milliseconds ?? 0) / 1000).ceil(),
+        ),
+      );
       leaving = true;
       if (mounted) Navigator.pop(context, card);
     } catch (_) {

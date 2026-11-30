@@ -1,4 +1,6 @@
 {
+  "estimatedSpeechTimestamps": "整段語音時間（估計）",
+  "speechTimestamps": "原始語音時間戳",
   "driveRecovery": "原卡已刪除，檢視本機尚未同步的文字",
   "driveSaveCopy": "另存成新卡",
   "driveDiscard": "捨棄這份文字",

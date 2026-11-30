@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import 'card_store.dart';
+import 'transcript_timing.dart';
 import 'voice_media.dart';
 import 'sync/card_revision.dart' show FieldVersions;
 import 'l10n/generated/app_localizations.dart';
@@ -46,10 +47,12 @@ class RecordedCard extends VoiceCard {
     this.content,
     DateTime createdAt,
     int seconds,
-    this.audioPath,
-  ) : super(id, createdAt, seconds, Topic.life, Cover.ripple);
+    this.audioPath, [
+    this.cues = const [],
+  ]) : super(id, createdAt, seconds, Topic.life, Cover.ripple);
 
   final String audioPath;
+  final List<SpeechCue> cues;
   final CardText content;
 
   @override
@@ -65,6 +68,7 @@ class RecordedCard extends VoiceCard {
     createdAt,
     seconds,
     audioPath,
+    cues,
   );
 }
 

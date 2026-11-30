@@ -59,7 +59,7 @@ internal class VoiceCapture(private val context: Context, val file: File) {
                                     peak = max(peak, abs(sample))
                                 }
                                 level = peak / 32768.0
-                                speech.feed(data, n)
+                                speech.feed(data, n, (bytes - n) / 2)
                             }
                         } finally {
                             val header = ByteBuffer.allocate(44).order(ByteOrder.LITTLE_ENDIAN)
@@ -88,9 +88,9 @@ internal class VoiceCapture(private val context: Context, val file: File) {
         speech.endInput()
     }
 
-    fun status() = mapOf("milliseconds" to bytes * 1000 / (2 * rate),
+    fun status(final: Boolean = false) = mapOf("milliseconds" to bytes * 1000 / (2 * rate),
         "running" to running, "failed" to failed, "level" to level, "text" to speech.text,
-        "transcribing" to speech.available)
+        "transcribing" to speech.available) + if (final) speech.timing() else emptyMap()
 
     fun afterSpeechEnd(done: () -> Unit) = speech.afterEnd(done)
 
