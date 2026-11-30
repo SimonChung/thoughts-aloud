@@ -7,15 +7,62 @@ import 'l10n/l10n.dart';
 import 'sync/drive_controller.dart';
 import 'sync/drive_settings_page.dart';
 
-class SettingsPage extends StatefulWidget {
+class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key, this.drive});
   final DriveController? drive;
 
   @override
-  State<SettingsPage> createState() => _SettingsPageState();
+  Widget build(BuildContext context) {
+    final s = context.l10n;
+    return Scaffold(
+      body: PageBody(
+        child: Column(
+          children: [
+            PageBar(s.settings, onBack: () => Navigator.pop(context)),
+            Expanded(
+              child: ListView(
+                children: [
+                  if (drive case final controller?)
+                    ListTile(
+                      leading: const Icon(Icons.cloud_outlined),
+                      title: Text(s.driveTitle),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => DriveSettingsPage(drive: controller),
+                        ),
+                      ),
+                    ),
+                  ListTile(
+                    leading: const Icon(Icons.auto_awesome_outlined),
+                    title: Text(s.geminiEnable),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (_) => const _GeminiSettingsPage(),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
-class _SettingsPageState extends State<SettingsPage> {
+class _GeminiSettingsPage extends StatefulWidget {
+  const _GeminiSettingsPage();
+
+  @override
+  State<_GeminiSettingsPage> createState() => _GeminiSettingsPageState();
+}
+
+class _GeminiSettingsPageState extends State<_GeminiSettingsPage> {
   final keyField = TextEditingController();
   String model = defaultGeminiModel;
   List<String> models = [defaultGeminiModel];
@@ -111,19 +158,7 @@ class _SettingsPageState extends State<SettingsPage> {
       body: PageBody(
         child: Column(
           children: [
-            PageBar(s.settings, onBack: () => Navigator.pop(context)),
-            if (widget.drive case final drive?)
-              ListTile(
-                leading: const Icon(Icons.cloud_outlined),
-                title: Text(s.driveTitle),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute<void>(
-                    builder: (_) => DriveSettingsPage(drive: drive),
-                  ),
-                ),
-              ),
+            PageBar(s.geminiSettings, onBack: () => Navigator.pop(context)),
             Expanded(
               child: !controller.ready
                   ? const Center(child: CircularProgressIndicator())
@@ -144,7 +179,6 @@ class _SettingsPageState extends State<SettingsPage> {
                     )
                   : PageSections(
                       leading: [
-                        Text(s.geminiTitleSettings, style: heading(28)),
                         SwitchListTile(
                           contentPadding: EdgeInsets.zero,
                           title: Text(s.geminiEnable),

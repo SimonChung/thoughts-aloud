@@ -86,7 +86,7 @@
   "editSavedCard": "編輯卡片",
   "saveChanges": "儲存變更",
   "settings": "設定",
-  "geminiTitleSettings": "標題建議",
+  "geminiSettings": "Gemini 設定",
   "geminiEnable": "啟用 Gemini",
   "geminiPrivacy": "點「用 Gemini 建議標題」才會將該卡片目前的逐字稿傳送給 Gemini。原音只會在另外啟用 Drive 錄音同步時上傳。測試連線使用內建範例。",
   "geminiDataUse": "用量依你的 Google 專案方案計算。免費服務的內容可能用於改善產品，也可能由人工審閱。含個資或機密的筆記請留在裝置上。",

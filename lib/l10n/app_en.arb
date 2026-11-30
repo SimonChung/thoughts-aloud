@@ -139,7 +139,7 @@
   "editSavedCard": "Edit card",
   "saveChanges": "Save changes",
   "settings": "Settings",
-  "geminiTitleSettings": "Title suggestions",
+  "geminiSettings": "Gemini settings",
   "geminiEnable": "Enable Gemini",
   "geminiPrivacy": "Suggesting a title sends this card’s transcript to Gemini. Audio is uploaded only when you enable Drive audio sync separately. Connection tests use a built-in sample.",
   "geminiDataUse": "Usage is billed to your Google project according to its plan. Google may use free-tier content to improve products, and reviewers may read it. Keep sensitive or personal notes on your device.",

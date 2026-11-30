@@ -207,6 +207,10 @@ void main() {
       );
       await launch(tester, store: store, geminiApi: api);
       await tap(tester, find.byTooltip('設定'));
+      expect(find.byType(SwitchListTile), findsNothing);
+      expect(find.byType(TextField), findsNothing);
+      await tap(tester, find.text('啟用 Gemini'));
+      expect(find.text('Gemini 設定'), findsOneWidget);
       expect(
         tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
         isFalse,
@@ -224,16 +228,19 @@ void main() {
       ));
       await tap(tester, find.text('儲存變更'));
       expect(jsonDecode(persisted!)['enabled'], true);
+      expect(find.text('設定'), findsOneWidget);
 
       // Start with a fresh settings controller backed by the same stored values.
       await tester.pumpWidget(const SizedBox());
       await launch(tester, store: store, geminiApi: api);
       await tap(tester, find.byTooltip('設定'));
+      await tap(tester, find.text('啟用 Gemini'));
       expect(
         tester.widget<TextField>(find.byType(TextField)).controller!.text,
         isEmpty,
       );
       expect(find.text('gemini-test-model'), findsOneWidget);
+      await tap(tester, find.byTooltip('返回'));
       await tap(tester, find.byTooltip('返回'));
       await tap(tester, find.text('舊標題'));
       await tap(tester, find.byTooltip('編輯卡片'));
@@ -268,6 +275,7 @@ void main() {
       expect(store.cards.single.content.title, '下週再評估');
       await tap(tester, find.byTooltip('返回'));
       await tap(tester, find.byTooltip('設定'));
+      await tap(tester, find.text('啟用 Gemini'));
       await tap(tester, find.text('移除已儲存的金鑰'));
       expect(persisted, isNull);
       expect(
