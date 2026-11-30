@@ -485,7 +485,7 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
                               showCues ? Icons.expand_less : Icons.expand_more,
                             ),
                             label: Text(
-                              card.cues.first.estimated
+                              card.cues.length == 1 && card.cues.first.estimated
                                   ? strings.estimatedSpeechTimestamps
                                   : strings.speechTimestamps,
                             ),
@@ -499,7 +499,9 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
                                   final time = end == null
                                       ? cueTime(cue.startMs)
                                       : '${cueTime(cue.startMs)} – ${cueTime(end)}';
-                                  return '$time   ${cue.text}';
+                                  final approximate =
+                                      card.cues.length > 1 && cue.estimated;
+                                  return '${approximate ? '≈ ' : ''}$time   ${cue.text}';
                                 })
                                 .join('\n'),
                             style: prose,

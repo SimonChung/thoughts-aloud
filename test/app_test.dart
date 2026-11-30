@@ -332,6 +332,27 @@ void main() {
     expect(find.text('修改後的文字'), findsOneWidget);
   });
 
+  testWidgets('逐詞時間戳只標記估計的開口時間，後續詞仍顯示移位後的時間', (tester) async {
+    final store = MemoryStore();
+    store.cards.add(
+      RecordedCard(
+        'mixed',
+        (title: '開口測試', transcript: '你好世界'),
+        DateTime(2026),
+        3,
+        '/recorded/voice.wav',
+        const [
+          SpeechCue('你好', 500, null, estimated: true),
+          SpeechCue('世界', 1200, null),
+        ],
+      ),
+    );
+    await launch(tester, store: store);
+    await tap(tester, find.text('開口測試'));
+    await tap(tester, find.text('原始語音時間戳'));
+    expect(find.text('≈ 00:00.500   你好\n00:01.200   世界'), findsOneWidget);
+  });
+
   testWidgets('編輯已收藏的錄音卡可以取消、驗證標題、重試並依新逐字稿搜尋', (tester) async {
     final store = MemoryStore();
     final calls = <String>[];

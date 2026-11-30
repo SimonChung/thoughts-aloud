@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -103,6 +104,104 @@ void main() {
       },
     );
   }
+  for (final haveWordTimes in [true, false]) {
+    test(
+      'ignores a start tap and room tone and rebases saved timestamps (words: $haveWordTimes)',
+      () async {
+        const firstMs = 1400, endMs = 2800;
+        final bytes = recording(
+          caf: false,
+          voiced: (ms) => ms >= firstMs && ms < endMs,
+        );
+        final pcm = ByteData.sublistView(bytes);
+        for (var frame = 0; frame < firstMs * rate ~/ 1000; frame++) {
+          final hum =
+              ((frame < rate ~/ 8 ? 0 : 360) *
+                      math.sin(2 * math.pi * 120 * frame / rate))
+                  .round();
+          final click = frame >= 500 && frame < 540 ? 7000 : 0;
+          pcm.setInt16(44 + frame * 2, hum + click, Endian.little);
+        }
+        final file = await File('${dir.path}/voice.wav').writeAsBytes(bytes);
+        final r = await finishRecording(
+          file.path,
+          4000,
+          'one two',
+          haveWordTimes
+              ? const [
+                  SpeechCue('one', firstMs, 1700),
+                  SpeechCue('two', 2100, endMs),
+                ]
+              : [],
+          complete: true,
+        );
+        expect(r.milliseconds, 2400);
+        expect(r.cues.first.startMs, 500);
+        if (haveWordTimes) {
+          expect(r.cues.first.endMs, 800);
+          expect(r.cues.last.startMs, 1200);
+        } else {
+          expect(r.cues.single.estimated, isTrue);
+        }
+        expect(r.cues.last.endMs, 1900);
+        final saved = await file.readAsBytes();
+        expect(saved.sublist(44), bytes.sublist(44 + 900 * 32, 44 + 3300 * 32));
+      },
+    );
+  }
+
+  test(
+    'a zero Android start marker does not pin a demonstrably silent prefix',
+    () async {
+      final file = await File('${dir.path}/voice.wav').writeAsBytes(
+        recording(caf: false, voiced: (ms) => ms >= 1400 && ms < 2800),
+      );
+      final r = await finishRecording(file.path, 4000, 'one two', const [
+        SpeechCue('one', 0, null),
+        SpeechCue('two', 2100, null),
+      ], complete: true);
+      expect(r.milliseconds, 2400);
+      expect(r.cues.first.startMs, 500);
+      expect(r.cues.first.estimated, isTrue);
+      expect(r.cues.last.startMs, 1200);
+      expect(r.cues.last.endMs, isNull);
+      expect(r.cues.last.estimated, isFalse);
+    },
+  );
+
+  test('keeps an early word with a known end even if louder speech comes much later', () async {
+    final bytes = recording(
+      caf: false,
+      voiced: (ms) => ms >= 1400 && ms < 2800,
+    );
+    final f = await File('${dir.path}/voice.wav').writeAsBytes(bytes);
+    final r = await finishRecording(f.path, 4000, 'quiet then loud', const [
+      SpeechCue('quiet', 0, 120),
+      SpeechCue('loud', 1400, 2800),
+    ], complete: true);
+    expect(r.milliseconds, 3300);
+    expect(r.cues.first.startMs, 0);
+    expect(r.cues.last.startMs, 1400);
+  });
+
+  test(
+    'an isolated click without sustained voice is insufficient for trimming',
+    () async {
+      final bytes = recording(caf: false, voiced: (ms) => ms >= 20 && ms < 26);
+      final f = await File('${dir.path}/voice.wav').writeAsBytes(bytes);
+      final r = await finishRecording(
+        f.path,
+        4000,
+        'uncertain',
+        [],
+        complete: true,
+      );
+      expect(r.milliseconds, 4000);
+      expect(r.cues, isEmpty);
+      expect(await f.readAsBytes(), bytes);
+    },
+  );
+
   test(
     'short leading silence is kept to the file boundary without padding',
     () async {

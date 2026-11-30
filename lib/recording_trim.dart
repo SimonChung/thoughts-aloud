@@ -50,10 +50,11 @@ PreparedRecording _prepareRecording(
           cues.any((c) => c.startMs >= duration || (c.endMs ?? 0) > duration)) {
         return (milliseconds: capturedMs, cues: const <SpeechCue>[]);
       }
-      // Audible material can precede or outlast recognized words. Keep it too.
-      final first = _soundEdge(input, pcm, fromEnd: false);
+      final first = _speechOnsetFrame(input, pcm);
       if (first == null) return original;
-      final end = _soundEdge(input, pcm, fromEnd: true)! + 1;
+      final last = _lastSoundFrame(input, pcm);
+      if (last == null || last < first) return original;
+      final end = last + 1;
       final firstMs = first * 1000 ~/ pcm.rate;
       final endMs = (end * 1000 / pcm.rate).ceil();
       if (cues.isEmpty && endMs - firstMs < 100) return original;
@@ -63,16 +64,30 @@ PreparedRecording _prepareRecording(
         // A start-only result cannot establish where a very quiet last word ends.
         return original;
       }
-      final timed = cues.isEmpty
-          ? [SpeechCue(text, firstMs, endMs, estimated: true)]
-          : cues;
-      final speechStart = math.min(firstMs, timed.first.startMs);
+      var timed = cues;
+      if (cues.isEmpty) {
+        timed = [SpeechCue(text, firstMs, endMs, estimated: true)];
+      } else if (cues.first.startMs == 0 &&
+          cues.first.endMs == null &&
+          firstMs > 500 &&
+          (cues.length == 1 || cues[1].startMs > firstMs + 50)) {
+        // Some Android services supply a placeholder zero alongside real later
+        // word starts. Estimate that first start only when it fits the sequence.
+        timed = [
+          SpeechCue(cues.first.text, firstMs, null, estimated: true),
+          ...cues.skip(1),
+        ];
+      }
+      final speechStartFrame = math.min(
+        first,
+        timed.first.startMs * pcm.rate ~/ 1000,
+      );
       final speechEnd = timed.fold(
         endMs,
         (v, c) => math.max(v, c.endMs ?? c.startMs),
       );
-      final startMs = math.max(0, speechStart - 500);
-      final from = startMs * pcm.rate ~/ 1000;
+      final from = math.max(0, speechStartFrame - (pcm.rate / 2).ceil());
+      final removedMs = (from * 1000 / pcm.rate).round();
       final to = math.min(frames, ((speechEnd + 500) * pcm.rate / 1000).ceil());
       if (from == 0 && to == frames) {
         return (milliseconds: duration, cues: timed);
@@ -103,7 +118,7 @@ PreparedRecording _prepareRecording(
       }
       result = (
         milliseconds: ((to - from) * 1000 / pcm.rate).ceil(),
-        cues: [for (final cue in timed) cue.shifted(startMs)],
+        cues: [for (final cue in timed) cue.shifted(removedMs)],
       );
     } finally {
       input.closeSync();
@@ -123,26 +138,86 @@ PreparedRecording _prepareRecording(
   }
 }
 
-int? _soundEdge(
+/// Use 10 ms RMS windows so a single handling click cannot become the first
+/// word. Only a quiet, reasonably steady opening is used to estimate room tone.
+int? _speechOnsetFrame(RandomAccessFile input, RecordingPcm pcm) {
+  final window = math.max(1, (pcm.rate / 100).round());
+  // Microphones may first deliver muted buffers as they open. Keep those
+  // windows out of the noise-floor estimate, but scan them on the file timeline.
+  final opening = _windowLevels(
+    input,
+    pcm,
+    window,
+  ).take(40).where((level) => level >= 16).toList()..sort();
+  var threshold = 64.0;
+  if (opening.length >= 8) {
+    final low = opening[opening.length ~/ 4];
+    final high = opening[opening.length * 3 ~/ 4];
+    if (low < 640 && high <= low * 1.8 + 24) {
+      threshold = math.max(threshold, low * 2.5);
+    }
+  }
+
+  var frame = 0, activeWindows = 0;
+  for (final level in _windowLevels(input, pcm, window)) {
+    if (level >= threshold) {
+      activeWindows++;
+      if (activeWindows == 4) return frame - 3 * window;
+    } else {
+      activeWindows = 0;
+    }
+    frame += window;
+  }
+  return null;
+}
+
+Iterable<double> _windowLevels(
   RandomAccessFile input,
-  RecordingPcm pcm, {
-  required bool fromEnd,
-}) {
-  final frames = pcm.size ~/ pcm.stride;
-  var remaining = frames;
+  RecordingPcm pcm,
+  int window,
+) sync* {
+  input.setPositionSync(pcm.offset);
+  var remaining = pcm.size ~/ pcm.stride;
+  while (remaining > 0) {
+    final frames = math.min(remaining, 64 * window);
+    final bytes = input.readSync(frames * pcm.stride);
+    if (bytes.length != frames * pcm.stride) {
+      throw const FormatException('Short audio');
+    }
+    final data = ByteData.sublistView(bytes);
+    for (var start = 0; start < frames; start += window) {
+      final stop = math.min(start + window, frames);
+      var power = 0.0;
+      for (var i = start; i < stop; i++) {
+        var peak = 0;
+        for (var c = 0; c < pcm.channels; c++) {
+          peak = math.max(
+            peak,
+            pcm.sample16(data, i * pcm.stride + c * pcm.width).abs(),
+          );
+        }
+        power += peak * peak;
+      }
+      yield math.sqrt(power / (stop - start));
+    }
+    remaining -= frames;
+  }
+}
+
+int? _lastSoundFrame(RandomAccessFile input, RecordingPcm pcm) {
+  var remaining = pcm.size ~/ pcm.stride;
   while (remaining > 0) {
     final count = math.min(remaining, 8192);
-    final start = fromEnd ? remaining - count : frames - remaining;
+    final start = remaining - count;
     input.setPositionSync(pcm.offset + start * pcm.stride);
     final data = input.readSync(count * pcm.stride);
     if (data.length != count * pcm.stride) {
       throw const FormatException('Short audio');
     }
     final b = ByteData.sublistView(data);
-    for (var i = 0; i < count; i++) {
-      final frame = fromEnd ? count - 1 - i : i;
+    for (var frame = count - 1; frame >= 0; frame--) {
       for (var c = 0; c < pcm.channels; c++) {
-        // A conservative peak threshold (~-51 dBFS) also retains quiet sounds.
+        // Keep the quiet decay at the end (~-51 dBFS peak).
         if (pcm.sample16(b, frame * pcm.stride + c * pcm.width).abs() >= 96) {
           return start + frame;
         }
