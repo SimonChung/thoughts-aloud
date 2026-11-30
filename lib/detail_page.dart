@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 
@@ -7,9 +8,17 @@ import 'card_editor.dart';
 import 'cards.dart';
 import 'voice_media.dart';
 import 'l10n/l10n.dart';
+import 'sync/drive_controller.dart';
+import 'sync/caf_playback.dart';
 
 class DetailPage extends StatefulWidget {
-  const DetailPage({super.key, required this.card, required this.library});
+  const DetailPage({
+    super.key,
+    required this.card,
+    required this.library,
+    this.drive,
+  });
+  final DriveController? drive;
   final VoiceCard card;
   final CardLibrary library;
   @override
@@ -28,6 +37,7 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
     RecordedCard(:final audioPath) => audioPath,
     _ => null,
   };
+  String? playingPath;
 
   @override
   void initState() {
@@ -37,7 +47,7 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
 
   void pause() {
     generation++;
-    final path = audioPath;
+    final path = playingPath ?? audioPath;
     if (path != null) {
       unawaited(voiceChannel.invokeMethod<void>('stopPlayer', {'path': path}));
     }
@@ -54,7 +64,7 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
 
   Future<void> togglePlay() async {
     if (pending) return;
-    final path = audioPath;
+    var path = audioPath;
     if (path == null) {
       togglePreview();
       return;
@@ -66,6 +76,15 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
     final token = ++generation;
     setState(() => pending = true);
     try {
+      if (widget.drive?.store != null) {
+        path = await widget.drive!.play(widget.card.id);
+        if (Platform.isAndroid && path.endsWith('.caf')) {
+          path = await playableCaf(File(path));
+        }
+        if (!mounted || token != generation) return;
+      }
+      final resolved = path;
+      playingPath = resolved;
       if (position >= widget.card.seconds) {
         positionMs = 0;
         position = 0;
@@ -78,7 +97,7 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
       setState(
         () => timer = Timer.periodic(
           const Duration(milliseconds: 180),
-          (_) => refreshPlayer(path, token),
+          (_) => refreshPlayer(resolved, token),
         ),
       );
     } catch (_) {
@@ -134,6 +153,40 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
     );
   }
 
+  Future<void> resolveConflict(VoiceCard card, String field) async {
+    final h = widget.drive?.store?.histories[card.id];
+    if (h == null) return;
+    final base = h.versions;
+    final s = context.l10n;
+    final chosen = await showDialog<String>(
+      context: context,
+      builder: (c) => SimpleDialog(
+        title: Text(
+          s.driveConflict(field == 'title' ? s.cardTitle : s.transcript),
+        ),
+        children: [
+          for (final value in h.choices(field).cast<String>())
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(c, value),
+              child: Text(value.isEmpty ? s.driveEmpty : value),
+            ),
+        ],
+      ),
+    );
+    if (chosen == null || !mounted) return;
+    try {
+      await widget.library.updateText(card, (
+        title: field == 'title' ? chosen : null,
+        transcript: field == 'transcript' ? chosen : null,
+      ), base: base);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(s.saveError)));
+      }
+    }
+  }
+
   Future<void> confirmDelete(VoiceCard card) async {
     setState(pause);
     final confirmed = await showDialog<bool>(
@@ -144,7 +197,9 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
           scrollable: true,
           title: Text(strings.deleteCardTitle(card.text(strings).title)),
           content: Text(
-            card is RecordedCard
+            widget.drive?.store != null
+                ? strings.driveDelete
+                : card is RecordedCard
                 ? strings.deleteRecordingMessage
                 : strings.deleteSampleMessage,
           ),
@@ -209,7 +264,18 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
     final page = ListenableBuilder(
       listenable: library,
       builder: (context, _) {
-        final card = library.cardById(widget.card.id) ?? widget.card;
+        final card = library.cardById(widget.card.id);
+        if (card == null) {
+          return Scaffold(
+            appBar: AppBar(),
+            body: Center(child: Text(strings.driveRemoved)),
+          );
+        }
+        final history = widget.drive?.store?.histories[card.id];
+        final unavailable =
+            card is RecordedCard &&
+            card.audioPath.isEmpty &&
+            history?.value('audio') == null;
         final text = card.text(strings);
         final saved = library.isSaved(card);
         final related = library.related(card).toList();
@@ -278,6 +344,19 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
                       ),
                       const SizedBox(height: 15),
                       Text(text.title, style: heading(27)),
+                      if (history != null)
+                        for (final field in ['title', 'transcript'])
+                          if (history.choices(field).length > 1)
+                            OutlinedButton(
+                              onPressed: () => resolveConflict(card, field),
+                              child: Text(
+                                strings.driveConflict(
+                                  field == 'title'
+                                      ? strings.cardTitle
+                                      : strings.transcript,
+                                ),
+                              ),
+                            ),
                       const SizedBox(height: 6),
                       Wrap(
                         spacing: 8,
@@ -325,7 +404,9 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
                         child: Row(
                           children: [
                             IconButton.filled(
-                              onPressed: pending ? null : togglePlay,
+                              onPressed: pending || unavailable
+                                  ? null
+                                  : togglePlay,
                               tooltip: timer == null
                                   ? (audioPath == null
                                         ? strings.playDemo
@@ -346,7 +427,9 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
                                     height: 30,
                                     child: CustomPaint(
                                       painter: Waveform(
-                                        progress: position / card.seconds,
+                                        progress: card.seconds == 0
+                                            ? 0
+                                            : position / card.seconds,
                                       ),
                                     ),
                                   ),
@@ -355,7 +438,9 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
                                     spacing: 4,
                                     children: [
                                       Text(
-                                        audioPath == null
+                                        unavailable
+                                            ? strings.driveAudioLocal
+                                            : audioPath == null
                                             ? strings.playbackPreview
                                             : strings.recordedAudio,
                                         style: smallText,
@@ -400,8 +485,11 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
                             Navigator.push(
                               context,
                               MaterialPageRoute<void>(
-                                builder: (_) =>
-                                    DetailPage(card: other, library: library),
+                                builder: (_) => DetailPage(
+                                  card: other,
+                                  library: library,
+                                  drive: widget.drive,
+                                ),
                               ),
                             );
                           },

@@ -4,9 +4,12 @@ import 'appearance.dart';
 import 'gemini_api.dart';
 import 'gemini_settings.dart';
 import 'l10n/l10n.dart';
+import 'sync/drive_controller.dart';
+import 'sync/drive_settings_page.dart';
 
 class SettingsPage extends StatefulWidget {
-  const SettingsPage({super.key});
+  const SettingsPage({super.key, this.drive});
+  final DriveController? drive;
 
   @override
   State<SettingsPage> createState() => _SettingsPageState();
@@ -109,6 +112,18 @@ class _SettingsPageState extends State<SettingsPage> {
         child: Column(
           children: [
             PageBar(s.settings, onBack: () => Navigator.pop(context)),
+            if (widget.drive case final drive?)
+              ListTile(
+                leading: const Icon(Icons.cloud_outlined),
+                title: Text(s.driveTitle),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => DriveSettingsPage(drive: drive),
+                  ),
+                ),
+              ),
             Expanded(
               child: !controller.ready
                   ? const Center(child: CircularProgressIndicator())

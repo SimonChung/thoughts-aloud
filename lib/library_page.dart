@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
@@ -9,6 +10,7 @@ import 'l10n/l10n.dart';
 import 'detail_page.dart';
 import 'studio_page.dart';
 import 'settings_page.dart';
+import 'sync/drive_controller.dart';
 
 class LibraryPage extends StatefulWidget {
   const LibraryPage({super.key, this.store});
@@ -18,8 +20,54 @@ class LibraryPage extends StatefulWidget {
 }
 
 class _LibraryPageState extends State<LibraryPage> {
-  late final library = CardLibrary(widget.store ?? CardStore());
-  late Future<void> loading = library.load();
+  late final localStore = widget.store ?? CardStore();
+  late CardLibrary library = CardLibrary(localStore);
+  DriveController? drive;
+  int revision = 0;
+  late Future<void> loading = initialize();
+  Future<void> initialize() async {
+    if (widget.store == null && drive == null) {
+      final controller = DriveController(localStore);
+      try {
+        await controller.start();
+      } catch (_) {
+        controller.dispose();
+        rethrow;
+      }
+      if (!mounted) {
+        controller.dispose();
+        return;
+      }
+      drive = controller;
+      if (controller.store != null) {
+        library.dispose();
+        library = CardLibrary(controller.store!);
+      }
+      controller.addListener(driveChanged);
+    }
+    await library.load();
+  }
+
+  void driveChanged() {
+    final controller = drive!;
+    if (!mounted || revision == controller.revision) return;
+    revision = controller.revision;
+    final target = controller.store ?? localStore;
+    if (library.store != target) {
+      library.dispose();
+      library = CardLibrary(target);
+      search.clear();
+      savedOnly = false;
+      setState(() => loading = library.load());
+    } else {
+      unawaited(
+        library.load().catchError((Object _) {
+          if (mounted) setState(() => loading = library.load());
+        }),
+      );
+    }
+  }
+
   final search = TextEditingController();
   final searchField = GlobalKey();
   bool savedOnly = false;
@@ -27,6 +75,8 @@ class _LibraryPageState extends State<LibraryPage> {
 
   @override
   void dispose() {
+    drive?.removeListener(driveChanged);
+    drive?.dispose();
     search.dispose();
     library.dispose();
     super.dispose();
@@ -34,7 +84,7 @@ class _LibraryPageState extends State<LibraryPage> {
 
   void open(VoiceCard card) => Navigator.of(context).push(
     MaterialPageRoute<void>(
-      builder: (_) => DetailPage(card: card, library: library),
+      builder: (_) => DetailPage(card: card, library: library, drive: drive),
     ),
   );
 
@@ -63,7 +113,7 @@ class _LibraryPageState extends State<LibraryPage> {
           body: Center(
             child: state.hasError
                 ? TextButton(
-                    onPressed: () => setState(() => loading = library.load()),
+                    onPressed: () => setState(() => loading = initialize()),
                     child: Text(context.l10n.retryLibrary),
                   )
                 : const CircularProgressIndicator(),
@@ -137,7 +187,7 @@ class _LibraryPageState extends State<LibraryPage> {
                   icon: const Icon(Icons.settings_outlined),
                   onPressed: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
-                      builder: (_) => const SettingsPage(),
+                      builder: (_) => SettingsPage(drive: drive),
                     ),
                   ),
                 ),

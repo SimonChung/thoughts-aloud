@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'cards.dart';
 import 'voice_media.dart';
+import 'sync/card_revision.dart' show FieldVersions;
 
 typedef LibraryContents = ({
   List<RecordedCard> cards,
@@ -43,6 +44,7 @@ class CardStore {
       final id = entry.uri.pathSegments.where((s) => s.isNotEmpty).last;
       if (entry is Directory &&
           id != 'bookmarks' &&
+          id != '.drive' &&
           id != 'deleted' &&
           id != 'sample-edits') {
         final json = jsonDecode(
@@ -173,6 +175,14 @@ class CardStore {
         );
     }
   }
+
+  FieldVersions? editVersions(String id) => null;
+
+  Future<void> edit(
+    VoiceCard card,
+    CardTextChanges changes, {
+    FieldVersions? base,
+  }) => updateText(card.withChanges(changes));
 
   Future<void> bookmark(String id, bool saved) async {
     final dir = await Directory('${(await root).path}/bookmarks')

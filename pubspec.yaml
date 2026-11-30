@@ -1,23 +1,29 @@
 name: thoughts_aloud
 description: "想唸 Thoughts Aloud，隨口記下想法的語音卡片 App。"
 publish_to: 'none'
-version: 0.4.0+4
+version: 0.5.0+5
 
 environment:
   sdk: ^3.14.0
 
 dependencies:
+  crypto: ^3.0.8
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  google_sign_in: ^7.2.0
   intl: ^0.20.3
   material_ui: ^1.1.0
+  path: ^1.9.1
+  sqflite: ^2.4.6
+  uuid: ^4.6.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  sqflite_common_ffi: ^2.4.7
 
 flutter:
   generate: true

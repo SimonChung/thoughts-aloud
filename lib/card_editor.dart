@@ -245,6 +245,13 @@ class EditCardPage extends StatefulWidget {
 }
 
 class _EditCardPageState extends State<EditCardPage> {
+  late final Map<String, List<String>>? baseVersions;
+  @override
+  void initState() {
+    super.initState();
+    baseVersions = widget.library.store.editVersions(widget.card.id);
+  }
+
   late final title = TextEditingController(text: widget.initialText.title);
   late final transcript = TextEditingController(
     text: widget.initialText.transcript,
@@ -273,7 +280,7 @@ class _EditCardPageState extends State<EditCardPage> {
     }
     setState(() => saving = true);
     try {
-      await widget.library.updateText(widget.card, changes);
+      await widget.library.updateText(widget.card, changes, base: baseVersions);
       if (mounted) Navigator.pop(context);
     } catch (_) {
       if (!mounted) return;

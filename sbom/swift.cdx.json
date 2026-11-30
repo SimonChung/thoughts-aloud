@@ -1,0 +1,219 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:3d7a3cfc-3525-4561-a679-5c7ff7c709f3",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-30T01:14:32+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "manufacturer": {
+            "name": "Aqua Security Software Ltd."
+          },
+          "group": "aquasecurity",
+          "name": "trivy",
+          "version": "0.76.2"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "8d0dab17-3397-4357-83ba-36ce96fbcae5",
+      "type": "application",
+      "name": ".",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:SchemaVersion",
+          "value": "2"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "90cf62eb-bc28-4e61-bbeb-7be154f227ac",
+      "type": "application",
+      "name": "Package.resolved",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "swift"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:swift/github.com/google/GTMAppAuth@6.0.0",
+      "type": "library",
+      "name": "github.com/google/GTMAppAuth",
+      "version": "6.0.0",
+      "purl": "pkg:swift/github.com/google/GTMAppAuth@6.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/google/GTMAppAuth@6.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "swift"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:swift/github.com/google/GoogleSignIn-iOS@10.1.0",
+      "type": "library",
+      "name": "github.com/google/GoogleSignIn-iOS",
+      "version": "10.1.0",
+      "purl": "pkg:swift/github.com/google/GoogleSignIn-iOS@10.1.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/google/GoogleSignIn-iOS@10.1.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "swift"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:swift/github.com/google/GoogleUtilities@8.1.5",
+      "type": "library",
+      "name": "github.com/google/GoogleUtilities",
+      "version": "8.1.5",
+      "purl": "pkg:swift/github.com/google/GoogleUtilities@8.1.5",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/google/GoogleUtilities@8.1.5"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "swift"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:swift/github.com/google/app-check@12.1.0",
+      "type": "library",
+      "name": "github.com/google/app-check",
+      "version": "12.1.0",
+      "purl": "pkg:swift/github.com/google/app-check@12.1.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/google/app-check@12.1.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "swift"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:swift/github.com/google/gtm-session-fetcher@5.3.1",
+      "type": "library",
+      "name": "github.com/google/gtm-session-fetcher",
+      "version": "5.3.1",
+      "purl": "pkg:swift/github.com/google/gtm-session-fetcher@5.3.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/google/gtm-session-fetcher@5.3.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "swift"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:swift/github.com/google/interop-ios-for-google-sdks@101.0.0",
+      "type": "library",
+      "name": "github.com/google/interop-ios-for-google-sdks",
+      "version": "101.0.0",
+      "purl": "pkg:swift/github.com/google/interop-ios-for-google-sdks@101.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/google/interop-ios-for-google-sdks@101.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "swift"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:swift/github.com/openid/AppAuth-iOS@3.0.0",
+      "type": "library",
+      "name": "github.com/openid/AppAuth-iOS",
+      "version": "3.0.0",
+      "purl": "pkg:swift/github.com/openid/AppAuth-iOS@3.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/openid/AppAuth-iOS@3.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "swift"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "8d0dab17-3397-4357-83ba-36ce96fbcae5",
+      "dependsOn": [
+        "90cf62eb-bc28-4e61-bbeb-7be154f227ac"
+      ]
+    },
+    {
+      "ref": "90cf62eb-bc28-4e61-bbeb-7be154f227ac",
+      "dependsOn": [
+        "pkg:swift/github.com/google/GTMAppAuth@6.0.0",
+        "pkg:swift/github.com/google/GoogleSignIn-iOS@10.1.0",
+        "pkg:swift/github.com/google/GoogleUtilities@8.1.5",
+        "pkg:swift/github.com/google/app-check@12.1.0",
+        "pkg:swift/github.com/google/gtm-session-fetcher@5.3.1",
+        "pkg:swift/github.com/google/interop-ios-for-google-sdks@101.0.0",
+        "pkg:swift/github.com/openid/AppAuth-iOS@3.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:swift/github.com/google/GTMAppAuth@6.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:swift/github.com/google/GoogleSignIn-iOS@10.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:swift/github.com/google/GoogleUtilities@8.1.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:swift/github.com/google/app-check@12.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:swift/github.com/google/gtm-session-fetcher@5.3.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:swift/github.com/google/interop-ios-for-google-sdks@101.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:swift/github.com/openid/AppAuth-iOS@3.0.0",
+      "dependsOn": []
+    }
+  ],
+  "vulnerabilities": []
+}

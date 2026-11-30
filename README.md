@@ -32,7 +32,7 @@ iOS 0.4.0 在完成錄音後，會用 Apple 的裝置端模型閱讀逐字稿並
 
 Android 與 iOS 都可以在卡片匣右上角開啟「設定」，啟用 Gemini，輸入自己的 Gemini API 金鑰並選擇模型。預設為 `gemini-3.5-flash-lite`。點「載入模型清單」可以更新選項，「測試連線」會用一段內建文字驗證目前輸入的金鑰與所選模型。最後點「儲存變更」。金鑰會保存在 iOS Keychain 或透過 Android Keystore 加密的本機檔案，可在設定中更換或移除。
 
-Gemini 預設關閉。在新錄音或已儲存卡片的編輯頁點「用 Gemini 建議標題」，才會將目前的逐字稿直接交給 Google。點「採用」可將建議填入標題欄，儲存卡片後生效。錄音不會上傳。離線時仍可命名及儲存；iOS 的 Apple 本機建議可獨立使用。用量依金鑰所屬專案計算。免費服務可能使用提交的內容改善產品，並由人工審閱，含個資或機密的逐字稿請使用本機功能。[Gemini 資料使用條款](https://ai.google.dev/gemini-api/terms)
+Gemini 預設關閉。在新錄音或已儲存卡片的編輯頁點「用 Gemini 建議標題」，才會將目前的逐字稿直接交給 Google。點「採用」可將建議填入標題欄，儲存卡片後生效。Gemini 只接收逐字稿；另行啟用 Drive 原音同步才會上傳錄音。離線時仍可命名及儲存；iOS 的 Apple 本機建議可獨立使用。用量依金鑰所屬專案計算。免費服務可能使用提交的內容改善產品，並由人工審閱，含個資或機密的逐字稿請使用本機功能。[Gemini 資料使用條款](https://ai.google.dev/gemini-api/terms)
 
 Android 的 Qwen3-0.6B 已在 Redmi Pad SE 8.7 4G 完成離線實機評估，目前保留為實驗。測量方式、原稿結尾與標題結果見 [Redmi 飛航模式測試紀錄](docs/redmi-qwen3-offline-titles.md)。
 
@@ -41,7 +41,15 @@ Android 的 Qwen3-0.6B 已在 Redmi Pad SE 8.7 4G 完成離線實機評估，目
 - 在卡片詳情頁點右上角的鉛筆，可以修改標題與逐字稿。點「儲存變更」後，搜尋和收藏清單會顯示新內容，原始錄音可繼續播放。範例卡片也可以編輯，未修改的欄位仍會跟隨系統語言。
 - 在卡片詳情頁點右上角的垃圾桶，核對卡片標題後點「刪除卡片」。刪除錄音卡會一併移除本機音檔、逐字稿與收藏。內建範例也可以刪除，重新開啟 App 後仍會保留你的選擇。
 - 錄音進入背景時會暫停。返回 App 後可手動繼續。已儲存的音檔、文字與收藏可在離線或重新啟動後使用。
-- 每段錄音由建立它的裝置產生 UUID。儲存時將音檔與文字一起從草稿移入 App 私有卡片匣。捨棄會清除該草稿。各安裝獨立寫入本機檔案，目前沒有中央服務、跨裝置同步或匯入合併功能。
+- 每段錄音由建立它的裝置產生 UUID。本機卡片匣、語音辨識與搜尋可在未登入時使用。
+
+## Google Drive 同步（0.5.0）
+
+1. 開啟「設定 → Google Drive 同步 → 連結 Google 帳號」。目前採 Google 外部測試模式，使用已列入測試名單的帳號。想唸只要求讀寫自己的 Drive 隱藏資料夾。
+2. 核對帳號、本機與雲端卡片數。勾選「合併本機卡片」會複製本機原件到該帳號；留白則直接開啟雲端卡片匣。預設同步文字與收藏，原音需另行勾選。確認後點「開始同步」。
+3. 在另一台裝置連結同一個 Google 帳號。已上傳的原音會在第一次播放時下載並核對完整性。設定頁可查看待傳數量或點「立即同步」。登出會切回原本的本機卡片匣，該帳號未完成的工作留待下次連結。
+
+刪除帳號卡片會同步到其他裝置。兩台離線修改同一段文字時，開啟卡片選擇要保留的版本。Drive 使用 Google 管理的加密金鑰。Google Cloud 專案、登入、同步格式與驗收案例見[設計與設定文件](docs/google-drive-sync-design.md)。
 
 ## 語言
 
@@ -98,4 +106,4 @@ flutter run
 
 ## 套件清單
 
-[Pub 套件 SBOM](sbom/pub.cdx.json) 與 [Android Gradle 元件 SBOM](sbom/android.cdx.json) 採用 CycloneDX 格式，Pub 元件依鎖檔產生，直接、開發與間接相依關係依 `dart pub deps --json` 核對。Android 清單涵蓋應用與測試組態的 Gradle 解析結果。
+[Pub 套件 SBOM](sbom/pub.cdx.json) 與 [Android Gradle 元件 SBOM](sbom/android.cdx.json) 採用 CycloneDX 格式，Pub 元件依鎖檔產生，直接、開發與間接相依關係依 `dart pub deps --json` 核對。Android 清單涵蓋應用與測試組態的 Gradle 解析結果。iOS 原生登入套件依 SwiftPM 鎖檔產生 [Swift 套件 SBOM](sbom/swift.cdx.json)。

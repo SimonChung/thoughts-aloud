@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:2d4d48d4-5408-48ea-999c-160f69dde7b2",
+  "serialNumber": "urn:uuid:d4057350-e302-4749-884e-a6089148b737",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-26T05:45:51+00:00",
+    "timestamp": "2026-11-30T01:14:32+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "2ba3624d-0482-45cc-a4f1-f30cb71478b3",
+      "bom-ref": "aa2989b0-6ede-4bf5-9f14-324de29a546d",
       "type": "application",
       "name": ".",
       "properties": [
@@ -37,7 +37,7 @@
   },
   "components": [
     {
-      "bom-ref": "a8d57401-b0f4-4a12-9cf8-2741dd5370ff",
+      "bom-ref": "740060f9-667b-43ab-bc7c-4ba7ecaccabe",
       "type": "application",
       "name": "pubspec.lock",
       "properties": [
@@ -120,6 +120,23 @@
       ]
     },
     {
+      "bom-ref": "pkg:pub/code_assets@2.2.0",
+      "type": "library",
+      "name": "code_assets",
+      "version": "2.2.0",
+      "purl": "pkg:pub/code_assets@2.2.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "code_assets@2.2.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
       "bom-ref": "pkg:pub/collection@1.19.1",
       "type": "library",
       "name": "collection",
@@ -129,6 +146,23 @@
         {
           "name": "aquasecurity:trivy:PkgID",
           "value": "collection@1.19.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/crypto@3.0.8",
+      "type": "library",
+      "name": "crypto",
+      "version": "3.0.8",
+      "purl": "pkg:pub/crypto@3.0.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "crypto@3.0.8"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -163,6 +197,57 @@
         {
           "name": "aquasecurity:trivy:PkgID",
           "value": "fake_async@1.3.3"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/ffi@2.2.0",
+      "type": "library",
+      "name": "ffi",
+      "version": "2.2.0",
+      "purl": "pkg:pub/ffi@2.2.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "ffi@2.2.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/file@7.0.1",
+      "type": "library",
+      "name": "file",
+      "version": "7.0.1",
+      "purl": "pkg:pub/file@7.0.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "file@7.0.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/fixnum@1.1.1",
+      "type": "library",
+      "name": "fixnum",
+      "version": "1.1.1",
+      "purl": "pkg:pub/fixnum@1.1.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "fixnum@1.1.1"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -231,6 +316,193 @@
         {
           "name": "aquasecurity:trivy:PkgID",
           "value": "flutter_test@0.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/flutter_web_plugins@0.0.0",
+      "type": "library",
+      "name": "flutter_web_plugins",
+      "version": "0.0.0",
+      "purl": "pkg:pub/flutter_web_plugins@0.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "flutter_web_plugins@0.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/glob@2.2.0",
+      "type": "library",
+      "name": "glob",
+      "version": "2.2.0",
+      "purl": "pkg:pub/glob@2.2.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "glob@2.2.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/google_identity_services_web@0.3.3%2B1",
+      "type": "library",
+      "name": "google_identity_services_web",
+      "version": "0.3.3+1",
+      "purl": "pkg:pub/google_identity_services_web@0.3.3%2B1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "google_identity_services_web@0.3.3+1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/google_sign_in@7.2.0",
+      "type": "library",
+      "name": "google_sign_in",
+      "version": "7.2.0",
+      "purl": "pkg:pub/google_sign_in@7.2.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "google_sign_in@7.2.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/google_sign_in_android@7.2.19",
+      "type": "library",
+      "name": "google_sign_in_android",
+      "version": "7.2.19",
+      "purl": "pkg:pub/google_sign_in_android@7.2.19",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "google_sign_in_android@7.2.19"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/google_sign_in_ios@6.4.0",
+      "type": "library",
+      "name": "google_sign_in_ios",
+      "version": "6.4.0",
+      "purl": "pkg:pub/google_sign_in_ios@6.4.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "google_sign_in_ios@6.4.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/google_sign_in_platform_interface@3.1.0",
+      "type": "library",
+      "name": "google_sign_in_platform_interface",
+      "version": "3.1.0",
+      "purl": "pkg:pub/google_sign_in_platform_interface@3.1.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "google_sign_in_platform_interface@3.1.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/google_sign_in_web@1.1.3",
+      "type": "library",
+      "name": "google_sign_in_web",
+      "version": "1.1.3",
+      "purl": "pkg:pub/google_sign_in_web@1.1.3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "google_sign_in_web@1.1.3"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/hooks@2.2.0",
+      "type": "library",
+      "name": "hooks",
+      "version": "2.2.0",
+      "purl": "pkg:pub/hooks@2.2.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "hooks@2.2.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/http@1.6.0",
+      "type": "library",
+      "name": "http",
+      "version": "1.6.0",
+      "purl": "pkg:pub/http@1.6.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "http@1.6.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/http_parser@4.1.2",
+      "type": "library",
+      "name": "http_parser",
+      "version": "4.1.2",
+      "purl": "pkg:pub/http_parser@4.1.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "http_parser@4.1.2"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -341,6 +613,23 @@
       ]
     },
     {
+      "bom-ref": "pkg:pub/logging@1.3.0",
+      "type": "library",
+      "name": "logging",
+      "version": "1.3.0",
+      "purl": "pkg:pub/logging@1.3.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "logging@1.3.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
       "bom-ref": "pkg:pub/matcher@0.12.20",
       "type": "library",
       "name": "matcher",
@@ -409,6 +698,23 @@
       ]
     },
     {
+      "bom-ref": "pkg:pub/native_toolchain_c@0.19.6",
+      "type": "library",
+      "name": "native_toolchain_c",
+      "version": "0.19.6",
+      "purl": "pkg:pub/native_toolchain_c@0.19.6",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "native_toolchain_c@0.19.6"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
       "bom-ref": "pkg:pub/path@1.9.1",
       "type": "library",
       "name": "path",
@@ -418,6 +724,91 @@
         {
           "name": "aquasecurity:trivy:PkgID",
           "value": "path@1.9.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/platform@3.2.0",
+      "type": "library",
+      "name": "platform",
+      "version": "3.2.0",
+      "purl": "pkg:pub/platform@3.2.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "platform@3.2.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/plugin_platform_interface@2.1.8",
+      "type": "library",
+      "name": "plugin_platform_interface",
+      "version": "2.1.8",
+      "purl": "pkg:pub/plugin_platform_interface@2.1.8",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "plugin_platform_interface@2.1.8"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/process@5.0.6",
+      "type": "library",
+      "name": "process",
+      "version": "5.0.6",
+      "purl": "pkg:pub/process@5.0.6",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "process@5.0.6"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/pub_semver@2.2.1",
+      "type": "library",
+      "name": "pub_semver",
+      "version": "2.2.1",
+      "purl": "pkg:pub/pub_semver@2.2.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "pub_semver@2.2.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/record_use@1.1.1",
+      "type": "library",
+      "name": "record_use",
+      "version": "1.1.1",
+      "purl": "pkg:pub/record_use@1.1.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "record_use@1.1.1"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -452,6 +843,125 @@
         {
           "name": "aquasecurity:trivy:PkgID",
           "value": "source_span@1.10.2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/sqflite@2.4.6",
+      "type": "library",
+      "name": "sqflite",
+      "version": "2.4.6",
+      "purl": "pkg:pub/sqflite@2.4.6",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "sqflite@2.4.6"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/sqflite_android@2.4.6",
+      "type": "library",
+      "name": "sqflite_android",
+      "version": "2.4.6",
+      "purl": "pkg:pub/sqflite_android@2.4.6",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "sqflite_android@2.4.6"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/sqflite_common@2.5.17",
+      "type": "library",
+      "name": "sqflite_common",
+      "version": "2.5.17",
+      "purl": "pkg:pub/sqflite_common@2.5.17",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "sqflite_common@2.5.17"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/sqflite_common_ffi@2.4.7",
+      "type": "library",
+      "name": "sqflite_common_ffi",
+      "version": "2.4.7",
+      "purl": "pkg:pub/sqflite_common_ffi@2.4.7",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "sqflite_common_ffi@2.4.7"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/sqflite_darwin@2.4.6",
+      "type": "library",
+      "name": "sqflite_darwin",
+      "version": "2.4.6",
+      "purl": "pkg:pub/sqflite_darwin@2.4.6",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "sqflite_darwin@2.4.6"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/sqflite_platform_interface@2.4.4",
+      "type": "library",
+      "name": "sqflite_platform_interface",
+      "version": "2.4.4",
+      "purl": "pkg:pub/sqflite_platform_interface@2.4.4",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "sqflite_platform_interface@2.4.4"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/sqlite3@3.9.2",
+      "type": "library",
+      "name": "sqlite3",
+      "version": "3.9.2",
+      "purl": "pkg:pub/sqlite3@3.9.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "sqlite3@3.9.2"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -511,6 +1021,23 @@
       ]
     },
     {
+      "bom-ref": "pkg:pub/synchronized@3.6.1%2B1",
+      "type": "library",
+      "name": "synchronized",
+      "version": "3.6.1+1",
+      "purl": "pkg:pub/synchronized@3.6.1%2B1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "synchronized@3.6.1+1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
       "bom-ref": "pkg:pub/term_glyph@1.2.2",
       "type": "library",
       "name": "term_glyph",
@@ -537,6 +1064,40 @@
         {
           "name": "aquasecurity:trivy:PkgID",
           "value": "test_api@0.7.14"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/typed_data@1.4.0",
+      "type": "library",
+      "name": "typed_data",
+      "version": "1.4.0",
+      "purl": "pkg:pub/typed_data@1.4.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "typed_data@1.4.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/uuid@4.6.0",
+      "type": "library",
+      "name": "uuid",
+      "version": "4.6.0",
+      "purl": "pkg:pub/uuid@4.6.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "uuid@4.6.0"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -577,24 +1138,47 @@
           "value": "pub"
         }
       ]
+    },
+    {
+      "bom-ref": "pkg:pub/web@1.1.2",
+      "type": "library",
+      "name": "web",
+      "version": "1.1.2",
+      "purl": "pkg:pub/web@1.1.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "web@1.1.2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/yaml@3.1.4",
+      "type": "library",
+      "name": "yaml",
+      "version": "3.1.4",
+      "purl": "pkg:pub/yaml@3.1.4",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "yaml@3.1.4"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
     }
   ],
   "dependencies": [
     {
-      "ref": "2ba3624d-0482-45cc-a4f1-f30cb71478b3",
+      "ref": "aa2989b0-6ede-4bf5-9f14-324de29a546d",
       "dependsOn": [
-        "a8d57401-b0f4-4a12-9cf8-2741dd5370ff"
-      ]
-    },
-    {
-      "ref": "a8d57401-b0f4-4a12-9cf8-2741dd5370ff",
-      "dependsOn": [
-        "pkg:pub/flutter@0.0.0",
-        "pkg:pub/flutter_lints@6.0.0",
-        "pkg:pub/flutter_localizations@0.0.0",
-        "pkg:pub/flutter_test@0.0.0",
-        "pkg:pub/intl@0.20.3",
-        "pkg:pub/material_ui@1.11.1"
+        "740060f9-667b-43ab-bc7c-4ba7ecaccabe"
       ]
     },
     {
@@ -620,7 +1204,19 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:pub/code_assets@2.2.0",
+      "dependsOn": [
+        "pkg:pub/collection@1.19.1",
+        "pkg:pub/hooks@2.2.0",
+        "pkg:pub/logging@1.3.0"
+      ]
+    },
+    {
       "ref": "pkg:pub/collection@1.19.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pub/crypto@3.0.8",
       "dependsOn": []
     },
     {
@@ -638,6 +1234,21 @@
         "pkg:pub/clock@1.1.3",
         "pkg:pub/collection@1.19.1"
       ]
+    },
+    {
+      "ref": "pkg:pub/ffi@2.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pub/file@7.0.1",
+      "dependsOn": [
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/path@1.9.1"
+      ]
+    },
+    {
+      "ref": "pkg:pub/fixnum@1.1.1",
+      "dependsOn": []
     },
     {
       "ref": "pkg:pub/flutter@0.0.0",
@@ -680,6 +1291,102 @@
         "pkg:pub/stream_channel@2.1.4",
         "pkg:pub/test_api@0.7.14",
         "pkg:pub/vector_math@2.4.3"
+      ]
+    },
+    {
+      "ref": "pkg:pub/flutter_web_plugins@0.0.0",
+      "dependsOn": [
+        "pkg:pub/flutter@0.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:pub/glob@2.2.0",
+      "dependsOn": [
+        "pkg:pub/async@2.13.1",
+        "pkg:pub/collection@1.19.1",
+        "pkg:pub/file@7.0.1",
+        "pkg:pub/path@1.9.1",
+        "pkg:pub/string_scanner@1.4.1"
+      ]
+    },
+    {
+      "ref": "pkg:pub/google_identity_services_web@0.3.3%2B1",
+      "dependsOn": [
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/web@1.1.2"
+      ]
+    },
+    {
+      "ref": "pkg:pub/google_sign_in@7.2.0",
+      "dependsOn": [
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/google_sign_in_android@7.2.19",
+        "pkg:pub/google_sign_in_ios@6.4.0",
+        "pkg:pub/google_sign_in_platform_interface@3.1.0",
+        "pkg:pub/google_sign_in_web@1.1.3"
+      ]
+    },
+    {
+      "ref": "pkg:pub/google_sign_in_android@7.2.19",
+      "dependsOn": [
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/google_sign_in_platform_interface@3.1.0",
+        "pkg:pub/meta@1.19.0"
+      ]
+    },
+    {
+      "ref": "pkg:pub/google_sign_in_ios@6.4.0",
+      "dependsOn": [
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/google_sign_in_platform_interface@3.1.0",
+        "pkg:pub/meta@1.19.0"
+      ]
+    },
+    {
+      "ref": "pkg:pub/google_sign_in_platform_interface@3.1.0",
+      "dependsOn": [
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/plugin_platform_interface@2.1.8"
+      ]
+    },
+    {
+      "ref": "pkg:pub/google_sign_in_web@1.1.3",
+      "dependsOn": [
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/flutter_web_plugins@0.0.0",
+        "pkg:pub/google_identity_services_web@0.3.3%2B1",
+        "pkg:pub/google_sign_in_platform_interface@3.1.0",
+        "pkg:pub/http@1.6.0",
+        "pkg:pub/web@1.1.2"
+      ]
+    },
+    {
+      "ref": "pkg:pub/hooks@2.2.0",
+      "dependsOn": [
+        "pkg:pub/collection@1.19.1",
+        "pkg:pub/crypto@3.0.8",
+        "pkg:pub/logging@1.3.0",
+        "pkg:pub/pub_semver@2.2.1",
+        "pkg:pub/record_use@1.1.1",
+        "pkg:pub/yaml@3.1.4"
+      ]
+    },
+    {
+      "ref": "pkg:pub/http@1.6.0",
+      "dependsOn": [
+        "pkg:pub/async@2.13.1",
+        "pkg:pub/http_parser@4.1.2",
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/web@1.1.2"
+      ]
+    },
+    {
+      "ref": "pkg:pub/http_parser@4.1.2",
+      "dependsOn": [
+        "pkg:pub/collection@1.19.1",
+        "pkg:pub/source_span@1.10.2",
+        "pkg:pub/string_scanner@1.4.1",
+        "pkg:pub/typed_data@1.4.0"
       ]
     },
     {
@@ -729,6 +1436,10 @@
       ]
     },
     {
+      "ref": "pkg:pub/logging@1.3.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:pub/matcher@0.12.20",
       "dependsOn": [
         "pkg:pub/async@2.13.1",
@@ -761,8 +1472,55 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:pub/native_toolchain_c@0.19.6",
+      "dependsOn": [
+        "pkg:pub/code_assets@2.2.0",
+        "pkg:pub/file@7.0.1",
+        "pkg:pub/glob@2.2.0",
+        "pkg:pub/hooks@2.2.0",
+        "pkg:pub/logging@1.3.0",
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/process@5.0.6",
+        "pkg:pub/pub_semver@2.2.1"
+      ]
+    },
+    {
       "ref": "pkg:pub/path@1.9.1",
       "dependsOn": []
+    },
+    {
+      "ref": "pkg:pub/platform@3.2.0",
+      "dependsOn": [
+        "pkg:pub/meta@1.19.0"
+      ]
+    },
+    {
+      "ref": "pkg:pub/plugin_platform_interface@2.1.8",
+      "dependsOn": [
+        "pkg:pub/meta@1.19.0"
+      ]
+    },
+    {
+      "ref": "pkg:pub/process@5.0.6",
+      "dependsOn": [
+        "pkg:pub/file@7.0.1",
+        "pkg:pub/path@1.9.1",
+        "pkg:pub/platform@3.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:pub/pub_semver@2.2.1",
+      "dependsOn": [
+        "pkg:pub/collection@1.19.1"
+      ]
+    },
+    {
+      "ref": "pkg:pub/record_use@1.1.1",
+      "dependsOn": [
+        "pkg:pub/collection@1.19.1",
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/pub_semver@2.2.1"
+      ]
     },
     {
       "ref": "pkg:pub/sky_engine@0.0.0",
@@ -774,6 +1532,79 @@
         "pkg:pub/collection@1.19.1",
         "pkg:pub/path@1.9.1",
         "pkg:pub/term_glyph@1.2.2"
+      ]
+    },
+    {
+      "ref": "pkg:pub/sqflite@2.4.6",
+      "dependsOn": [
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/path@1.9.1",
+        "pkg:pub/sqflite_android@2.4.6",
+        "pkg:pub/sqflite_common@2.5.17",
+        "pkg:pub/sqflite_darwin@2.4.6",
+        "pkg:pub/sqflite_platform_interface@2.4.4"
+      ]
+    },
+    {
+      "ref": "pkg:pub/sqflite_android@2.4.6",
+      "dependsOn": [
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/path@1.9.1",
+        "pkg:pub/sqflite_common@2.5.17",
+        "pkg:pub/sqflite_platform_interface@2.4.4"
+      ]
+    },
+    {
+      "ref": "pkg:pub/sqflite_common@2.5.17",
+      "dependsOn": [
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/path@1.9.1",
+        "pkg:pub/synchronized@3.6.1%2B1"
+      ]
+    },
+    {
+      "ref": "pkg:pub/sqflite_common_ffi@2.4.7",
+      "dependsOn": [
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/path@1.9.1",
+        "pkg:pub/sqflite_common@2.5.17",
+        "pkg:pub/sqlite3@3.9.2",
+        "pkg:pub/synchronized@3.6.1%2B1"
+      ]
+    },
+    {
+      "ref": "pkg:pub/sqflite_darwin@2.4.6",
+      "dependsOn": [
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/path@1.9.1",
+        "pkg:pub/sqflite_common@2.5.17",
+        "pkg:pub/sqflite_platform_interface@2.4.4"
+      ]
+    },
+    {
+      "ref": "pkg:pub/sqflite_platform_interface@2.4.4",
+      "dependsOn": [
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/platform@3.2.0",
+        "pkg:pub/plugin_platform_interface@2.1.8",
+        "pkg:pub/sqflite_common@2.5.17"
+      ]
+    },
+    {
+      "ref": "pkg:pub/sqlite3@3.9.2",
+      "dependsOn": [
+        "pkg:pub/code_assets@2.2.0",
+        "pkg:pub/collection@1.19.1",
+        "pkg:pub/crypto@3.0.8",
+        "pkg:pub/ffi@2.2.0",
+        "pkg:pub/hooks@2.2.0",
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/native_toolchain_c@0.19.6",
+        "pkg:pub/path@1.9.1",
+        "pkg:pub/typed_data@1.4.0",
+        "pkg:pub/web@1.1.2"
       ]
     },
     {
@@ -795,6 +1626,10 @@
       ]
     },
     {
+      "ref": "pkg:pub/synchronized@3.6.1%2B1",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:pub/term_glyph@1.2.2",
       "dependsOn": []
     },
@@ -813,12 +1648,54 @@
       ]
     },
     {
+      "ref": "740060f9-667b-43ab-bc7c-4ba7ecaccabe",
+      "dependsOn": [
+        "pkg:pub/crypto@3.0.8",
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/flutter_lints@6.0.0",
+        "pkg:pub/flutter_localizations@0.0.0",
+        "pkg:pub/flutter_test@0.0.0",
+        "pkg:pub/google_sign_in@7.2.0",
+        "pkg:pub/intl@0.20.3",
+        "pkg:pub/material_ui@1.11.1",
+        "pkg:pub/path@1.9.1",
+        "pkg:pub/sqflite@2.4.6",
+        "pkg:pub/sqflite_common_ffi@2.4.7",
+        "pkg:pub/uuid@4.6.0"
+      ]
+    },
+    {
+      "ref": "pkg:pub/typed_data@1.4.0",
+      "dependsOn": [
+        "pkg:pub/collection@1.19.1"
+      ]
+    },
+    {
+      "ref": "pkg:pub/uuid@4.6.0",
+      "dependsOn": [
+        "pkg:pub/crypto@3.0.8",
+        "pkg:pub/fixnum@1.1.1"
+      ]
+    },
+    {
       "ref": "pkg:pub/vector_math@2.4.3",
       "dependsOn": []
     },
     {
       "ref": "pkg:pub/vm_service@15.4.0",
       "dependsOn": []
+    },
+    {
+      "ref": "pkg:pub/web@1.1.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pub/yaml@3.1.4",
+      "dependsOn": [
+        "pkg:pub/collection@1.19.1",
+        "pkg:pub/source_span@1.10.2",
+        "pkg:pub/string_scanner@1.4.1"
+      ]
     }
   ],
   "vulnerabilities": []

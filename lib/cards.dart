@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import 'card_store.dart';
 import 'voice_media.dart';
+import 'sync/card_revision.dart' show FieldVersions;
 import 'l10n/generated/app_localizations.dart';
 
 enum Cover { sunset, ripple, steps, blush }
@@ -146,8 +147,23 @@ class CardLibrary extends ChangeNotifier {
 
   CardLibrary(this.store);
 
+  bool _disposed = false;
+  int _loadVersion = 0;
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+
+  @override
+  void notifyListeners() {
+    if (!_disposed) super.notifyListeners();
+  }
+
   Future<void> load() async {
+    final version = ++_loadVersion;
     final data = await store.load();
+    if (_disposed || version != _loadVersion) return;
     _cards
       ..clear()
       ..addAll(data.cards)
@@ -166,6 +182,7 @@ class CardLibrary extends ChangeNotifier {
       }
     }
     _bookmarks.removeAll(data.deletedSamples);
+    notifyListeners();
   }
 
   int get count => _cards.length;
@@ -226,15 +243,18 @@ class CardLibrary extends ChangeNotifier {
     }
   }
 
-  Future<void> updateText(VoiceCard card, CardTextChanges changes) async {
-    if (!_cards.contains(card) || !_saving.add(card.id)) {
+  Future<void> updateText(
+    VoiceCard card,
+    CardTextChanges changes, {
+    FieldVersions? base,
+  }) async {
+    if (cardById(card.id) == null || !_saving.add(card.id)) {
       throw StateError('Card is no longer available for editing');
     }
     notifyListeners();
     try {
-      final updated = card.withChanges(changes);
-      await store.updateText(updated);
-      _cards[_cards.indexOf(card)] = updated;
+      await store.edit(card, changes, base: base);
+      await load();
     } finally {
       _saving.remove(card.id);
       notifyListeners();
@@ -247,6 +267,7 @@ class CardLibrary extends ChangeNotifier {
     int seconds,
   ) async {
     final card = await store.save(draft, content, DateTime.now(), seconds);
+    _cards.removeWhere((existing) => existing.id == card.id);
     _cards.insert(0, card);
     notifyListeners();
     return card;
