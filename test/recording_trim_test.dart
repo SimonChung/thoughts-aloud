@@ -14,8 +14,9 @@ const rate = 16000;
 Uint8List recording({
   required bool caf,
   required bool Function(int ms) voiced,
+  int durationMs = 4000,
 }) {
-  const frames = 4 * rate;
+  final frames = durationMs * rate ~/ 1000;
   final stride = caf ? 8 : 2; // Float stereo or integer mono.
   final header = caf ? 68 : 44;
   final size = frames * stride;
@@ -166,6 +167,77 @@ void main() {
       expect(r.cues.last.startMs, 1200);
       expect(r.cues.last.endMs, isNull);
       expect(r.cues.last.estimated, isFalse);
+    },
+  );
+
+  test('an early sound and a phrase timestamp in silence do not pin the tablet recording', () async {
+    // Synthetic reconstruction of the timing observed on the Redmi. The
+    // actual recording stays private.
+    final bytes = recording(
+      caf: false,
+      durationMs: 13684,
+      voiced: (ms) =>
+          (ms >= 500 && ms < 780) ||
+          (ms >= 9050 && ms < 9080) ||
+          (ms >= 11580 && ms < 13160),
+    );
+    final f = await File('${dir.path}/voice.wav').writeAsBytes(bytes);
+    final result = await finishRecording(f.path, 13684, 'phrase', const [
+      SpeechCue('phrase', 9700, null),
+    ], complete: true);
+    expect(result.milliseconds, 2580);
+    expect(result.cues.single.toJson(), {
+      'text': 'phrase',
+      'startMs': 500,
+      'estimated': true,
+    });
+    expect(
+      (await f.readAsBytes()).sublist(44),
+      bytes.sublist(44 + 11080 * 32, 44 + 13660 * 32),
+    );
+  });
+
+  test(
+    'keeps sustained early speech even when the first timestamp is late',
+    () async {
+      final bytes = recording(
+        caf: false,
+        voiced: (ms) =>
+            (ms >= 200 && ms < 480) ||
+            (ms >= 600 && ms < 950) ||
+            (ms >= 2800 && ms < 3600),
+      );
+      final f = await File('${dir.path}/voice.wav').writeAsBytes(bytes);
+      final result = await finishRecording(f.path, 4000, 'phrase', const [
+        SpeechCue('phrase', 2800, null),
+      ], complete: true);
+      expect(result.cues.single.startMs, 2800);
+      expect(result.cues.single.estimated, isFalse);
+      expect(await f.readAsBytes(), bytes);
+    },
+  );
+
+  test(
+    'preserves a soft first word at its reported start after an isolated noise',
+    () async {
+      final bytes = recording(
+        caf: false,
+        voiced: (ms) => (ms >= 100 && ms < 300) || (ms >= 2800 && ms < 3400),
+      );
+      final samples = ByteData.sublistView(bytes);
+      for (var frame = rate * 14 ~/ 10; frame < rate * 16 ~/ 10; frame++) {
+        samples.setInt16(44 + 2 * frame, 54, Endian.little);
+      }
+      final f = await File('${dir.path}/voice.wav').writeAsBytes(bytes);
+      final result = await finishRecording(f.path, 4000, 'phrase', const [
+        SpeechCue('phrase', 1400, null),
+      ], complete: true);
+      expect(result.cues.single.startMs, 500);
+      expect(result.cues.single.estimated, isFalse);
+      expect(
+        (await f.readAsBytes()).sublist(44),
+        bytes.sublist(44 + 900 * 32, 44 + 3900 * 32),
+      );
     },
   );
 

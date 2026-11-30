@@ -50,7 +50,12 @@ PreparedRecording _prepareRecording(
           cues.any((c) => c.startMs >= duration || (c.endMs ?? 0) > duration)) {
         return (milliseconds: capturedMs, cues: const <SpeechCue>[]);
       }
-      final first = _speechOnsetFrame(input, pcm);
+      final firstCue = cues.firstOrNull;
+      final first = _speechOnsetFrame(
+        input,
+        pcm,
+        startOnlyMs: firstCue?.endMs == null ? firstCue?.startMs : null,
+      );
       if (first == null) return original;
       final last = _lastSoundFrame(input, pcm);
       if (last == null || last < first) return original;
@@ -67,12 +72,12 @@ PreparedRecording _prepareRecording(
       var timed = cues;
       if (cues.isEmpty) {
         timed = [SpeechCue(text, firstMs, endMs, estimated: true)];
-      } else if (cues.first.startMs == 0 &&
-          cues.first.endMs == null &&
-          firstMs > 500 &&
-          (cues.length == 1 || cues[1].startMs > firstMs + 50)) {
-        // Some Android services supply a placeholder zero alongside real later
-        // word starts. Estimate that first start only when it fits the sequence.
+      } else if (cues.first.endMs == null &&
+          firstMs - cues.first.startMs > 500 &&
+          (cues.length == 1 ||
+              (cues.first.startMs == 0 && cues[1].startMs > firstMs + 50))) {
+        // Android may place a whole phrase in the quiet lead-in, or give a
+        // placeholder zero before real word starts. Mark the correction as estimated.
         timed = [
           SpeechCue(cues.first.text, firstMs, null, estimated: true),
           ...cues.skip(1),
@@ -140,7 +145,11 @@ PreparedRecording _prepareRecording(
 
 /// Use 10 ms RMS windows so a single handling click cannot become the first
 /// word. Only a quiet, reasonably steady opening is used to estimate room tone.
-int? _speechOnsetFrame(RandomAccessFile input, RecordingPcm pcm) {
+int? _speechOnsetFrame(
+  RandomAccessFile input,
+  RecordingPcm pcm, {
+  int? startOnlyMs,
+}) {
   final window = math.max(1, (pcm.rate / 100).round());
   // Microphones may first deliver muted buffers as they open. Keep those
   // windows out of the noise-floor estimate, but scan them on the file timeline.
@@ -158,17 +167,35 @@ int? _speechOnsetFrame(RandomAccessFile input, RecordingPcm pcm) {
     }
   }
 
+  final anchor = (startOnlyMs ?? 0) * pcm.rate ~/ 1000;
+  final margin = (pcm.rate / 2).ceil();
   var frame = 0, activeWindows = 0;
+  int? firstCandidate, groupStart, previousEnd;
   for (final level in _windowLevels(input, pcm, window)) {
-    if (level >= threshold) {
+    // Near a reported start, keep softer sounds that could be a quiet first word.
+    final nearCue = anchor > 0 && frame >= anchor - margin;
+    if (level >= (nearCue ? threshold * 0.75 : threshold)) {
       activeWindows++;
-      if (activeWindows == 4) return frame - 3 * window;
+      if (activeWindows >= 4) {
+        final start = frame - 3 * window;
+        final end = frame + window;
+        firstCandidate ??= start;
+        if (previousEnd == null || start - previousEnd > margin) {
+          groupStart = start;
+        }
+        previousEnd = end;
+        // Ignore a brief, isolated sound far before the first timed phrase.
+        // Keep earlier sustained speech, including syllables separated by short pauses.
+        if (end >= anchor - margin || end - groupStart! >= margin) {
+          return groupStart;
+        }
+      }
     } else {
       activeWindows = 0;
     }
     frame += window;
   }
-  return null;
+  return firstCandidate;
 }
 
 Iterable<double> _windowLevels(
