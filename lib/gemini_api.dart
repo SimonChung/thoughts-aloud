@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'network_policy.dart';
+
 const defaultGeminiModel = 'gemini-3.5-flash-lite';
 const geminiConnectionSample = '原訂週五上線，最後決定改到下週一再評估。';
 
@@ -10,12 +12,14 @@ enum GeminiFailure implements Exception {
   model,
   quota,
   network,
+  wifiRequired,
   response,
   service,
 }
 
 class GeminiApi {
-  const GeminiApi();
+  const GeminiApi(this.network);
+  final NetworkPolicy network;
 
   Future<List<String>> models(String key) async {
     final ids = <String>{};
@@ -111,8 +115,7 @@ class GeminiApi {
     Map<String, dynamic>? body,
   }) async {
     if (!RegExp(r'^[!-~]+$').hasMatch(key)) throw GeminiFailure.key;
-    final client = HttpClient()
-      ..connectionTimeout = const Duration(seconds: 12);
+    final client = CloudHttpClient(network, const Duration(seconds: 12));
     final uri = Uri.https(
       'generativelanguage.googleapis.com',
       '/v1beta/$path',
@@ -151,14 +154,20 @@ class GeminiApi {
 
     try {
       return await send().timeout(const Duration(seconds: 45));
+    } on NetworkBlock catch (reason) {
+      throw reason == NetworkBlock.wifiRequired
+          ? GeminiFailure.wifiRequired
+          : GeminiFailure.network;
     } on IOException {
-      throw GeminiFailure.network;
+      throw network.blocked == NetworkBlock.wifiRequired
+          ? GeminiFailure.wifiRequired
+          : GeminiFailure.network;
     } on TimeoutException {
       throw GeminiFailure.network;
     } on FormatException {
       throw GeminiFailure.response;
     } finally {
-      client.close(force: true);
+      client.close();
     }
   }
 }

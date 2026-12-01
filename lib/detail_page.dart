@@ -8,6 +8,7 @@ import 'card_editor.dart';
 import 'cards.dart';
 import 'voice_media.dart';
 import 'l10n/l10n.dart';
+import 'network_policy.dart';
 import 'sync/drive_controller.dart';
 import 'sync/caf_playback.dart';
 
@@ -101,8 +102,12 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
           (_) => refreshPlayer(resolved, token),
         ),
       );
-    } catch (_) {
-      if (mounted && generation == token) playbackError();
+    } catch (error) {
+      if (mounted && generation == token) {
+        playbackError(
+          error == NetworkBlock.wifiRequired ? context.l10n.wifiRequired : null,
+        );
+      }
     } finally {
       if (mounted) setState(() => pending = false);
     }
@@ -138,9 +143,8 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
   String cueTime(int milliseconds) =>
       '${timecode(milliseconds ~/ 1000)}.${(milliseconds % 1000).toString().padLeft(3, '0')}';
 
-  void playbackError() =>
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(context.l10n.playError)));
+  void playbackError([String? message]) => ScaffoldMessenger.of(context)
+      .showSnackBar(SnackBar(content: Text(message ?? context.l10n.playError)));
 
   void openEditor(VoiceCard card) {
     setState(pause);

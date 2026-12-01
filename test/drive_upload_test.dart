@@ -6,6 +6,7 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:thoughts_aloud/sync/drive_api.dart';
+import 'package:thoughts_aloud/network_policy.dart';
 
 class TestAuthorization extends Fake
     implements GoogleSignInAuthorizationClient {
@@ -22,6 +23,8 @@ class TestAccount extends Fake implements GoogleSignInAccount {
   @override
   final authorizationClient = TestAuthorization();
 }
+
+class LoopbackOverrides extends HttpOverrides {}
 
 class LoopbackClient extends Fake implements HttpClient {
   LoopbackClient(this.client, this.port);
@@ -50,12 +53,23 @@ class LoopbackClient extends Fake implements HttpClient {
 }
 
 void main() {
+  final binding = TestWidgetsFlutterBinding.ensureInitialized();
   test('an interrupted Drive upload resumes at the confirmed offset and verifies the completed file', () async {
     final root = await Directory.systemTemp.createTemp('drive_upload');
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
-    final client = HttpClient();
+    var route = 'cellular';
+    binding.defaultBinaryMessenger.setMockMethodCallHandler(networkChannel, (
+      call,
+    ) async {
+      return switch (call.method) {
+        'route' => route,
+        'readMobileData' => false,
+        _ => null,
+      };
+    });
+    final network = NetworkPolicy();
+    addTearDown(network.dispose);
     addTearDown(() async {
-      client.close(force: true);
       await server.close(force: true);
       await root.delete(recursive: true);
     });
@@ -118,25 +132,38 @@ void main() {
         await response.close();
       }
     });
-    await HttpOverrides.runZoned(() async {
-      final drive = DriveApi(TestAccount());
-      String? checkpoint;
-      final tags = {'type': 'audio', 'card': 'card'};
-      Future<void> attempt() =>
-          drive.upload('same-id', tags, file, checkpoint, (value) async {
-            checkpoint = value;
-          }, () => true);
-      try {
-        await expectLater(
-          attempt(),
-          throwsA(isA<DriveFailure>().having((e) => e.status, 'status', 503)),
-        );
-        expect(checkpoint, session);
-        await attempt();
-      } finally {
-        drive.close();
-      }
-    }, createHttpClient: (_) => LoopbackClient(client, server.port));
+    await HttpOverrides.runZoned(
+      () async {
+        final drive = DriveApi(TestAccount(), network);
+        String? checkpoint;
+        final tags = {'type': 'audio', 'card': 'card'};
+        Future<void> attempt() =>
+            drive.upload('same-id', tags, file, checkpoint, (value) async {
+              checkpoint = value;
+            }, () => true);
+        try {
+          await expectLater(attempt(), throwsA(NetworkBlock.wifiRequired));
+          expect(starts, 0);
+          await network.setMobileData(true);
+          await expectLater(
+            attempt(),
+            throwsA(isA<DriveFailure>().having((e) => e.status, 'status', 503)),
+          );
+          expect(checkpoint, session);
+          await network.setMobileData(false);
+          await expectLater(attempt(), throwsA(NetworkBlock.wifiRequired));
+          expect(checkpoint, session);
+          route = 'wifi';
+          await attempt();
+        } finally {
+          drive.close();
+        }
+      },
+      createHttpClient: (_) => LoopbackClient(
+        LoopbackOverrides().createHttpClient(null),
+        server.port,
+      ),
+    );
     final size = original.length;
     expect(starts, 1);
     expect(checksums, 1);

@@ -6,29 +6,30 @@ import 'gemini_api.dart';
 import 'gemini_settings.dart';
 import 'l10n/l10n.dart';
 import 'library_page.dart';
+import 'network_policy.dart';
 
 void main() => runApp(const ThoughtsAloudApp());
 
 class ThoughtsAloudApp extends StatefulWidget {
-  const ThoughtsAloudApp({
-    super.key,
-    this.store,
-    this.geminiApi = const GeminiApi(),
-  });
+  const ThoughtsAloudApp({super.key, this.store, this.geminiApi});
   final CardStore? store;
 
-  final GeminiApi geminiApi;
+  final GeminiApi? geminiApi;
 
   @override
   State<ThoughtsAloudApp> createState() => _ThoughtsAloudAppState();
 }
 
 class _ThoughtsAloudAppState extends State<ThoughtsAloudApp> {
-  late final controller = GeminiController(widget.geminiApi)..load();
+  late final network = NetworkPolicy();
+  late final controller = GeminiController(
+    widget.geminiApi ?? GeminiApi(network),
+  )..load();
 
   @override
   void dispose() {
     controller.dispose();
+    network.dispose();
     super.dispose();
   }
 
@@ -47,7 +48,7 @@ class _ThoughtsAloudAppState extends State<ThoughtsAloudApp> {
         AppLocalizations.delegate,
         ...GlobalMaterialLocalizations.delegates,
       ],
-      home: LibraryPage(store: widget.store),
+      home: LibraryPage(store: widget.store, network: network),
     ),
   );
 }

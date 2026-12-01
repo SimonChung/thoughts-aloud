@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:4d2cba77-fbf2-47ea-aa8e-85c6f1a69109",
+  "serialNumber": "urn:uuid:83262c84-6c15-4fb1-8357-77d680b2179e",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-30T01:15:02+00:00",
+    "timestamp": "2026-12-01T16:28:39+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "799750ec-a3b4-4f44-a134-5a50838a1c9d",
+      "bom-ref": "716ed981-ac48-4de2-94c5-a88d0ae04c5d",
       "type": "application",
       "name": ".",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "3f56d103-604d-478f-ab9f-1360b29ba15e",
+      "bom-ref": "c2eade44-3396-4845-a3cf-287714967144",
       "type": "application",
       "name": "gradle.lockfile",
       "properties": [
@@ -1541,16 +1541,16 @@
       ]
     },
     {
-      "bom-ref": "pkg:maven/io.flutter/arm64_v8a_debug@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "bom-ref": "pkg:maven/io.flutter/arm64_v8a_debug@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "type": "library",
       "group": "io.flutter",
       "name": "arm64_v8a_debug",
-      "version": "1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
-      "purl": "pkg:maven/io.flutter/arm64_v8a_debug@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "version": "1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
+      "purl": "pkg:maven/io.flutter/arm64_v8a_debug@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "io.flutter:arm64_v8a_debug:1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee"
+          "value": "io.flutter:arm64_v8a_debug:1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -1559,16 +1559,16 @@
       ]
     },
     {
-      "bom-ref": "pkg:maven/io.flutter/arm64_v8a_profile@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "bom-ref": "pkg:maven/io.flutter/arm64_v8a_profile@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "type": "library",
       "group": "io.flutter",
       "name": "arm64_v8a_profile",
-      "version": "1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
-      "purl": "pkg:maven/io.flutter/arm64_v8a_profile@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "version": "1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
+      "purl": "pkg:maven/io.flutter/arm64_v8a_profile@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "io.flutter:arm64_v8a_profile:1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee"
+          "value": "io.flutter:arm64_v8a_profile:1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -1577,16 +1577,16 @@
       ]
     },
     {
-      "bom-ref": "pkg:maven/io.flutter/arm64_v8a_release@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "bom-ref": "pkg:maven/io.flutter/arm64_v8a_release@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "type": "library",
       "group": "io.flutter",
       "name": "arm64_v8a_release",
-      "version": "1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
-      "purl": "pkg:maven/io.flutter/arm64_v8a_release@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "version": "1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
+      "purl": "pkg:maven/io.flutter/arm64_v8a_release@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "io.flutter:arm64_v8a_release:1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee"
+          "value": "io.flutter:arm64_v8a_release:1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -1595,16 +1595,16 @@
       ]
     },
     {
-      "bom-ref": "pkg:maven/io.flutter/armeabi_v7a_debug@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "bom-ref": "pkg:maven/io.flutter/armeabi_v7a_debug@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "type": "library",
       "group": "io.flutter",
       "name": "armeabi_v7a_debug",
-      "version": "1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
-      "purl": "pkg:maven/io.flutter/armeabi_v7a_debug@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "version": "1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
+      "purl": "pkg:maven/io.flutter/armeabi_v7a_debug@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "io.flutter:armeabi_v7a_debug:1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee"
+          "value": "io.flutter:armeabi_v7a_debug:1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -1613,16 +1613,16 @@
       ]
     },
     {
-      "bom-ref": "pkg:maven/io.flutter/armeabi_v7a_profile@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "bom-ref": "pkg:maven/io.flutter/armeabi_v7a_profile@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "type": "library",
       "group": "io.flutter",
       "name": "armeabi_v7a_profile",
-      "version": "1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
-      "purl": "pkg:maven/io.flutter/armeabi_v7a_profile@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "version": "1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
+      "purl": "pkg:maven/io.flutter/armeabi_v7a_profile@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "io.flutter:armeabi_v7a_profile:1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee"
+          "value": "io.flutter:armeabi_v7a_profile:1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -1631,16 +1631,16 @@
       ]
     },
     {
-      "bom-ref": "pkg:maven/io.flutter/armeabi_v7a_release@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "bom-ref": "pkg:maven/io.flutter/armeabi_v7a_release@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "type": "library",
       "group": "io.flutter",
       "name": "armeabi_v7a_release",
-      "version": "1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
-      "purl": "pkg:maven/io.flutter/armeabi_v7a_release@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "version": "1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
+      "purl": "pkg:maven/io.flutter/armeabi_v7a_release@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "io.flutter:armeabi_v7a_release:1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee"
+          "value": "io.flutter:armeabi_v7a_release:1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -1649,16 +1649,16 @@
       ]
     },
     {
-      "bom-ref": "pkg:maven/io.flutter/flutter_embedding_debug@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "bom-ref": "pkg:maven/io.flutter/flutter_embedding_debug@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "type": "library",
       "group": "io.flutter",
       "name": "flutter_embedding_debug",
-      "version": "1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
-      "purl": "pkg:maven/io.flutter/flutter_embedding_debug@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "version": "1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
+      "purl": "pkg:maven/io.flutter/flutter_embedding_debug@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "io.flutter:flutter_embedding_debug:1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee"
+          "value": "io.flutter:flutter_embedding_debug:1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -1667,16 +1667,16 @@
       ]
     },
     {
-      "bom-ref": "pkg:maven/io.flutter/flutter_embedding_profile@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "bom-ref": "pkg:maven/io.flutter/flutter_embedding_profile@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "type": "library",
       "group": "io.flutter",
       "name": "flutter_embedding_profile",
-      "version": "1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
-      "purl": "pkg:maven/io.flutter/flutter_embedding_profile@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "version": "1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
+      "purl": "pkg:maven/io.flutter/flutter_embedding_profile@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "io.flutter:flutter_embedding_profile:1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee"
+          "value": "io.flutter:flutter_embedding_profile:1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -1685,16 +1685,16 @@
       ]
     },
     {
-      "bom-ref": "pkg:maven/io.flutter/flutter_embedding_release@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "bom-ref": "pkg:maven/io.flutter/flutter_embedding_release@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "type": "library",
       "group": "io.flutter",
       "name": "flutter_embedding_release",
-      "version": "1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
-      "purl": "pkg:maven/io.flutter/flutter_embedding_release@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "version": "1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
+      "purl": "pkg:maven/io.flutter/flutter_embedding_release@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "io.flutter:flutter_embedding_release:1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee"
+          "value": "io.flutter:flutter_embedding_release:1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -1703,16 +1703,16 @@
       ]
     },
     {
-      "bom-ref": "pkg:maven/io.flutter/x86_64_debug@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "bom-ref": "pkg:maven/io.flutter/x86_64_debug@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "type": "library",
       "group": "io.flutter",
       "name": "x86_64_debug",
-      "version": "1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
-      "purl": "pkg:maven/io.flutter/x86_64_debug@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "version": "1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
+      "purl": "pkg:maven/io.flutter/x86_64_debug@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "io.flutter:x86_64_debug:1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee"
+          "value": "io.flutter:x86_64_debug:1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -1721,16 +1721,16 @@
       ]
     },
     {
-      "bom-ref": "pkg:maven/io.flutter/x86_64_profile@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "bom-ref": "pkg:maven/io.flutter/x86_64_profile@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "type": "library",
       "group": "io.flutter",
       "name": "x86_64_profile",
-      "version": "1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
-      "purl": "pkg:maven/io.flutter/x86_64_profile@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "version": "1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
+      "purl": "pkg:maven/io.flutter/x86_64_profile@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "io.flutter:x86_64_profile:1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee"
+          "value": "io.flutter:x86_64_profile:1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -1739,16 +1739,16 @@
       ]
     },
     {
-      "bom-ref": "pkg:maven/io.flutter/x86_64_release@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "bom-ref": "pkg:maven/io.flutter/x86_64_release@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "type": "library",
       "group": "io.flutter",
       "name": "x86_64_release",
-      "version": "1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
-      "purl": "pkg:maven/io.flutter/x86_64_release@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "version": "1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
+      "purl": "pkg:maven/io.flutter/x86_64_release@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "io.flutter:x86_64_release:1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee"
+          "value": "io.flutter:x86_64_release:1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -2184,7 +2184,13 @@
   ],
   "dependencies": [
     {
-      "ref": "3f56d103-604d-478f-ab9f-1360b29ba15e",
+      "ref": "716ed981-ac48-4de2-94c5-a88d0ae04c5d",
+      "dependsOn": [
+        "c2eade44-3396-4845-a3cf-287714967144"
+      ]
+    },
+    {
+      "ref": "c2eade44-3396-4845-a3cf-287714967144",
       "dependsOn": [
         "pkg:maven/androidx.core/core-ktx@1.15.0",
         "pkg:maven/androidx.credentials/credentials-play-services-auth@1.6.0",
@@ -2197,29 +2203,23 @@
         "pkg:maven/androidx.window/window@1.2.0",
         "pkg:maven/com.google.android.gms/play-services-auth@21.6.0",
         "pkg:maven/com.google.android.libraries.identity.googleid/googleid@1.2.0",
-        "pkg:maven/io.flutter/arm64_v8a_debug@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
-        "pkg:maven/io.flutter/arm64_v8a_profile@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
-        "pkg:maven/io.flutter/arm64_v8a_release@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
-        "pkg:maven/io.flutter/armeabi_v7a_debug@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
-        "pkg:maven/io.flutter/armeabi_v7a_profile@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
-        "pkg:maven/io.flutter/armeabi_v7a_release@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
-        "pkg:maven/io.flutter/flutter_embedding_debug@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
-        "pkg:maven/io.flutter/flutter_embedding_profile@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
-        "pkg:maven/io.flutter/flutter_embedding_release@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
-        "pkg:maven/io.flutter/x86_64_debug@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
-        "pkg:maven/io.flutter/x86_64_profile@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
-        "pkg:maven/io.flutter/x86_64_release@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+        "pkg:maven/io.flutter/arm64_v8a_debug@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
+        "pkg:maven/io.flutter/arm64_v8a_profile@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
+        "pkg:maven/io.flutter/arm64_v8a_release@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
+        "pkg:maven/io.flutter/armeabi_v7a_debug@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
+        "pkg:maven/io.flutter/armeabi_v7a_profile@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
+        "pkg:maven/io.flutter/armeabi_v7a_release@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
+        "pkg:maven/io.flutter/flutter_embedding_debug@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
+        "pkg:maven/io.flutter/flutter_embedding_profile@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
+        "pkg:maven/io.flutter/flutter_embedding_release@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
+        "pkg:maven/io.flutter/x86_64_debug@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
+        "pkg:maven/io.flutter/x86_64_profile@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
+        "pkg:maven/io.flutter/x86_64_release@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
         "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-common@2.4.20",
         "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.9.0",
         "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-bom@1.7.1",
         "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-bom@1.9.0",
         "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-play-services@1.9.0"
-      ]
-    },
-    {
-      "ref": "799750ec-a3b4-4f44-a134-5a50838a1c9d",
-      "dependsOn": [
-        "3f56d103-604d-478f-ab9f-1360b29ba15e"
       ]
     },
     {
@@ -2578,31 +2578,31 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/io.flutter/arm64_v8a_debug@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "ref": "pkg:maven/io.flutter/arm64_v8a_debug@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/io.flutter/arm64_v8a_profile@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "ref": "pkg:maven/io.flutter/arm64_v8a_profile@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/io.flutter/arm64_v8a_release@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "ref": "pkg:maven/io.flutter/arm64_v8a_release@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/io.flutter/armeabi_v7a_debug@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "ref": "pkg:maven/io.flutter/armeabi_v7a_debug@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/io.flutter/armeabi_v7a_profile@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "ref": "pkg:maven/io.flutter/armeabi_v7a_profile@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/io.flutter/armeabi_v7a_release@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "ref": "pkg:maven/io.flutter/armeabi_v7a_release@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/io.flutter/flutter_embedding_debug@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "ref": "pkg:maven/io.flutter/flutter_embedding_debug@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "dependsOn": [
         "pkg:maven/androidx.annotation/annotation@1.8.1",
         "pkg:maven/androidx.core/core@1.13.1",
@@ -2618,7 +2618,7 @@
       ]
     },
     {
-      "ref": "pkg:maven/io.flutter/flutter_embedding_profile@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "ref": "pkg:maven/io.flutter/flutter_embedding_profile@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "dependsOn": [
         "pkg:maven/androidx.annotation/annotation@1.8.1",
         "pkg:maven/androidx.core/core@1.13.1",
@@ -2634,7 +2634,7 @@
       ]
     },
     {
-      "ref": "pkg:maven/io.flutter/flutter_embedding_release@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "ref": "pkg:maven/io.flutter/flutter_embedding_release@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "dependsOn": [
         "pkg:maven/androidx.annotation/annotation@1.8.1",
         "pkg:maven/androidx.core/core@1.13.1",
@@ -2650,15 +2650,15 @@
       ]
     },
     {
-      "ref": "pkg:maven/io.flutter/x86_64_debug@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "ref": "pkg:maven/io.flutter/x86_64_debug@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/io.flutter/x86_64_profile@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "ref": "pkg:maven/io.flutter/x86_64_profile@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/io.flutter/x86_64_release@1.0.0-371f77202a73e8dff57a8b3bff75bca55c090aee",
+      "ref": "pkg:maven/io.flutter/x86_64_release@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
       "dependsOn": []
     },
     {

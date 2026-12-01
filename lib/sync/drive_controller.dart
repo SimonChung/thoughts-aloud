@@ -10,6 +10,7 @@ import 'package:sqflite/sqflite.dart';
 import 'package:uuid/uuid.dart';
 
 import '../card_store.dart';
+import '../network_policy.dart';
 import 'card_revision.dart';
 import 'drive_api.dart';
 import 'drive_store.dart';
@@ -18,6 +19,7 @@ import 'drive_sync.dart';
 enum DriveStatus {
   local,
   waiting,
+  wifiRequired,
   working,
   current,
   reconnect,
@@ -51,7 +53,9 @@ class DrivePreview {
 }
 
 class DriveController extends ChangeNotifier with WidgetsBindingObserver {
-  DriveController(this.local);
+  DriveController(this.local, this.network);
+  final NetworkPolicy network;
+  NetworkBlock? _lastBlock;
   final CardStore local;
   DriveStore? store;
   DriveApi? api;
@@ -93,6 +97,8 @@ class DriveController extends ChangeNotifier with WidgetsBindingObserver {
     device = settings['id'] as String;
     owner = settings['owner'] as String?;
     email = settings['email'] as String?;
+    _lastBlock = network.blocked;
+    network.addListener(_networkChanged);
     WidgetsBinding.instance.addObserver(this);
     if (owner != null) {
       store = await _open(owner!);
@@ -104,19 +110,47 @@ class DriveController extends ChangeNotifier with WidgetsBindingObserver {
     }
   }
 
+  void _networkChanged() {
+    final block = network.blocked;
+    if (block == _lastBlock) return;
+    _lastBlock = block;
+    if (store == null ||
+        !const {
+          DriveStatus.waiting,
+          DriveStatus.wifiRequired,
+          DriveStatus.working,
+          DriveStatus.current,
+        }.contains(status)) {
+      return;
+    }
+    if (block == null) {
+      if (_running != null) _again = true;
+      schedule(Duration.zero);
+    } else {
+      _timer?.cancel();
+      status = describe(block);
+      progress = null;
+      emit();
+    }
+  }
+
   Future<DriveStore> _open(String id) => DriveStore.open(
     Directory(p.join(root.path, sha256.convert(utf8.encode(id)).toString())),
     device,
   );
 
   Future<DrivePreview> preview() async {
+    await network.check();
     await _initSdk();
+    await network.check();
     final a = await GoogleSignIn.instance.authenticate();
     final auth = a.authorizationClient;
+    await network.check();
     if (await auth.authorizationForScopes([driveScope]) == null) {
+      await network.check();
       await auth.authorizeScopes([driveScope]);
     }
-    final remote = DriveApi(a);
+    final remote = DriveApi(a, network);
     try {
       final target = await _open(a.id);
       // The normal pull also prunes deleted records. A preview only lists files.
@@ -263,6 +297,13 @@ class DriveController extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   DriveStatus describe(Object e) {
+    if (e is IOException ||
+        e is TimeoutException ||
+        e is GoogleSignInException) {
+      e = network.blocked ?? e;
+    }
+    if (e == NetworkBlock.wifiRequired) return DriveStatus.wifiRequired;
+    if (e == NetworkBlock.offline) return DriveStatus.waiting;
     if (e is CloudCleared) return DriveStatus.cleared;
     if (e is SyncFormatException) return DriveStatus.update;
     if (e is DriveFailure) {
@@ -302,20 +343,24 @@ class DriveController extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> _sync(int generation) async {
     final s = store!;
     bool active() => generation == _generation && !_disposed;
-    status = DriveStatus.working;
-    progress = null;
-    emit();
     try {
+      await network.check();
+      if (!active()) return;
+      status = DriveStatus.working;
+      progress = null;
+      emit();
       var remote = api;
       if (remote == null) {
         await _initSdk();
+        await network.check();
+        if (!active()) return;
         final account = await GoogleSignIn.instance
             .attemptLightweightAuthentication();
         if (!active()) return;
         if (account == null || account.id != owner) {
           throw const DriveFailure(401);
         }
-        remote = DriveApi(account);
+        remote = DriveApi(account, network);
         api = remote;
       }
       remote.onProgress = (sent, size) {
@@ -357,6 +402,7 @@ class DriveController extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> resetCloud() async {
     final s = store, remote = api;
     if (s == null || remote == null || status != DriveStatus.cleared) return;
+    await network.check();
     await DriveSync(
       s,
       remote,
@@ -370,6 +416,7 @@ class DriveController extends ChangeNotifier with WidgetsBindingObserver {
     final s = store!;
     final local = s.cachedAudio[card];
     if (local != null && await File(local).exists()) return local;
+    await network.check();
     final remote = api;
     if (remote == null) throw const DriveFailure(401);
     return s.fetchAudio(card, remote);
@@ -391,6 +438,7 @@ class DriveController extends ChangeNotifier with WidgetsBindingObserver {
     _generation++;
     _timer?.cancel();
     api?.close();
+    network.removeListener(_networkChanged);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }

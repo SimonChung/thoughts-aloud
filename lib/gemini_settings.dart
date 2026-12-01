@@ -94,6 +94,7 @@ String geminiErrorMessage(BuildContext context, GeminiFailure error) =>
       GeminiFailure.key => context.l10n.geminiKeyError,
       GeminiFailure.model => context.l10n.geminiModelError,
       GeminiFailure.quota => context.l10n.geminiQuotaError,
+      GeminiFailure.wifiRequired => context.l10n.wifiRequired,
       GeminiFailure.network => context.l10n.geminiNetworkError,
       GeminiFailure.response => context.l10n.titleFailed,
       GeminiFailure.service => context.l10n.geminiServiceError,

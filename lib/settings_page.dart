@@ -4,11 +4,13 @@ import 'appearance.dart';
 import 'gemini_api.dart';
 import 'gemini_settings.dart';
 import 'l10n/l10n.dart';
+import 'network_policy.dart';
 import 'sync/drive_controller.dart';
 import 'sync/drive_settings_page.dart';
 
 class SettingsPage extends StatelessWidget {
-  const SettingsPage({super.key, this.drive});
+  const SettingsPage({super.key, this.drive, required this.network});
+  final NetworkPolicy network;
   final DriveController? drive;
 
   @override
@@ -22,6 +24,29 @@ class SettingsPage extends StatelessWidget {
             Expanded(
               child: ListView(
                 children: [
+                  ListenableBuilder(
+                    listenable: network,
+                    builder: (context, _) => SwitchListTile(
+                      title: Text(s.allowMobileData),
+                      subtitle: Text(s.mobileDataDetail),
+                      value: network.allowMobileData,
+                      onChanged: !network.loaded || network.saving
+                          ? null
+                          : (value) async {
+                              try {
+                                await network.setMobileData(value);
+                              } catch (_) {
+                                if (context.mounted) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text(s.mobileDataSaveError),
+                                    ),
+                                  );
+                                }
+                              }
+                            },
+                    ),
+                  ),
                   if (drive case final controller?)
                     ListTile(
                       leading: const Icon(Icons.cloud_outlined),

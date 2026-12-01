@@ -7,6 +7,7 @@ import 'drive_controller.dart';
 String driveMessage(AppLocalizations s, DriveStatus status) => switch (status) {
   DriveStatus.local => s.driveLocal,
   DriveStatus.waiting => s.driveWaiting,
+  DriveStatus.wifiRequired => s.wifiRequired,
   DriveStatus.working => s.driveWorking,
   DriveStatus.current => s.driveCurrent,
   DriveStatus.reconnect => s.driveReconnect,

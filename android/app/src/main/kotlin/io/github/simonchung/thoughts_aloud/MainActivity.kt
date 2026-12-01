@@ -10,6 +10,7 @@ import java.io.File
 import java.util.UUID
 
 class MainActivity : FlutterActivity() {
+    private var network: CloudNetwork? = null
     private var permission: MethodChannel.Result? = null
     private val speechModels by lazy { SpeechModelSetup(this) }
     private var capture: VoiceCapture? = null
@@ -21,6 +22,7 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        network = CloudNetwork(this, flutterEngine.dartExecutor.binaryMessenger)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger,
             "io.github.simonchung.thoughts_aloud/gemini-settings").setMethodCallHandler(GeminiSettingsStore(this))
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger,
@@ -106,6 +108,12 @@ class MainActivity : FlutterActivity() {
                 result.error("media", e.localizedMessage, null)
             }
         }
+    }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        network?.close()
+        network = null
+        super.cleanUpFlutterEngine(flutterEngine)
     }
 
     private fun stopPlayer() {

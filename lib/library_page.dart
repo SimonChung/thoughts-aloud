@@ -7,13 +7,15 @@ import 'appearance.dart';
 import 'cards.dart';
 import 'card_store.dart';
 import 'l10n/l10n.dart';
+import 'network_policy.dart';
 import 'detail_page.dart';
 import 'studio_page.dart';
 import 'settings_page.dart';
 import 'sync/drive_controller.dart';
 
 class LibraryPage extends StatefulWidget {
-  const LibraryPage({super.key, this.store});
+  const LibraryPage({super.key, this.store, required this.network});
+  final NetworkPolicy network;
   final CardStore? store;
   @override
   State<LibraryPage> createState() => _LibraryPageState();
@@ -27,7 +29,7 @@ class _LibraryPageState extends State<LibraryPage> {
   late Future<void> loading = initialize();
   Future<void> initialize() async {
     if (widget.store == null && drive == null) {
-      final controller = DriveController(localStore);
+      final controller = DriveController(localStore, widget.network);
       try {
         await controller.start();
       } catch (_) {
@@ -187,7 +189,8 @@ class _LibraryPageState extends State<LibraryPage> {
                   icon: const Icon(Icons.settings_outlined),
                   onPressed: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
-                      builder: (_) => SettingsPage(drive: drive),
+                      builder: (_) =>
+                          SettingsPage(drive: drive, network: widget.network),
                     ),
                   ),
                 ),

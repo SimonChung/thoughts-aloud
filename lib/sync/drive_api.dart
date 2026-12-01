@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import 'package:crypto/crypto.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
+import '../network_policy.dart';
 import 'card_revision.dart';
 
 const driveScope = 'https://www.googleapis.com/auth/drive.appdata';
@@ -51,11 +52,12 @@ abstract interface class CardCloud {
 }
 
 class DriveApi implements CardCloud {
-  DriveApi(this.account);
+  DriveApi(this.account, this.network);
+  final NetworkPolicy network;
   final GoogleSignInAccount account;
   void Function(int, int)? onProgress;
-  final _http = HttpClient()..connectionTimeout = const Duration(seconds: 20);
-  void close() => _http.close(force: true);
+  late final _http = CloudHttpClient(network, const Duration(seconds: 20));
+  void close() => _http.close();
 
   Uri _uri(String path, [Map<String, String>? query]) =>
       Uri.https('www.googleapis.com', path, query);
@@ -69,6 +71,7 @@ class DriveApi implements CardCloud {
   }) async {
     final auth = account.authorizationClient;
     for (var attempt = 0; ; attempt++) {
+      await network.check();
       final token = await auth.authorizationForScopes([driveScope]);
       if (token == null) throw const DriveFailure(401);
       final req = await _http.openUrl(method, uri);

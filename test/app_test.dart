@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:thoughts_aloud/l10n/l10n.dart';
 import 'package:thoughts_aloud/main.dart';
+import 'package:thoughts_aloud/network_policy.dart';
 import 'package:thoughts_aloud/gemini_api.dart';
 import 'package:thoughts_aloud/gemini_settings.dart';
 import 'package:thoughts_aloud/cards.dart';
@@ -73,7 +74,7 @@ Future<void> launch(
   bool micAllowed = true,
   Completer<String?>? setup,
   List<String?>? recordingLocales,
-  GeminiApi geminiApi = const GeminiApi(),
+  GeminiApi? geminiApi,
   Future<String> Function(String)? suggestTitle,
   String recognized = '在窗邊聽見旋律。',
   List<String>? calls,
@@ -159,7 +160,7 @@ Future<void> tap(WidgetTester tester, Finder target) async {
   await tester.pumpAndSettle();
 }
 
-class FakeGemini extends GeminiApi {
+class FakeGemini extends Fake implements GeminiApi {
   final requests = <({String key, String model, String text})>[];
   Completer<String>? pending;
   GeminiFailure? failure;
@@ -179,6 +180,39 @@ class FakeGemini extends GeminiApi {
 }
 
 void main() {
+  testWidgets('行動網路設定預設關閉，變更後重新開啟仍生效', (tester) async {
+    var saved = false;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      networkChannel,
+      (call) async {
+        switch (call.method) {
+          case 'route':
+            return 'cellular';
+          case 'readMobileData':
+            return saved;
+          case 'setMobileData':
+            saved = call.arguments as bool;
+        }
+        return null;
+      },
+    );
+    Future<void> openSettings() async {
+      await launch(tester);
+      await tap(tester, find.byTooltip('設定'));
+    }
+
+    final toggle = find.widgetWithText(SwitchListTile, '允許使用行動網路');
+    await openSettings();
+    expect(tester.widget<SwitchListTile>(toggle).value, isFalse);
+    await tap(tester, toggle);
+    expect(saved, isTrue);
+    await tester.pumpWidget(const SizedBox());
+    await openSettings();
+    expect(tester.widget<SwitchListTile>(toggle).value, isTrue);
+    await tap(tester, toggle);
+    expect(saved, isFalse);
+  });
+
   testWidgets(
     '設定個人金鑰與模型，僅在手動要求時送出最新逐字稿，採用後儲存',
     (tester) async {
@@ -207,7 +241,7 @@ void main() {
       );
       await launch(tester, store: store, geminiApi: api);
       await tap(tester, find.byTooltip('設定'));
-      expect(find.byType(SwitchListTile), findsNothing);
+      expect(find.widgetWithText(SwitchListTile, '允許使用行動網路'), findsOneWidget);
       expect(find.byType(TextField), findsNothing);
       await tap(tester, find.text('啟用 Gemini'));
       expect(find.text('Gemini 設定'), findsOneWidget);
