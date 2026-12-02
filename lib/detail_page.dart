@@ -255,6 +255,73 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
     }
   }
 
+  Future<void> toggleBookmark(VoiceCard card) async {
+    try {
+      await widget.library.toggleBookmark(card);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(context.l10n.saveError)));
+      }
+    }
+  }
+
+  Widget cardActions(VoiceCard card) {
+    final strings = context.l10n;
+    final library = widget.library;
+    final busy = library.saving(card);
+    final saved = library.isSaved(card);
+    final archived = library.isArchived(card);
+    final errorColor = Theme.of(context).colorScheme.error;
+    return MenuAnchor(
+      consumeOutsideTap: true,
+      builder: (context, controller, child) => PopScope(
+        canPop: !controller.isOpen,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop && controller.isOpen) controller.close();
+        },
+        child: IconButton(
+          tooltip: strings.cardActions,
+          icon: const Icon(Icons.more_vert),
+          onPressed: busy
+              ? null
+              : controller.isOpen
+              ? controller.close
+              : controller.open,
+        ),
+      ),
+      menuChildren: [
+        MenuItemButton(
+          leadingIcon: const Icon(Icons.edit_outlined),
+          onPressed: busy ? null : () => openEditor(card),
+          child: Text(strings.editSavedCard),
+        ),
+        MenuItemButton(
+          leadingIcon: Icon(saved ? Icons.bookmark : Icons.bookmark_outline),
+          onPressed: busy ? null : () => toggleBookmark(card),
+          child: Text(saved ? strings.removeBookmark : strings.addBookmark),
+        ),
+        MenuItemButton(
+          leadingIcon: Icon(
+            archived ? Icons.unarchive_outlined : Icons.archive_outlined,
+          ),
+          onPressed: busy ? null : () => setArchived(card, !archived),
+          child: Text(archived ? strings.unarchiveCard : strings.archiveCard),
+        ),
+        const Divider(height: 1),
+        MenuItemButton(
+          leadingIcon: const Icon(Icons.delete_outline),
+          style: MenuItemButton.styleFrom(
+            foregroundColor: errorColor,
+            iconColor: errorColor,
+          ),
+          onPressed: busy ? null : () => confirmDelete(card),
+          child: Text(strings.deleteCard),
+        ),
+      ],
+    );
+  }
+
   void togglePreview() {
     setState(() {
       if (timer != null) {
@@ -300,8 +367,6 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
             card.audioPath.isEmpty &&
             history?.value('audio') == null;
         final text = card.text(strings);
-        final saved = library.isSaved(card);
-        final archived = library.isArchived(card);
         final related = library.related(card).toList();
         return Scaffold(
           body: PageBody(
@@ -310,48 +375,7 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
                 PageBar(
                   strings.voiceCard,
                   onBack: () => Navigator.pop(context),
-                  trailing: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      IconButton(
-                        tooltip: strings.editSavedCard,
-                        icon: const Icon(Icons.edit_outlined),
-                        onPressed: library.saving(card)
-                            ? null
-                            : () => openEditor(card),
-                      ),
-                      IconButton(
-                        tooltip: saved
-                            ? strings.removeBookmark
-                            : strings.addBookmark,
-                        isSelected: saved,
-                        icon: const Icon(Icons.bookmark_outline),
-                        selectedIcon: const Icon(Icons.bookmark),
-                        onPressed: library.saving(card)
-                            ? null
-                            : () async {
-                                try {
-                                  await library.toggleBookmark(card);
-                                } catch (_) {
-                                  if (context.mounted) {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(
-                                        content: Text(strings.saveError),
-                                      ),
-                                    );
-                                  }
-                                }
-                              },
-                      ),
-                      IconButton(
-                        tooltip: strings.deleteCard,
-                        icon: const Icon(Icons.delete_outline),
-                        onPressed: library.saving(card)
-                            ? null
-                            : () => confirmDelete(card),
-                      ),
-                    ],
-                  ),
+                  trailing: cardActions(card),
                 ),
                 Expanded(
                   child: PageSections(
@@ -410,22 +434,6 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
                             child: Text(
                               card.topic.label(strings),
                               style: smallText,
-                            ),
-                          ),
-                          TextButton.icon(
-                            onPressed: library.saving(card)
-                                ? null
-                                : () => setArchived(card, !archived),
-                            icon: Icon(
-                              archived
-                                  ? Icons.unarchive_outlined
-                                  : Icons.archive_outlined,
-                              size: 18,
-                            ),
-                            label: Text(
-                              archived
-                                  ? strings.unarchiveCard
-                                  : strings.archiveCard,
                             ),
                           ),
                         ],

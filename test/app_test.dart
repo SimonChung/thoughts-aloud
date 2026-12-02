@@ -176,6 +176,24 @@ Future<void> tap(WidgetTester tester, Finder target) async {
   await tester.pumpAndSettle();
 }
 
+Future<void> openCardActions(WidgetTester tester) async {
+  final strings = tester.element(find.byIcon(Icons.more_vert)).l10n;
+  await tap(tester, find.byTooltip(strings.cardActions));
+}
+
+Future<void> chooseCardAction(WidgetTester tester, String label) async {
+  await openCardActions(tester);
+  await tap(tester, find.widgetWithText(MenuItemButton, label));
+}
+
+Future<void> expectBookmarked(WidgetTester tester) async {
+  await openCardActions(tester);
+  expect(find.widgetWithText(MenuItemButton, '取消收藏'), findsOneWidget);
+  await tester.tapAt(const Offset(12, 12));
+  await tester.pumpAndSettle();
+  expect(find.byType(MenuItemButton), findsNothing);
+}
+
 class FakeGemini extends Fake implements GeminiApi {
   final requests = <({String key, String model, String text})>[];
   Completer<String>? pending;
@@ -293,7 +311,7 @@ void main() {
       await tap(tester, find.byTooltip('返回'));
       await tap(tester, find.byTooltip('返回'));
       await tap(tester, find.text('舊標題'));
-      await tap(tester, find.byTooltip('編輯卡片'));
+      await chooseCardAction(tester, '編輯卡片');
       final fields = find.byType(TextFormField);
       await tester.enterText(fields.last, '已改為下週一再評估。');
       expect(api.requests.length, 1);
@@ -411,6 +429,29 @@ void main() {
     expect(find.text('≈ 00:00.500   你好\n00:01.200   世界'), findsOneWidget);
   });
 
+  testWidgets('卡片詳情的四個操作集中在同一選單，窄螢幕放大字級仍能選取', (tester) async {
+    await launch(tester, size: const Size(320, 568), scale: 2);
+    final card = find.text('把散步留在行事曆裡');
+    await tester.scrollUntilVisible(card, 200);
+    await tap(tester, card);
+    expect(find.text('封存卡片'), findsNothing);
+    await tap(tester, find.byTooltip('卡片操作'));
+    expect(find.byType(MenuItemButton), findsNWidgets(4));
+    for (final label in ['編輯卡片', '加入收藏', '封存卡片', '刪除卡片']) {
+      expect(find.widgetWithText(MenuItemButton, label), findsOneWidget);
+    }
+    await tap(tester, find.widgetWithText(MenuItemButton, '加入收藏'));
+    await expectBookmarked(tester);
+    await chooseCardAction(tester, '取消收藏');
+    await openCardActions(tester);
+    expect(find.widgetWithText(MenuItemButton, '加入收藏'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(MenuItemButton), findsNothing);
+    expect(find.byTooltip('卡片操作'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('編輯已收藏的錄音卡可以取消、驗證標題、重試並依新逐字稿搜尋', (tester) async {
     final store = MemoryStore();
     final calls = <String>[];
@@ -425,14 +466,14 @@ void main() {
     await tap(tester, find.widgetWithText(ChoiceChip, '收藏'));
     await tap(tester, find.text('修改前'));
     await tap(tester, find.byTooltip('播放錄音'));
-    await tap(tester, find.byTooltip('編輯卡片'));
+    await chooseCardAction(tester, '編輯卡片');
     final fields = find.byType(TextFormField);
     expect(tester.widget<TextFormField>(fields.first).controller!.text, '修改前');
     expect(tester.widget<TextFormField>(fields.last).controller!.text, '舊逐字稿');
     await tester.enterText(fields.first, '放棄的修改');
     await tap(tester, find.byTooltip('返回'));
     expect(find.text('修改前'), findsOneWidget);
-    await tap(tester, find.byTooltip('編輯卡片'));
+    await chooseCardAction(tester, '編輯卡片');
     await tester.enterText(fields.first, ' ');
     await tap(tester, find.text('儲存變更'));
     expect(find.text('請填寫卡片標題。'), findsOneWidget);
@@ -447,7 +488,7 @@ void main() {
     expect(find.text('修改後'), findsOneWidget);
     expect(find.text('新的關鍵字'), findsOneWidget);
     expect(find.byTooltip('播放錄音'), findsOneWidget);
-    expect(find.byTooltip('取消收藏'), findsOneWidget);
+    await expectBookmarked(tester);
     expect(calls, containsAllInOrder(['play', 'stopPlayer']));
     expect(calls, isNot(contains('start')));
     await tap(tester, find.byTooltip('返回'));
@@ -479,18 +520,18 @@ void main() {
     await tester.pumpAndSettle();
     await tap(tester, find.text(title));
     await tap(tester, find.byTooltip('播放錄音'));
-    await tap(tester, find.byTooltip('刪除卡片'));
+    await chooseCardAction(tester, '刪除卡片');
     expect(find.text('刪除「$title」？'), findsOneWidget);
     expect(calls, containsAllInOrder(['play', 'stopPlayer']));
     await tap(tester, find.text('取消'));
-    expect(find.byTooltip('取消收藏'), findsOneWidget);
+    await expectBookmarked(tester);
     store.failDelete = true;
-    await tap(tester, find.byTooltip('刪除卡片'));
+    await chooseCardAction(tester, '刪除卡片');
     await tap(tester, find.text('刪除卡片'));
     expect(find.text('未能刪除卡片，請再試一次。'), findsOneWidget);
     expect(store.cards, hasLength(1));
     store.failDelete = false;
-    await tap(tester, find.byTooltip('刪除卡片'));
+    await chooseCardAction(tester, '刪除卡片');
     await tap(tester, find.text('刪除卡片'));
     expect(find.text('4 張卡片'), findsOneWidget);
     expect(find.textContaining('找不到符合的卡片'), findsOneWidget);
@@ -504,7 +545,7 @@ void main() {
     await tap(tester, find.text('把散步留在行事曆裡'));
     await tap(tester, find.text('早晨的小小儀式'));
     await tap(tester, find.text('把散步留在行事曆裡'));
-    await tap(tester, find.byTooltip('刪除卡片'));
+    await chooseCardAction(tester, '刪除卡片');
     await tap(tester, find.text('刪除卡片'));
     expect(find.text('3 張卡片'), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
@@ -517,7 +558,7 @@ void main() {
       'A small morning ritual',
     ]) {
       await tap(tester, find.text(title));
-      await tap(tester, find.byTooltip('Delete card'));
+      await chooseCardAction(tester, 'Delete card');
       await tap(tester, find.text('Delete card'));
     }
     expect(find.text('0 cards'), findsOneWidget);
@@ -530,10 +571,10 @@ void main() {
     const title = '好點子需要一點空白';
     await tap(tester, find.text(title));
     store.failUpdate = true;
-    await tap(tester, find.text('封存卡片'));
+    await chooseCardAction(tester, '封存卡片');
     expect(find.text('未能儲存變更，請再試一次。'), findsOneWidget);
     store.failUpdate = false;
-    await tap(tester, find.text('封存卡片'));
+    await chooseCardAction(tester, '封存卡片');
     expect(find.text('3 張卡片'), findsOneWidget);
     expect(find.text(title), findsNothing);
     await tap(tester, find.widgetWithText(ChoiceChip, '收藏'));
@@ -548,7 +589,7 @@ void main() {
     // The search input also displays the title.
     await tap(tester, find.byTooltip('關閉搜尋'));
     await tap(tester, find.text(title));
-    await tap(tester, find.text('取消封存'));
+    await chooseCardAction(tester, '取消封存');
     expect(find.text('目前沒有已封存的卡片。'), findsOneWidget);
     await tap(tester, find.widgetWithText(ChoiceChip, '收藏'));
     expect(find.text(title), findsOneWidget);
@@ -645,7 +686,7 @@ void main() {
         'stopPlayer',
       ]),
     );
-    await tap(tester, find.byTooltip('加入收藏'));
+    await chooseCardAction(tester, '加入收藏');
     await tap(tester, find.byTooltip('返回'));
     expect(find.text('5 張卡片'), findsOneWidget);
     await tap(tester, find.widgetWithText(ChoiceChip, '收藏'));
@@ -695,7 +736,7 @@ void main() {
     await tap(tester, find.byTooltip('播放進度示範'));
     expect(find.text('00:00 / 00:42'), findsOneWidget);
     await tap(tester, find.text('早晨的小小儀式'));
-    await tap(tester, find.byTooltip('加入收藏'));
+    await chooseCardAction(tester, '加入收藏');
     await tap(tester, find.byTooltip('返回'));
     expect(find.text('00:00 / 00:42'), findsOneWidget);
     await tap(tester, find.byTooltip('返回'));
@@ -788,7 +829,7 @@ void main() {
     expect(find.text('Good ideas need a little space'), findsNothing);
     await tap(tester, find.byTooltip('Close search'));
     await tap(tester, find.text('Put a walk on the calendar'));
-    await tap(tester, find.byTooltip('Add bookmark'));
+    await chooseCardAction(tester, 'Add bookmark');
     expect(find.text('A small morning ritual'), findsOneWidget);
     tester.platformDispatcher.localesTestValue = [
       const Locale('fr'),
@@ -797,7 +838,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('把散步留在行事曆裡'), findsOneWidget);
     expect(find.text('早晨的小小儀式'), findsOneWidget);
-    expect(find.byTooltip('取消收藏'), findsOneWidget);
+    await expectBookmarked(tester);
     await tap(tester, find.byTooltip('返回'));
     await tap(tester, find.widgetWithText(ChoiceChip, '收藏'));
     expect(find.text('把散步留在行事曆裡'), findsOneWidget);
