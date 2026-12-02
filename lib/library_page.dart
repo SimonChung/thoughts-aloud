@@ -59,7 +59,7 @@ class _LibraryPageState extends State<LibraryPage> {
       library.dispose();
       library = CardLibrary(target);
       search.clear();
-      savedOnly = false;
+      filter = LibraryFilter.all;
       setState(() => loading = library.load());
     } else {
       unawaited(
@@ -72,7 +72,7 @@ class _LibraryPageState extends State<LibraryPage> {
 
   final search = TextEditingController();
   final searchField = GlobalKey();
-  bool savedOnly = false;
+  LibraryFilter filter = LibraryFilter.all;
   bool searching = false;
 
   @override
@@ -99,7 +99,7 @@ class _LibraryPageState extends State<LibraryPage> {
     );
     if (!mounted || card == null) return;
     setState(() {
-      savedOnly = false;
+      filter = LibraryFilter.all;
       searching = false;
       search.clear();
     });
@@ -212,7 +212,7 @@ class _LibraryPageState extends State<LibraryPage> {
               listenable: library,
               builder: (context, _) {
                 final cards = library
-                    .search(search.text, context.l10n, savedOnly: savedOnly)
+                    .search(search.text, context.l10n, filter: filter)
                     .toList();
                 return PageSections(
                   leading: [_RecordingBanner(onStart: record)],
@@ -228,7 +228,11 @@ class _LibraryPageState extends State<LibraryPage> {
                           ),
                         ),
                         Text(
-                          context.l10n.cardCount(library.count),
+                          context.l10n.cardCount(
+                            library.count(
+                              archived: filter == LibraryFilter.archived,
+                            ),
+                          ),
                           style: smallText,
                         ),
                       ],
@@ -237,34 +241,36 @@ class _LibraryPageState extends State<LibraryPage> {
                     Wrap(
                       spacing: 8,
                       children: [
-                        for (final saved in [false, true])
+                        for (final option in LibraryFilter.values)
                           ChoiceChip(
-                            label: Text(
-                              saved
-                                  ? context.l10n.savedCards
-                                  : context.l10n.allCards,
-                            ),
-                            avatar: saved
+                            label: Text(switch (option) {
+                              LibraryFilter.all => context.l10n.allCards,
+                              LibraryFilter.saved => context.l10n.savedCards,
+                              LibraryFilter.archived =>
+                                context.l10n.archivedCards,
+                            }),
+                            avatar: option != LibraryFilter.all
                                 ? Icon(
-                                    Icons.bookmark_outline,
+                                    option == LibraryFilter.saved
+                                        ? Icons.bookmark_outline
+                                        : Icons.archive_outlined,
                                     size: 15,
-                                    color: savedOnly ? paper : pine,
+                                    color: filter == option ? paper : pine,
                                   )
                                 : null,
-                            selected: savedOnly == saved,
+                            selected: option == filter,
                             showCheckmark: false,
                             selectedColor: pine,
                             backgroundColor: paper,
                             side: BorderSide(
-                              color: saved == savedOnly ? pine : line,
+                              color: option == filter ? pine : line,
                             ),
                             shape: const StadiumBorder(),
                             labelStyle: TextStyle(
                               fontSize: 13,
-                              color: saved == savedOnly ? paper : pine,
+                              color: option == filter ? paper : pine,
                             ),
-                            onSelected: (_) =>
-                                setState(() => savedOnly = saved),
+                            onSelected: (_) => setState(() => filter = option),
                           ),
                       ],
                     ),
@@ -289,9 +295,13 @@ class _LibraryPageState extends State<LibraryPage> {
                         child: Text(
                           search.text.trim().isNotEmpty
                               ? context.l10n.noMatches
-                              : savedOnly
-                              ? context.l10n.noBookmarks
-                              : context.l10n.noCards,
+                              : switch (filter) {
+                                  LibraryFilter.all => context.l10n.noCards,
+                                  LibraryFilter.saved =>
+                                    context.l10n.noBookmarks,
+                                  LibraryFilter.archived =>
+                                    context.l10n.noArchivedCards,
+                                },
                           style: prose,
                         ),
                       ),

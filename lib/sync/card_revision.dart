@@ -42,7 +42,7 @@ class CardRevision {
   }
 
   Json toJson() => {
-    'version': 1,
+    'version': values.containsKey('archived') ? 2 : 1,
     'id': id,
     'card': card,
     'device': device,
@@ -52,7 +52,8 @@ class CardRevision {
 
   factory CardRevision.parse(String source) {
     final json = jsonDecode(source) as Json;
-    if (json['version'] != 1) throw const SyncFormatException();
+    final version = json['version'];
+    if (version != 1 && version != 2) throw const SyncFormatException();
     final id = json['id'] as String,
         card = json['card'] as String,
         device = json['device'] as String;
@@ -62,6 +63,7 @@ class CardRevision {
         !_uuidPattern.hasMatch(device) ||
         !isCardId(card) ||
         values.isEmpty ||
+        (version == 2) != values.containsKey('archived') ||
         values.length != parents.length) {
       throw const FormatException('Invalid revision');
     }
@@ -69,7 +71,7 @@ class CardRevision {
       final v = values[field];
       final valid = switch (field) {
         'title' || 'transcript' => v is String,
-        'saved' => v is bool,
+        'saved' || 'archived' => v is bool,
         'deleted' => v == true && values.length == 1,
         'record' =>
           !samples.contains(card) &&
@@ -149,7 +151,7 @@ class CardHistory {
   }
 
   dynamic value(String field) =>
-      field == 'saved' && choices(field).contains(true)
+      (field == 'saved' || field == 'archived') && choices(field).contains(true)
       ? true
       : choices(field).firstOrNull;
 }

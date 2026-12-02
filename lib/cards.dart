@@ -8,6 +8,8 @@ import 'l10n/generated/app_localizations.dart';
 
 enum Cover { sunset, ripple, steps, blush }
 
+enum LibraryFilter { all, saved, archived }
+
 enum Topic {
   life,
   ideas,
@@ -147,6 +149,7 @@ class CardLibrary extends ChangeNotifier {
   final _cards = <VoiceCard>[];
   final CardStore store;
   final _bookmarks = <String>{'sample-ideas'};
+  final _archived = <String>{};
   final _saving = <String>{};
 
   CardLibrary(this.store);
@@ -186,23 +189,29 @@ class CardLibrary extends ChangeNotifier {
       }
     }
     _bookmarks.removeAll(data.deletedSamples);
+    _archived
+      ..clear()
+      ..addAll(data.archived);
     notifyListeners();
   }
 
-  int get count => _cards.length;
+  int count({required bool archived}) =>
+      _cards.where((card) => isArchived(card) == archived).length;
   VoiceCard? cardById(String id) =>
       _cards.where((card) => card.id == id).firstOrNull;
   bool isSaved(VoiceCard card) => _bookmarks.contains(card.id);
+  bool isArchived(VoiceCard card) => _archived.contains(card.id);
   bool saving(VoiceCard card) => _saving.contains(card.id);
 
   Iterable<VoiceCard> search(
     String query,
     AppLocalizations strings, {
-    required bool savedOnly,
+    LibraryFilter filter = LibraryFilter.all,
   }) {
     final key = query.trim().toLowerCase();
     return _cards.where((card) {
-      if (savedOnly && !isSaved(card)) return false;
+      if (isArchived(card) != (filter == LibraryFilter.archived)) return false;
+      if (filter == LibraryFilter.saved && !isSaved(card)) return false;
       if (key.isEmpty) return true;
       final text = card.text(strings);
       return [
@@ -214,7 +223,12 @@ class CardLibrary extends ChangeNotifier {
   }
 
   Iterable<VoiceCard> related(VoiceCard card) => _cards
-      .where((other) => other.id != card.id && other.topic == card.topic)
+      .where(
+        (other) =>
+            other.id != card.id &&
+            other.topic == card.topic &&
+            !isArchived(other),
+      )
       .take(2);
 
   Future<void> toggleBookmark(VoiceCard card) async {
@@ -241,6 +255,21 @@ class CardLibrary extends ChangeNotifier {
       await store.delete(card);
       _cards.removeWhere((other) => other.id == card.id);
       _bookmarks.remove(card.id);
+      _archived.remove(card.id);
+    } finally {
+      _saving.remove(card.id);
+      notifyListeners();
+    }
+  }
+
+  Future<void> setArchived(VoiceCard card, bool archived) async {
+    if (cardById(card.id) == null || !_saving.add(card.id)) {
+      throw StateError('Card is unavailable');
+    }
+    notifyListeners();
+    try {
+      await store.setArchived(card.id, archived);
+      await load();
     } finally {
       _saving.remove(card.id);
       notifyListeners();

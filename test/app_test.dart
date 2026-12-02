@@ -16,6 +16,7 @@ import 'package:thoughts_aloud/transcript_timing.dart';
 class MemoryStore extends CardStore {
   final cards = <RecordedCard>[];
   final bookmarks = <String, bool>{};
+  final archived = <String>{};
   final deletedSamples = <String>{};
   final sampleEdits = <String, CardTextChanges>{};
   bool failUpdate = false;
@@ -25,6 +26,7 @@ class MemoryStore extends CardStore {
   Future<LibraryContents> load() async => (
     cards: cards,
     bookmarks: bookmarks,
+    archived: archived,
     deletedSamples: deletedSamples,
     sampleEdits: sampleEdits,
   );
@@ -49,10 +51,21 @@ class MemoryStore extends CardStore {
       deletedSamples.add(card.id);
     }
     bookmarks.remove(card.id);
+    archived.remove(card.id);
   }
 
   @override
   Future<void> bookmark(String id, bool saved) async => bookmarks[id] = saved;
+
+  @override
+  Future<void> setArchived(String id, bool value) async {
+    if (failUpdate) throw StateError('Storage unavailable');
+    if (value) {
+      archived.add(id);
+    } else {
+      archived.remove(id);
+    }
+  }
 
   @override
   Future<RecordedCard> save(
@@ -77,6 +90,8 @@ Future<void> launch(
   GeminiApi? geminiApi,
   Future<String> Function(String)? suggestTitle,
   String recognized = '在窗邊聽見旋律。',
+  String Function(String method)? recognition,
+  bool finalizingSpeech = false,
   List<String>? calls,
   MemoryStore? store,
   Locale locale = const Locale.fromSubtags(
@@ -143,8 +158,9 @@ Future<void> launch(
       'milliseconds': elapsed.inMilliseconds,
       'running': start != null,
       'level': 0.3,
-      'text': recognized,
-      'transcribing': recognized.isNotEmpty && start != null,
+      'text': recognition?.call(call.method) ?? recognized,
+      'transcribing':
+          recognized.isNotEmpty && (start != null || finalizingSpeech),
     };
   });
   await tester.pumpWidget(
@@ -506,6 +522,84 @@ void main() {
     }
     expect(find.text('0 cards'), findsOneWidget);
     expect(find.textContaining('Your card box is empty'), findsOneWidget);
+  });
+
+  testWidgets('封存失敗可重試，封存卡只在已封存清單顯示，還原後保留收藏', (tester) async {
+    final store = MemoryStore();
+    await launch(tester, store: store);
+    const title = '好點子需要一點空白';
+    await tap(tester, find.text(title));
+    store.failUpdate = true;
+    await tap(tester, find.text('封存卡片'));
+    expect(find.text('未能儲存變更，請再試一次。'), findsOneWidget);
+    store.failUpdate = false;
+    await tap(tester, find.text('封存卡片'));
+    expect(find.text('3 張卡片'), findsOneWidget);
+    expect(find.text(title), findsNothing);
+    await tap(tester, find.widgetWithText(ChoiceChip, '收藏'));
+    expect(find.textContaining('還沒有收藏'), findsOneWidget);
+    expect(find.text(title), findsNothing);
+    await tap(tester, find.byTooltip('搜尋卡片'));
+    await tester.enterText(find.byType(TextField), title);
+    await tap(tester, find.widgetWithText(ChoiceChip, '全部'));
+    expect(find.textContaining('找不到符合的卡片'), findsOneWidget);
+    await tap(tester, find.widgetWithText(ChoiceChip, '已封存'));
+    expect(find.text('1 張卡片'), findsOneWidget);
+    // The search input also displays the title.
+    await tap(tester, find.byTooltip('關閉搜尋'));
+    await tap(tester, find.text(title));
+    await tap(tester, find.text('取消封存'));
+    expect(find.text('目前沒有已封存的卡片。'), findsOneWidget);
+    await tap(tester, find.widgetWithText(ChoiceChip, '收藏'));
+    expect(find.text(title), findsOneWidget);
+  });
+
+  testWidgets('暫停修改後保留手稿，忽略前段遲來結果，接上續錄的最終辨識', (tester) async {
+    var speech = '第一版';
+    final store = MemoryStore();
+    await launch(
+      tester,
+      store: store,
+      recognition: (method) => speech,
+      finalizingSpeech: true,
+    );
+    await tap(tester, find.text('開始錄音'));
+    await tester.pump(const Duration(seconds: 2));
+    await tap(tester, find.text('暫停'));
+    await tester.enterText(find.byType(TextField), '我改過的第一段');
+    speech = '前段延遲定稿';
+    await tester.pump(const Duration(milliseconds: 360));
+    expect(find.text('我改過的第一段'), findsOneWidget);
+    await tap(tester, find.text('繼續'));
+    speech += ' 第二';
+    await tester.pump(const Duration(milliseconds: 360));
+    expect(find.text('我改過的第一段 第二'), findsOneWidget);
+    speech += '段';
+    await tap(tester, find.text('暫停'));
+    expect(find.text('我改過的第一段 第二段'), findsOneWidget);
+    await tap(tester, find.text('繼續'));
+    speech += ' 第三';
+    await tap(tester, find.text('完成錄音'));
+    speech += '段';
+    await tap(tester, find.text('儲存卡片'));
+    expect(store.cards.single.content.transcript, '我改過的第一段 第二段 第三段');
+  });
+
+  testWidgets('暫停清空逐字稿後直接儲存，最後辨識結果也不會把文字加回', (tester) async {
+    final store = MemoryStore();
+    await launch(
+      tester,
+      store: store,
+      recognition: (method) => method == 'finish' ? '最終辨識' : '原文',
+    );
+    await tap(tester, find.text('開始錄音'));
+    await tester.pump(const Duration(seconds: 2));
+    await tap(tester, find.text('暫停'));
+    await tester.enterText(find.byType(TextField), '');
+    await tap(tester, find.text('完成錄音'));
+    await tap(tester, find.text('儲存卡片'));
+    expect(store.cards.single.content.transcript, isEmpty);
+    expect(find.byTooltip('播放錄音'), findsOneWidget);
   });
 
   testWidgets('錄音能暫停、繼續、編輯並存回卡片匣', (tester) async {

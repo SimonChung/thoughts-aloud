@@ -9,6 +9,7 @@ import 'sync/card_revision.dart' show FieldVersions;
 typedef LibraryContents = ({
   List<RecordedCard> cards,
   Map<String, bool> bookmarks,
+  Set<String> archived,
   Set<String> deletedSamples,
   Map<String, CardTextChanges> sampleEdits,
 });
@@ -30,6 +31,9 @@ class CardStore {
     final edits = Directory('${directory.path}/sample-edits');
     final deleted = Directory('${directory.path}/deleted');
     final marks = Directory('${directory.path}/bookmarks');
+    // Older libraries already ignore subdirectories in bookmarks.
+    final archives = Directory('${marks.path}/archived');
+    final archived = <String>{};
     if (await deleted.exists()) {
       await for (final entry in deleted.list(followLinks: false)) {
         final id = entry.uri.pathSegments.where((s) => s.isNotEmpty).last;
@@ -38,6 +42,7 @@ class CardStore {
           entry,
           File('${marks.path}/$id'),
           File('${edits.path}/$id'),
+          File('${archives.path}/$id'),
         );
       }
     }
@@ -83,10 +88,16 @@ class CardStore {
         }
       }
     }
+    if (await archives.exists()) {
+      await for (final entry in archives.list(followLinks: false)) {
+        if (entry is File) archived.add(entry.uri.pathSegments.last);
+      }
+    }
     cards.sort((a, b) => b.createdAt.compareTo(a.createdAt));
     return (
       cards: cards,
       bookmarks: bookmarks,
+      archived: archived,
       deletedSamples: deletedSamples,
       sampleEdits: sampleEdits,
     );
@@ -105,6 +116,7 @@ class CardStore {
       entry,
       File('${directory.path}/bookmarks/${card.id}'),
       File('${directory.path}/sample-edits/${card.id}'),
+      File('${directory.path}/bookmarks/archived/${card.id}'),
     );
   }
 
@@ -112,9 +124,11 @@ class CardStore {
     FileSystemEntity entry,
     File bookmark,
     File sampleEdit,
+    File archive,
   ) async {
     try {
       if (await bookmark.exists()) await bookmark.delete();
+      if (await archive.exists()) await archive.delete();
       if (entry is File && await sampleEdit.exists()) await sampleEdit.delete();
       if (entry is Directory) await entry.delete(recursive: true);
     } on FileSystemException {
@@ -193,6 +207,19 @@ class CardStore {
     final dir = await Directory('${(await root).path}/bookmarks')
         .create(recursive: true);
     await _replaceFile(File('${dir.path}/$id'), saved ? '1' : '0');
+  }
+
+  Future<void> setArchived(String id, bool archived) async {
+    final marker = File('${(await root).path}/bookmarks/archived/$id');
+    if (archived) {
+      await marker.create(recursive: true);
+    } else {
+      try {
+        await marker.delete();
+      } on PathNotFoundException {
+        // Already unarchived.
+      }
+    }
   }
 
   Future<void> _replaceFile(File file, String contents) async {

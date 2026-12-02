@@ -60,6 +60,48 @@ void main() {
     expect(library.cardById('sample-ideas'), isNull);
   });
 
+  test('封存錄音與範例後重開保留內容與書籤，相關卡片隱藏封存項目', () async {
+    final directory = await Directory.systemTemp.createTemp();
+    addTearDown(() => directory.delete(recursive: true));
+    final root = await Directory('${directory.path}/library').create();
+    final store = CardStore(directory: root);
+    final audio = await File('${directory.path}/draft/voice.wav')
+        .create(recursive: true);
+    await audio.writeAsBytes([2, 4]);
+    final recording = await store.save(
+      VoiceDraft('recorded', audio.path),
+      (title: 'Walk', transcript: 'Outside'),
+      DateTime.utc(2026),
+      4,
+    );
+    final library = CardLibrary(store);
+    await library.load();
+    await library.toggleBookmark(recording);
+    final sample = library.cardById('sample-walk')!;
+    await library.setArchived(recording, true);
+    await library.setArchived(sample, true);
+    final reopened = CardLibrary(CardStore(directory: root));
+    await reopened.load();
+    final strings = AppLocalizationsEn();
+    expect(reopened.search('Outside', strings), isEmpty);
+    expect(reopened.related(reopened.cardById('sample-morning')!), isEmpty);
+    expect(
+      reopened
+          .search('', strings, filter: LibraryFilter.archived)
+          .map((c) => c.id),
+      ['recorded', sample.id],
+    );
+    expect(await File(recording.audioPath).readAsBytes(), [2, 4]);
+    await reopened.setArchived(recording, false);
+    await reopened.delete(sample);
+    await library.load();
+    expect(
+      library.search('Outside', strings, filter: LibraryFilter.saved).single.id,
+      recording.id,
+    );
+    expect((await store.load()).archived, isEmpty);
+  });
+
   test('重新開啟卡片匣保留錄音、原文、排序與收藏；失敗的錄音不會入匣', () async {
     final sandbox = await Directory.systemTemp.createTemp();
     addTearDown(() => sandbox.delete(recursive: true));
@@ -119,14 +161,17 @@ void main() {
     final strings = AppLocalizationsEn();
     await library.load();
     final sample = library
-        .search('Good ideas', strings, savedOnly: true)
+        .search('Good ideas', strings, filter: LibraryFilter.saved)
         .single;
     await store.bookmark(sample.id, true);
     await library.delete(sample);
     final reopened = CardLibrary(CardStore(directory: root));
     await reopened.load();
-    expect(reopened.search('Good ideas', strings, savedOnly: false), isEmpty);
-    expect(reopened.search('', strings, savedOnly: true).single.id, 'keep');
+    expect(reopened.search('Good ideas', strings), isEmpty);
+    expect(
+      reopened.search('', strings, filter: LibraryFilter.saved).single.id,
+      'keep',
+    );
     final restored = await store.load();
     expect(restored.cards.single.id, 'keep');
     expect(restored.bookmarks, {'keep': true});

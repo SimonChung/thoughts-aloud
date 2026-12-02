@@ -240,6 +240,21 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
     }
   }
 
+  Future<void> setArchived(VoiceCard card, bool archived) async {
+    setState(pause);
+    try {
+      await widget.library.setArchived(card, archived);
+      if (mounted && ModalRoute.of(context)?.isCurrent == true) {
+        Navigator.of(context).popUntil((route) => route.isFirst);
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(context.l10n.saveError)));
+      }
+    }
+  }
+
   void togglePreview() {
     setState(() {
       if (timer != null) {
@@ -286,6 +301,7 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
             history?.value('audio') == null;
         final text = card.text(strings);
         final saved = library.isSaved(card);
+        final archived = library.isArchived(card);
         final related = library.related(card).toList();
         return Scaffold(
           body: PageBody(
@@ -394,6 +410,22 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
                             child: Text(
                               card.topic.label(strings),
                               style: smallText,
+                            ),
+                          ),
+                          TextButton.icon(
+                            onPressed: library.saving(card)
+                                ? null
+                                : () => setArchived(card, !archived),
+                            icon: Icon(
+                              archived
+                                  ? Icons.unarchive_outlined
+                                  : Icons.archive_outlined,
+                              size: 18,
+                            ),
+                            label: Text(
+                              archived
+                                  ? strings.unarchiveCard
+                                  : strings.archiveCard,
                             ),
                           ),
                         ],

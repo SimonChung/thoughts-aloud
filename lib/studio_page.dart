@@ -22,12 +22,16 @@ class StudioPage extends StatefulWidget {
 class _StudioPageState extends State<StudioPage> with WidgetsBindingObserver {
   final title = TextEditingController();
   final transcript = TextEditingController();
+  final pausedTranscriptField = GlobalKey();
   Timer? timer;
   VoiceDraft? draft;
   CaptureState? state;
   final levels = <double>[];
   bool editing = false;
   bool editedTranscript = false;
+  String? editedPrefix;
+  int recognizedPrefixLength = 0;
+  int captureGeneration = 0;
   bool proposedTitle = false;
   bool confirming = false;
   bool leaving = false;
@@ -42,7 +46,7 @@ class _StudioPageState extends State<StudioPage> with WidgetsBindingObserver {
 
   int get seconds => (state?.milliseconds ?? 0) ~/ 1000;
   bool get running => state?.running ?? false;
-  String get words => state?.text ?? '';
+  String get words => transcript.text;
   String get locale =>
       Localizations.localeOf(context).languageCode == 'zh' ? 'zh-TW' : 'en-US';
 
@@ -104,11 +108,31 @@ class _StudioPageState extends State<StudioPage> with WidgetsBindingObserver {
     }
   }
 
-  void apply(CaptureState next) {
+  void apply(CaptureState next, {bool starting = false}) {
     state = next;
     if (next.failed) problem = 'capture';
-    if (editing && !editedTranscript && transcript.text != next.text) {
-      transcript.text = next.text;
+    if (starting && next.running && editedTranscript) {
+      // Both platforms return the committed text of all previous sessions at
+      // start, before the new recognizer can deliver its first partial result.
+      editedPrefix = words;
+      recognizedPrefixLength = next.text.length;
+      editedTranscript = false;
+    }
+    if (editedTranscript) return;
+    var text = next.text;
+    if (editedPrefix case final prefix?) {
+      final suffix = text.substring(recognizedPrefixLength).trimLeft();
+      final space =
+          prefix.isNotEmpty &&
+          suffix.isNotEmpty &&
+          prefix.trimRight() == prefix;
+      text = '$prefix${space ? ' ' : ''}$suffix';
+    }
+    if (words != text) {
+      transcript.value = TextEditingValue(
+        text: text,
+        selection: TextSelection.collapsed(offset: text.length),
+      );
     }
   }
 
@@ -123,9 +147,16 @@ class _StudioPageState extends State<StudioPage> with WidgetsBindingObserver {
       return;
     }
     polling = true;
+    final generation = captureGeneration;
     try {
       final next = await capture('status', draft!);
-      if (!mounted || busy || sealed || leaving) return;
+      if (!mounted ||
+          busy ||
+          sealed ||
+          leaving ||
+          generation != captureGeneration) {
+        return;
+      }
       setState(() {
         apply(next);
         if (next.running) {
@@ -134,19 +165,23 @@ class _StudioPageState extends State<StudioPage> with WidgetsBindingObserver {
         }
       });
     } catch (_) {
-      if (mounted) setState(() => problem = 'capture');
+      if (mounted && generation == captureGeneration) {
+        setState(() => problem = 'capture');
+      }
     } finally {
       polling = false;
     }
   }
 
   Future<void> updateCapture(String method) async {
+    captureGeneration++;
     final next = await capture(method, draft!, locale: recordingLocale);
-    if (mounted) setState(() => apply(next));
+    if (mounted) setState(() => apply(next, starting: method == 'start'));
   }
 
   Future<void> transport(String action) async {
     if (busy || sealed || draft == null) return;
+    if (action == 'start') FocusManager.instance.primaryFocus?.unfocus();
     setState(() {
       busy = true;
       problem = null;
@@ -193,7 +228,6 @@ class _StudioPageState extends State<StudioPage> with WidgetsBindingObserver {
             : firstLine.characters.take(60).toString();
         proposedTitle = true;
       }
-      if (!editedTranscript) transcript.text = words;
       editing = true;
     });
   }
@@ -452,24 +486,40 @@ class _StudioPageState extends State<StudioPage> with WidgetsBindingObserver {
         ],
       ),
       const SizedBox(height: 14),
-      Container(
-        decoration: const BoxDecoration(
-          border: BorderDirectional(
-            start: BorderSide(color: Color(0xffa3b48c), width: 3),
+      if (state != null && !running)
+        TextField(
+          key: pausedTranscriptField,
+          controller: transcript,
+          readOnly: busy,
+          minLines: 3,
+          maxLines: null,
+          style: prose,
+          onChanged: (_) => editedTranscript = true,
+          decoration: InputDecoration(
+            labelText: context.l10n.editTranscript,
+            alignLabelWithHint: true,
+            border: const OutlineInputBorder(),
+          ),
+        )
+      else
+        Container(
+          decoration: const BoxDecoration(
+            border: BorderDirectional(
+              start: BorderSide(color: Color(0xffa3b48c), width: 3),
+            ),
+          ),
+          padding: const EdgeInsetsDirectional.only(start: 14),
+          child: Text(
+            preparingSpeech
+                ? context.l10n.preparingSpeech
+                : words.isNotEmpty
+                ? words
+                : (state?.transcribing == true
+                      ? context.l10n.listening
+                      : context.l10n.manualTranscript),
+            style: prose,
           ),
         ),
-        padding: const EdgeInsetsDirectional.only(start: 14),
-        child: Text(
-          preparingSpeech
-              ? context.l10n.preparingSpeech
-              : words.isNotEmpty
-              ? words
-              : (state?.transcribing == true
-                    ? context.l10n.listening
-                    : context.l10n.manualTranscript),
-          style: prose,
-        ),
-      ),
       const SizedBox(height: 16),
       if (problem != null)
         Text(

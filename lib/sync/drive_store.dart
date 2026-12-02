@@ -262,6 +262,12 @@ class DriveStore extends CardStore {
   }
 
   @override
+  Future<void> setArchived(String id, bool archived) async {
+    await db.transaction((tx) => _change(tx, id, {'archived': archived}));
+    onEdit?.call();
+  }
+
+  @override
   Future<void> delete(VoiceCard card) async {
     await db.transaction((tx) => _change(tx, card.id, {'deleted': true}));
     await cleanLocal(card.id);
@@ -400,6 +406,12 @@ class DriveStore extends CardStore {
       for (final e in contents.bookmarks.entries) {
         await import(e.key, {'saved': e.value});
       }
+      for (final id in contents.archived) {
+        final liveSample = samples.contains(id) && !contents.deletedSamples.contains(id);
+        if (prepared.containsKey(id) || liveSample) {
+          await import(id, {'archived': true});
+        }
+      }
       for (final id in contents.deletedSamples) {
         await import(id, {'deleted': true});
       }
@@ -422,6 +434,7 @@ class DriveStore extends CardStore {
     final media = {for (final r in audio) r['id'] as String: r};
     final cards = <RecordedCard>[],
         deleted = <String>{},
+        archived = <String>{},
         bookmarks = <String, bool>{},
         edits = <String, CardTextChanges>{};
     final localPaths = <String, String>{};
@@ -433,6 +446,7 @@ class DriveStore extends CardStore {
         continue;
       }
       if (h.value('saved') case final bool saved) bookmarks[id] = saved;
+      if (h.value('archived') == true) archived.add(id);
       if (samples.contains(id)) {
         edits[id] = (
           title: h.value('title') as String?,
@@ -469,6 +483,7 @@ class DriveStore extends CardStore {
     return (
       cards: cards,
       bookmarks: bookmarks,
+      archived: archived,
       deletedSamples: deleted,
       sampleEdits: edits,
     );

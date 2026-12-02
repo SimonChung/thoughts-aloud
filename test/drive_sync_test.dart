@@ -131,6 +131,33 @@ void main() {
     );
   }
 
+  test('archive sync preserves offline edits and respects deletion', () async {
+    await record();
+    await a.bookmark(id, true);
+    await sync(a);
+    await sync(b);
+    final card = (await b.load()).cards.single;
+    await a.setArchived(id, true);
+    await b.edit(card, (title: null, transcript: 'Offline edit'));
+    await sync(b);
+    await sync(a);
+    await sync(b);
+    final archived = await b.load();
+    expect(archived.archived, {id});
+    expect(archived.bookmarks[id], true);
+    expect(archived.cards.single.content.transcript, 'Offline edit');
+    await b.setArchived(id, false);
+    await sync(b);
+    await sync(a);
+    expect((await a.load()).archived, isEmpty);
+    await b.setArchived(id, true);
+    await a.delete(card);
+    await sync(a);
+    await sync(b);
+    expect((await b.load()).cards, isEmpty);
+    expect((await b.load()).archived, isEmpty);
+  });
+
   test('speech timestamps sync with card metadata before audio download', () async {
     const cue = SpeechCue('first', 500, 1250);
     await record([cue]);
@@ -277,6 +304,7 @@ void main() {
           ),
         ],
         bookmarks: {id: true, 'sample-ideas': false},
+        archived: {id, 'sample-walk'},
         sampleEdits: {'sample-walk': (title: null, transcript: 'My walk')},
         deletedSamples: {'sample-meeting'},
       );
@@ -291,6 +319,7 @@ void main() {
       expect(copy.cards.single.content.transcript, 'Keep me');
       expect(copy.cards.single.audioPath, isEmpty);
       expect(copy.bookmarks, snapshot.bookmarks);
+      expect(copy.archived, snapshot.archived);
       expect(
         copy.sampleEdits['sample-walk'],
         snapshot.sampleEdits['sample-walk'],
@@ -317,6 +346,23 @@ void main() {
     );
     expect(CardHistory([next]).incomplete, isTrue);
     expect(CardHistory([next, first, next]).choices('title'), ['New']);
+  });
+
+  test('concurrent archive wins until an unarchive observes both revisions', () {
+    final archived = CardRevision.local(id, a.device, {'archived': true}, {});
+    final restored = CardRevision.local(id, b.device, {'archived': false}, {});
+    expect(archived.toJson()['version'], 2);
+    final bookmark = CardRevision.local(id, a.device, {'saved': true}, {});
+    expect(bookmark.toJson()['version'], 1);
+    final concurrent = CardHistory([restored, archived]);
+    expect(concurrent.value('archived'), true);
+    final resolved = CardRevision.local(
+      id, b.device, {'archived': false}, concurrent.versions,
+    );
+    expect(CardHistory([resolved]).incomplete, isTrue);
+    final history = CardHistory([resolved, restored, archived, resolved]);
+    expect(history.value('archived'), false);
+    expect(history.versions['archived'], [resolved.id]);
   });
   test('iOS-style floating point CAF becomes signed PCM WAV without changing the original', () async {
     final data = BytesBuilder();
