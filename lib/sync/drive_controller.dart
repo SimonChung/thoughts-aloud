@@ -3,6 +3,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:path/path.dart' as p;
@@ -69,6 +72,50 @@ class DriveController extends ChangeNotifier with WidgetsBindingObserver {
   late final Directory root;
   late final String device;
   Future<void>? _sdk, _running;
+  FirebaseAuth? _auth;
+  StreamSubscription<User?>? _authChanges;
+  GoogleSignInAccount? _selected;
+
+  UserInfo? get googleIdentity => _auth?.currentUser?.providerData
+      .where((provider) => provider.providerId == 'google.com')
+      .firstOrNull;
+
+  Future<FirebaseAuth> _firebase() async {
+    await Firebase.initializeApp();
+    final auth = FirebaseAuth.instance;
+    if (!_disposed && _auth == null) {
+      _auth = auth;
+      _authChanges = auth.authStateChanges().listen((_) => emit());
+    }
+    return auth;
+  }
+
+  Future<void> _restoreLogin() async {
+    try {
+      await _firebase();
+    } on FirebaseException {
+      // The Drive session can still restore independently.
+    } on MissingPluginException {
+      // Local-only hosts do not have Firebase plugins.
+    }
+  }
+
+  Future<void> signIn() async {
+    await network.check();
+    await _initSdk();
+    final account = await GoogleSignIn.instance.authenticate();
+    if (owner != null && account.id != owner) throw const DriveFailure(401);
+    await network.check();
+    final token = account.authentication.idToken;
+    if (token == null) throw FirebaseAuthException(code: 'missing-id-token');
+    final auth = await _firebase();
+    await auth.signInWithCredential(
+      GoogleAuthProvider.credential(idToken: token),
+    );
+    _selected = account;
+    emit();
+  }
+
   Timer? _timer;
   bool _foreground = true, _disposed = false;
   int _generation = 0, _failures = 0;
@@ -98,6 +145,7 @@ class DriveController extends ChangeNotifier with WidgetsBindingObserver {
     device = settings['id'] as String;
     owner = settings['owner'] as String?;
     email = settings['email'] as String?;
+    unawaited(_restoreLogin());
     _lastBlock = network.blocked;
     network.addListener(_networkChanged);
     WidgetsBinding.instance.addObserver(this);
@@ -144,7 +192,15 @@ class DriveController extends ChangeNotifier with WidgetsBindingObserver {
     await network.check();
     await _initSdk();
     await network.check();
-    final a = await GoogleSignIn.instance.authenticate();
+    final expected = owner ?? googleIdentity?.uid;
+    if (expected == null) throw const DriveFailure(401);
+    // Reconnect interactively if Drive revoked its grant. A fresh login can
+    // reuse the account just selected without a second account picker.
+    final cached = _selected;
+    final a = cached != null && cached.id == expected && owner == null
+        ? cached
+        : await GoogleSignIn.instance.authenticate();
+    if (a.id != expected) throw const DriveFailure(401);
     final auth = a.authorizationClient;
     await network.check();
     if (await auth.authorizationForScopes([driveScope]) == null) {
@@ -225,6 +281,9 @@ class DriveController extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Future<void> disconnect() async {
+    final auth = _auth;
+    if (auth != null && auth.currentUser != null) await auth.signOut();
+    _selected = null;
     await _stop();
     await config.update(
       'settings',
@@ -436,6 +495,7 @@ class DriveController extends ChangeNotifier with WidgetsBindingObserver {
   @override
   void dispose() {
     _disposed = true;
+    unawaited(_authChanges?.cancel());
     _generation++;
     _timer?.cancel();
     api?.close();

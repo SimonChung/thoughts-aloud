@@ -28,7 +28,9 @@
 | 6 | Clients → Create client → Web application | 本案擬採 Flutter 官方 `google_sign_in`，以程式在 Android 初始化，將此 **Web Client ID** 傳給 `serverClientId`。這是 Android 外掛的設定；此設計可直接使用 Drive API，無須架網站或登入後端。App 只帶公開的 Client ID，絕不封裝 Web client secret。[Flutter Android 設定](https://pub.dev/packages/google_sign_in_android) |
 | 7 | Audience → 發布 | 先以測試名單完成 Android 與 iOS 雙機驗收，再依 Console 提示發布到 Production 與完成適用的品牌驗證。External／Testing 申請 Drive 權限時，測試使用者的授權七天後到期，測試畫面要能重新授權。[Google 測試與發布狀態](https://support.google.com/cloud/answer/15549945) |
 
-**登入與 Drive 授權分兩步。** 啟動時讓 SDK 嘗試恢復先前的工作階段。連結帳號後先用該帳號的 `authorizationForScopes` 查權限，需要互動時才由使用者點按觸發 `authorizeScopes`。呼叫 Drive 時使用該帳號授權的 OAuth **access token**。Google 的穩定帳號 ID（`sub`）用來隔離本機卡片匣、同步游標與待傳資料；電子郵件僅供選擇帳號時辨認。權杖交給平台 SDK 管理，App 日誌只記操作結果及錯誤類型。[Flutter 登入與授權](https://pub.dev/packages/google_sign_in) · [Google 帳號識別碼](https://developers.google.com/identity/openid-connect/openid-connect)
+**Firebase 登入與 Drive 授權。** Firebase 專案為 `thoughtsaloud-1bf3b`。在 Authentication 的 Google 提供者設定中，將原 Drive 專案的 Web Client ID（Android 登入的 audience）及 iOS Client ID 加入外部用戶端許可清單。使用者主動登入時，App 使用 Google ID token 向 Firebase 驗證身分。Firebase 工作階段由 SDK 保存。連結 Drive 時會核對該使用者的 Google 提供者 ID；舊版已連結的 Drive 帳號繼續使用原同步流程。
+
+**Drive 授權。** 啟動時讓 SDK 嘗試恢復先前的工作階段。連結帳號後先用該帳號的 `authorizationForScopes` 查權限，需要互動時才由使用者點按觸發 `authorizeScopes`。呼叫 Drive 時使用該帳號授權的 OAuth **access token**。Google 的穩定帳號 ID（`sub`）用來隔離本機卡片匣、同步游標與待傳資料；電子郵件僅供選擇帳號時辨認。權杖交給平台 SDK 管理，App 日誌只記操作結果及錯誤類型。[Flutter 登入與授權](https://pub.dev/packages/google_sign_in) · [Google 帳號識別碼](https://developers.google.com/identity/openid-connect/openid-connect)
 
 ## 3. 資料存在哪裡
 

@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -40,7 +41,9 @@ class _DriveSettingsPageState extends State<DriveSettingsPage> {
           !(e is GoogleSignInException &&
               e.code == GoogleSignInExceptionCode.canceled)) {
         setState(
-          () => error = driveMessage(context.l10n, widget.drive.describe(e)),
+          () => error = e is FirebaseException
+              ? context.l10n.googleLoginError
+              : driveMessage(context.l10n, widget.drive.describe(e)),
         );
       }
     } finally {
@@ -146,13 +149,26 @@ class _DriveSettingsPageState extends State<DriveSettingsPage> {
             children: [
               Text(s.drivePrivacy),
               const SizedBox(height: 16),
-              if (d.store == null)
+              if (d.googleIdentity == null ||
+                  (d.owner != null && d.googleIdentity?.uid != d.owner))
+                FilledButton.icon(
+                  onPressed: busy ? null : () => action(d.signIn),
+                  icon: const Icon(Icons.person_outline),
+                  label: Text(s.googleLogin),
+                ),
+              if (d.store == null && d.googleIdentity != null) ...[
+                Text(d.googleIdentity?.email ?? ''),
                 FilledButton.icon(
                   onPressed: busy ? null : () => action(connect),
                   icon: const Icon(Icons.cloud_outlined),
-                  label: Text(s.driveConnect),
-                )
-              else ...[
+                  label: Text(s.enableDrive),
+                ),
+                TextButton(
+                  onPressed: busy ? null : () => action(d.disconnect),
+                  child: Text(s.googleLogout),
+                ),
+              ],
+              if (d.store != null) ...[
                 Text(
                   d.email ?? '',
                   style: Theme.of(context).textTheme.titleMedium,

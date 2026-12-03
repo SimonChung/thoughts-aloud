@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:899f65a8-2d25-4e3b-a256-d45557d7f0ef",
+  "serialNumber": "urn:uuid:23b890be-d689-4e21-822f-79fe6674296a",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-03T14:53:38+00:00",
+    "timestamp": "2026-12-03T15:42:03+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "96c455e6-4a5c-4c43-b886-789e9a34627f",
+      "bom-ref": "a3f3dc7d-0b60-46cf-a712-e8b80a88b493",
       "type": "application",
       "name": ".",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "6be85854-96d4-42fb-a6c0-8932ae998b41",
+      "bom-ref": "21a124ac-5c1e-4417-bdbc-63437aca3979",
       "type": "application",
       "name": "gradle.lockfile",
       "properties": [
@@ -290,6 +290,31 @@
         {
           "name": "aquasecurity:trivy:PkgID",
           "value": "androidx.biometric:biometric:1.1.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/androidx.browser/browser@1.4.0",
+      "type": "library",
+      "group": "androidx.browser",
+      "name": "browser",
+      "version": "1.4.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/androidx.browser/browser@1.4.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "androidx.browser:browser:1.4.0"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -2166,6 +2191,81 @@
       ]
     },
     {
+      "bom-ref": "pkg:maven/com.google.android.play/core-common@2.0.3",
+      "type": "library",
+      "group": "com.google.android.play",
+      "name": "core-common",
+      "version": "2.0.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "Play-Core-Software-Development-Kit-Terms-of-Service"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.android.play/core-common@2.0.3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.android.play:core-common:2.0.3"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.android.play/integrity@1.3.0",
+      "type": "library",
+      "group": "com.google.android.play",
+      "name": "integrity",
+      "version": "1.3.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Play-Integrity-API-Terms-of-Service"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.android.play/integrity@1.3.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.android.play:integrity:1.3.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.android.recaptcha/recaptcha@18.6.1",
+      "type": "library",
+      "group": "com.google.android.recaptcha",
+      "name": "recaptcha",
+      "version": "18.6.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Android-Software-Development-Kit-License"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.android.recaptcha/recaptcha@18.6.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.android.recaptcha:recaptcha:18.6.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
       "bom-ref": "pkg:maven/com.google.errorprone/error_prone_annotations@2.50.0",
       "type": "library",
       "group": "com.google.errorprone",
@@ -2226,6 +2326,81 @@
         {
           "name": "aquasecurity:trivy:PkgID",
           "value": "com.google.firebase:firebase-annotations:18.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.firebase/firebase-appcheck-interop@17.0.0",
+      "type": "library",
+      "group": "com.google.firebase",
+      "name": "firebase-appcheck-interop",
+      "version": "17.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.firebase/firebase-appcheck-interop@17.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.firebase:firebase-appcheck-interop:17.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.firebase/firebase-auth-interop@20.0.0",
+      "type": "library",
+      "group": "com.google.firebase",
+      "name": "firebase-auth-interop",
+      "version": "20.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Android-Software-Development-Kit-License"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.firebase/firebase-auth-interop@20.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.firebase:firebase-auth-interop:20.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.firebase/firebase-auth@25.0.0",
+      "type": "library",
+      "group": "com.google.firebase",
+      "name": "firebase-auth",
+      "version": "25.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Android-Software-Development-Kit-License"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.firebase/firebase-auth@25.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.firebase:firebase-auth:25.0.0"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -3256,7 +3431,7 @@
   ],
   "dependencies": [
     {
-      "ref": "6be85854-96d4-42fb-a6c0-8932ae998b41",
+      "ref": "21a124ac-5c1e-4417-bdbc-63437aca3979",
       "dependsOn": [
         "pkg:maven/androidx.core/core-ktx@1.15.0",
         "pkg:maven/androidx.credentials/credentials-play-services-auth@1.6.0",
@@ -3281,6 +3456,7 @@
         "pkg:maven/com.google.android.libraries.identity.googleid/googleid@1.2.0",
         "pkg:maven/com.google.errorprone/error_prone_annotations@2.50.0",
         "pkg:maven/com.google.firebase/firebase-analytics@24.0.0",
+        "pkg:maven/com.google.firebase/firebase-auth@25.0.0",
         "pkg:maven/com.google.firebase/firebase-bom@35.2.0",
         "pkg:maven/com.google.firebase/firebase-installations@20.0.0",
         "pkg:maven/com.google.guava/failureaccess@1.0.3",
@@ -3308,9 +3484,9 @@
       ]
     },
     {
-      "ref": "96c455e6-4a5c-4c43-b886-789e9a34627f",
+      "ref": "a3f3dc7d-0b60-46cf-a712-e8b80a88b493",
       "dependsOn": [
-        "6be85854-96d4-42fb-a6c0-8932ae998b41"
+        "21a124ac-5c1e-4417-bdbc-63437aca3979"
       ]
     },
     {
@@ -3364,6 +3540,13 @@
       "ref": "pkg:maven/androidx.biometric/biometric@1.1.0",
       "dependsOn": [
         "pkg:maven/androidx.appcompat/appcompat@1.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:maven/androidx.browser/browser@1.4.0",
+      "dependsOn": [
+        "pkg:maven/androidx.collection/collection@1.1.0",
+        "pkg:maven/androidx.interpolator/interpolator@1.0.0"
       ]
     },
     {
@@ -3815,6 +3998,22 @@
       ]
     },
     {
+      "ref": "pkg:maven/com.google.android.play/core-common@2.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/com.google.android.play/integrity@1.3.0",
+      "dependsOn": [
+        "pkg:maven/com.google.android.play/core-common@2.0.3"
+      ]
+    },
+    {
+      "ref": "pkg:maven/com.google.android.recaptcha/recaptcha@18.6.1",
+      "dependsOn": [
+        "pkg:maven/com.google.android.play/integrity@1.3.0"
+      ]
+    },
+    {
       "ref": "pkg:maven/com.google.errorprone/error_prone_annotations@2.50.0",
       "dependsOn": []
     },
@@ -3830,6 +4029,30 @@
       "ref": "pkg:maven/com.google.firebase/firebase-annotations@18.0.0",
       "dependsOn": [
         "pkg:maven/javax.inject/javax.inject@1"
+      ]
+    },
+    {
+      "ref": "pkg:maven/com.google.firebase/firebase-appcheck-interop@17.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/com.google.firebase/firebase-auth-interop@20.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/com.google.firebase/firebase-auth@25.0.0",
+      "dependsOn": [
+        "pkg:maven/androidx.browser/browser@1.4.0",
+        "pkg:maven/androidx.localbroadcastmanager/localbroadcastmanager@1.0.0",
+        "pkg:maven/com.google.android.gms/play-services-auth-api-phone@18.0.2",
+        "pkg:maven/com.google.android.gms/play-services-basement@18.9.0",
+        "pkg:maven/com.google.android.play/integrity@1.3.0",
+        "pkg:maven/com.google.android.recaptcha/recaptcha@18.6.1",
+        "pkg:maven/com.google.firebase/firebase-annotations@18.0.0",
+        "pkg:maven/com.google.firebase/firebase-appcheck-interop@17.0.0",
+        "pkg:maven/com.google.firebase/firebase-auth-interop@20.0.0",
+        "pkg:maven/com.google.firebase/firebase-common@23.0.0",
+        "pkg:maven/com.google.firebase/firebase-components@20.0.0"
       ]
     },
     {
