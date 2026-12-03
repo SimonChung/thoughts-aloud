@@ -2,3 +2,4 @@
 "CFBundleName" = "Thoughts Aloud";
 "NSMicrophoneUsageDescription" = "Record the audio for your voice cards.";
 "NSSpeechRecognitionUsageDescription" = "Transcribe your voice cards on this device.";
+"NSUserTrackingUsageDescription" = "Allow Google Analytics to use the advertising identifier to estimate age groups in aggregate usage reports.";

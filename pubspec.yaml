@@ -1,13 +1,15 @@
 name: thoughts_aloud
 description: "想唸 Thoughts Aloud，隨口記下想法的語音卡片 App。"
 publish_to: 'none'
-version: 0.8.0+14
+version: 0.9.0+15
 
 environment:
   sdk: ^3.14.0
 
 dependencies:
   crypto: ^3.0.8
+  firebase_analytics: ^13.1.0
+  firebase_core: ^5.2.0
   flutter:
     sdk: flutter
   flutter_localizations:

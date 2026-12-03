@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'app_language.dart';
+import 'usage_analytics.dart';
 import 'appearance.dart';
 import 'card_store.dart';
 import 'gemini_api.dart';
@@ -11,6 +12,7 @@ import 'network_policy.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  UsageAnalytics.start();
   runApp(ThoughtsAloudApp(initialLanguage: await AppLanguage.load()));
 }
 

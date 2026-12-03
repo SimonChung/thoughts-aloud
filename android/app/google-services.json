@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "645757452134",
+    "project_id": "thoughtsaloud-1bf3b",
+    "storage_bucket": "thoughtsaloud-1bf3b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:645757452134:android:d19337b98b8865880712a7",
+        "android_client_info": {
+          "package_name": "io.github.simonchung.thoughts_aloud"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "645757452134-vf6erm74cudftq07ac7hcieogknkn9so.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyARLzHnv9lKWqdMlQ-vosfWc48uL_rHtCw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "645757452134-vf6erm74cudftq07ac7hcieogknkn9so.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:d4057350-e302-4749-884e-a6089148b737",
+  "serialNumber": "urn:uuid:803ab384-a474-49aa-8915-547b7cf0e623",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-30T01:14:32+00:00",
+    "timestamp": "2026-12-03T14:49:09+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "aa2989b0-6ede-4bf5-9f14-324de29a546d",
+      "bom-ref": "cd986259-d857-4854-80f0-d8b6504226ba",
       "type": "application",
       "name": ".",
       "properties": [
@@ -37,7 +37,7 @@
   },
   "components": [
     {
-      "bom-ref": "740060f9-667b-43ab-bc7c-4ba7ecaccabe",
+      "bom-ref": "60591a63-99c4-4ca6-9f3c-9a8ff659a319",
       "type": "application",
       "name": "pubspec.lock",
       "properties": [
@@ -47,6 +47,23 @@
         },
         {
           "name": "aquasecurity:trivy:Type",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/_flutterfire_internals@1.4.0",
+      "type": "library",
+      "name": "_flutterfire_internals",
+      "version": "1.4.0",
+      "purl": "pkg:pub/_flutterfire_internals@1.4.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "_flutterfire_internals@1.4.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
           "value": "pub"
         }
       ]
@@ -231,6 +248,108 @@
         {
           "name": "aquasecurity:trivy:PkgID",
           "value": "file@7.0.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/firebase_analytics@13.1.0",
+      "type": "library",
+      "name": "firebase_analytics",
+      "version": "13.1.0",
+      "purl": "pkg:pub/firebase_analytics@13.1.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "firebase_analytics@13.1.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/firebase_analytics_platform_interface@6.1.0",
+      "type": "library",
+      "name": "firebase_analytics_platform_interface",
+      "version": "6.1.0",
+      "purl": "pkg:pub/firebase_analytics_platform_interface@6.1.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "firebase_analytics_platform_interface@6.1.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/firebase_analytics_web@0.6.4%2B16",
+      "type": "library",
+      "name": "firebase_analytics_web",
+      "version": "0.6.4+16",
+      "purl": "pkg:pub/firebase_analytics_web@0.6.4%2B16",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "firebase_analytics_web@0.6.4+16"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/firebase_core@5.2.0",
+      "type": "library",
+      "name": "firebase_core",
+      "version": "5.2.0",
+      "purl": "pkg:pub/firebase_core@5.2.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "firebase_core@5.2.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/firebase_core_platform_interface@8.2.0",
+      "type": "library",
+      "name": "firebase_core_platform_interface",
+      "version": "8.2.0",
+      "purl": "pkg:pub/firebase_core_platform_interface@8.2.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "firebase_core_platform_interface@8.2.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pub"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pub/firebase_core_web@4.2.0",
+      "type": "library",
+      "name": "firebase_core_web",
+      "version": "4.2.0",
+      "purl": "pkg:pub/firebase_core_web@4.2.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "firebase_core_web@4.2.0"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -1176,9 +1295,180 @@
   ],
   "dependencies": [
     {
-      "ref": "aa2989b0-6ede-4bf5-9f14-324de29a546d",
+      "ref": "cd986259-d857-4854-80f0-d8b6504226ba",
       "dependsOn": [
-        "740060f9-667b-43ab-bc7c-4ba7ecaccabe"
+        "60591a63-99c4-4ca6-9f3c-9a8ff659a319"
+      ]
+    },
+    {
+      "ref": "60591a63-99c4-4ca6-9f3c-9a8ff659a319",
+      "dependsOn": [
+        "pkg:pub/crypto@3.0.8",
+        "pkg:pub/firebase_analytics@13.1.0",
+        "pkg:pub/firebase_core@5.2.0",
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/flutter_lints@6.0.0",
+        "pkg:pub/flutter_localizations@0.0.0",
+        "pkg:pub/flutter_test@0.0.0",
+        "pkg:pub/google_sign_in@7.2.0",
+        "pkg:pub/intl@0.20.3",
+        "pkg:pub/material_ui@1.11.1",
+        "pkg:pub/path@1.9.1",
+        "pkg:pub/sqflite@2.4.6",
+        "pkg:pub/sqflite_common_ffi@2.4.7",
+        "pkg:pub/uuid@4.6.0"
+      ]
+    },
+    {
+      "ref": "pkg:pub/sqflite_common_ffi@2.4.7",
+      "dependsOn": [
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/path@1.9.1",
+        "pkg:pub/sqflite_common@2.5.17",
+        "pkg:pub/sqlite3@3.9.2",
+        "pkg:pub/synchronized@3.6.1%2B1"
+      ]
+    },
+    {
+      "ref": "pkg:pub/meta@1.19.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pub/path@1.9.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pub/synchronized@3.6.1%2B1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pub/sqflite_common@2.5.17",
+      "dependsOn": [
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/path@1.9.1",
+        "pkg:pub/synchronized@3.6.1%2B1"
+      ]
+    },
+    {
+      "ref": "pkg:pub/sqlite3@3.9.2",
+      "dependsOn": [
+        "pkg:pub/code_assets@2.2.0",
+        "pkg:pub/collection@1.19.1",
+        "pkg:pub/crypto@3.0.8",
+        "pkg:pub/ffi@2.2.0",
+        "pkg:pub/hooks@2.2.0",
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/native_toolchain_c@0.19.6",
+        "pkg:pub/path@1.9.1",
+        "pkg:pub/typed_data@1.4.0",
+        "pkg:pub/web@1.1.2"
+      ]
+    },
+    {
+      "ref": "pkg:pub/crypto@3.0.8",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pub/native_toolchain_c@0.19.6",
+      "dependsOn": [
+        "pkg:pub/code_assets@2.2.0",
+        "pkg:pub/file@7.0.1",
+        "pkg:pub/glob@2.2.0",
+        "pkg:pub/hooks@2.2.0",
+        "pkg:pub/logging@1.3.0",
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/process@5.0.6",
+        "pkg:pub/pub_semver@2.2.1"
+      ]
+    },
+    {
+      "ref": "pkg:pub/pub_semver@2.2.1",
+      "dependsOn": [
+        "pkg:pub/collection@1.19.1"
+      ]
+    },
+    {
+      "ref": "pkg:pub/collection@1.19.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pub/process@5.0.6",
+      "dependsOn": [
+        "pkg:pub/file@7.0.1",
+        "pkg:pub/path@1.9.1",
+        "pkg:pub/platform@3.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:pub/platform@3.2.0",
+      "dependsOn": [
+        "pkg:pub/meta@1.19.0"
+      ]
+    },
+    {
+      "ref": "pkg:pub/file@7.0.1",
+      "dependsOn": [
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/path@1.9.1"
+      ]
+    },
+    {
+      "ref": "pkg:pub/logging@1.3.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pub/hooks@2.2.0",
+      "dependsOn": [
+        "pkg:pub/collection@1.19.1",
+        "pkg:pub/crypto@3.0.8",
+        "pkg:pub/logging@1.3.0",
+        "pkg:pub/pub_semver@2.2.1",
+        "pkg:pub/record_use@1.1.1",
+        "pkg:pub/yaml@3.1.4"
+      ]
+    },
+    {
+      "ref": "pkg:pub/yaml@3.1.4",
+      "dependsOn": [
+        "pkg:pub/collection@1.19.1",
+        "pkg:pub/source_span@1.10.2",
+        "pkg:pub/string_scanner@1.4.1"
+      ]
+    },
+    {
+      "ref": "pkg:pub/string_scanner@1.4.1",
+      "dependsOn": [
+        "pkg:pub/source_span@1.10.2"
+      ]
+    },
+    {
+      "ref": "pkg:pub/source_span@1.10.2",
+      "dependsOn": [
+        "pkg:pub/collection@1.19.1",
+        "pkg:pub/path@1.9.1",
+        "pkg:pub/term_glyph@1.2.2"
+      ]
+    },
+    {
+      "ref": "pkg:pub/term_glyph@1.2.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pub/record_use@1.1.1",
+      "dependsOn": [
+        "pkg:pub/collection@1.19.1",
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/pub_semver@2.2.1"
+      ]
+    },
+    {
+      "ref": "pkg:pub/glob@2.2.0",
+      "dependsOn": [
+        "pkg:pub/async@2.13.1",
+        "pkg:pub/collection@1.19.1",
+        "pkg:pub/file@7.0.1",
+        "pkg:pub/path@1.9.1",
+        "pkg:pub/string_scanner@1.4.1"
       ]
     },
     {
@@ -1189,21 +1479,6 @@
       ]
     },
     {
-      "ref": "pkg:pub/boolean_selector@2.1.2",
-      "dependsOn": [
-        "pkg:pub/source_span@1.10.2",
-        "pkg:pub/string_scanner@1.4.1"
-      ]
-    },
-    {
-      "ref": "pkg:pub/characters@1.4.1",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:pub/clock@1.1.3",
-      "dependsOn": []
-    },
-    {
       "ref": "pkg:pub/code_assets@2.2.0",
       "dependsOn": [
         "pkg:pub/collection@1.19.1",
@@ -1212,55 +1487,18 @@
       ]
     },
     {
-      "ref": "pkg:pub/collection@1.19.1",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:pub/crypto@3.0.8",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:pub/cupertino_ui@1.1.7",
+      "ref": "pkg:pub/typed_data@1.4.0",
       "dependsOn": [
-        "pkg:pub/collection@1.19.1",
-        "pkg:pub/flutter@0.0.0",
-        "pkg:pub/flutter_localizations@0.0.0",
-        "pkg:pub/intl@0.20.3"
-      ]
-    },
-    {
-      "ref": "pkg:pub/fake_async@1.3.3",
-      "dependsOn": [
-        "pkg:pub/clock@1.1.3",
         "pkg:pub/collection@1.19.1"
       ]
     },
     {
+      "ref": "pkg:pub/web@1.1.2",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:pub/ffi@2.2.0",
       "dependsOn": []
-    },
-    {
-      "ref": "pkg:pub/file@7.0.1",
-      "dependsOn": [
-        "pkg:pub/meta@1.19.0",
-        "pkg:pub/path@1.9.1"
-      ]
-    },
-    {
-      "ref": "pkg:pub/fixnum@1.1.1",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:pub/flutter@0.0.0",
-      "dependsOn": [
-        "pkg:pub/characters@1.4.1",
-        "pkg:pub/collection@1.19.1",
-        "pkg:pub/listen@1.0.1",
-        "pkg:pub/material_color_utilities@0.13.0",
-        "pkg:pub/meta@1.19.0",
-        "pkg:pub/sky_engine@0.0.0",
-        "pkg:pub/vector_math@2.4.3"
-      ]
     },
     {
       "ref": "pkg:pub/flutter_lints@6.0.0",
@@ -1269,12 +1507,8 @@
       ]
     },
     {
-      "ref": "pkg:pub/flutter_localizations@0.0.0",
-      "dependsOn": [
-        "pkg:pub/flutter@0.0.0",
-        "pkg:pub/intl@0.20.3",
-        "pkg:pub/path@1.9.1"
-      ]
+      "ref": "pkg:pub/lints@6.1.0",
+      "dependsOn": []
     },
     {
       "ref": "pkg:pub/flutter_test@0.0.0",
@@ -1294,26 +1528,219 @@
       ]
     },
     {
-      "ref": "pkg:pub/flutter_web_plugins@0.0.0",
+      "ref": "pkg:pub/stream_channel@2.1.4",
       "dependsOn": [
-        "pkg:pub/flutter@0.0.0"
+        "pkg:pub/async@2.13.1"
       ]
     },
     {
-      "ref": "pkg:pub/glob@2.2.0",
+      "ref": "pkg:pub/leak_tracker_flutter_testing@3.0.10",
+      "dependsOn": [
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/leak_tracker@11.0.2",
+        "pkg:pub/leak_tracker_testing@3.0.2",
+        "pkg:pub/matcher@0.12.20",
+        "pkg:pub/meta@1.19.0"
+      ]
+    },
+    {
+      "ref": "pkg:pub/matcher@0.12.20",
       "dependsOn": [
         "pkg:pub/async@2.13.1",
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/stack_trace@1.12.2",
+        "pkg:pub/term_glyph@1.2.2",
+        "pkg:pub/test_api@0.7.14"
+      ]
+    },
+    {
+      "ref": "pkg:pub/test_api@0.7.14",
+      "dependsOn": [
+        "pkg:pub/async@2.13.1",
+        "pkg:pub/boolean_selector@2.1.2",
         "pkg:pub/collection@1.19.1",
-        "pkg:pub/file@7.0.1",
-        "pkg:pub/path@1.9.1",
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/source_span@1.10.2",
+        "pkg:pub/stack_trace@1.12.2",
+        "pkg:pub/stream_channel@2.1.4",
+        "pkg:pub/string_scanner@1.4.1",
+        "pkg:pub/term_glyph@1.2.2"
+      ]
+    },
+    {
+      "ref": "pkg:pub/stack_trace@1.12.2",
+      "dependsOn": [
+        "pkg:pub/path@1.9.1"
+      ]
+    },
+    {
+      "ref": "pkg:pub/boolean_selector@2.1.2",
+      "dependsOn": [
+        "pkg:pub/source_span@1.10.2",
         "pkg:pub/string_scanner@1.4.1"
       ]
     },
     {
-      "ref": "pkg:pub/google_identity_services_web@0.3.3%2B1",
+      "ref": "pkg:pub/leak_tracker_testing@3.0.2",
       "dependsOn": [
+        "pkg:pub/leak_tracker@11.0.2",
+        "pkg:pub/matcher@0.12.20",
+        "pkg:pub/meta@1.19.0"
+      ]
+    },
+    {
+      "ref": "pkg:pub/leak_tracker@11.0.2",
+      "dependsOn": [
+        "pkg:pub/clock@1.1.3",
+        "pkg:pub/collection@1.19.1",
         "pkg:pub/meta@1.19.0",
-        "pkg:pub/web@1.1.2"
+        "pkg:pub/path@1.9.1",
+        "pkg:pub/vm_service@15.4.0"
+      ]
+    },
+    {
+      "ref": "pkg:pub/vm_service@15.4.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pub/clock@1.1.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pub/flutter@0.0.0",
+      "dependsOn": [
+        "pkg:pub/characters@1.4.1",
+        "pkg:pub/collection@1.19.1",
+        "pkg:pub/listen@1.0.1",
+        "pkg:pub/material_color_utilities@0.13.0",
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/sky_engine@0.0.0",
+        "pkg:pub/vector_math@2.4.3"
+      ]
+    },
+    {
+      "ref": "pkg:pub/sky_engine@0.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pub/vector_math@2.4.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pub/material_color_utilities@0.13.0",
+      "dependsOn": [
+        "pkg:pub/collection@1.19.1"
+      ]
+    },
+    {
+      "ref": "pkg:pub/listen@1.0.1",
+      "dependsOn": [
+        "pkg:pub/meta@1.19.0"
+      ]
+    },
+    {
+      "ref": "pkg:pub/characters@1.4.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pub/fake_async@1.3.3",
+      "dependsOn": [
+        "pkg:pub/clock@1.1.3",
+        "pkg:pub/collection@1.19.1"
+      ]
+    },
+    {
+      "ref": "pkg:pub/uuid@4.6.0",
+      "dependsOn": [
+        "pkg:pub/crypto@3.0.8",
+        "pkg:pub/fixnum@1.1.1"
+      ]
+    },
+    {
+      "ref": "pkg:pub/fixnum@1.1.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pub/sqflite@2.4.6",
+      "dependsOn": [
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/path@1.9.1",
+        "pkg:pub/sqflite_android@2.4.6",
+        "pkg:pub/sqflite_common@2.5.17",
+        "pkg:pub/sqflite_darwin@2.4.6",
+        "pkg:pub/sqflite_platform_interface@2.4.4"
+      ]
+    },
+    {
+      "ref": "pkg:pub/sqflite_platform_interface@2.4.4",
+      "dependsOn": [
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/platform@3.2.0",
+        "pkg:pub/plugin_platform_interface@2.1.8",
+        "pkg:pub/sqflite_common@2.5.17"
+      ]
+    },
+    {
+      "ref": "pkg:pub/plugin_platform_interface@2.1.8",
+      "dependsOn": [
+        "pkg:pub/meta@1.19.0"
+      ]
+    },
+    {
+      "ref": "pkg:pub/sqflite_darwin@2.4.6",
+      "dependsOn": [
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/path@1.9.1",
+        "pkg:pub/sqflite_common@2.5.17",
+        "pkg:pub/sqflite_platform_interface@2.4.4"
+      ]
+    },
+    {
+      "ref": "pkg:pub/sqflite_android@2.4.6",
+      "dependsOn": [
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/path@1.9.1",
+        "pkg:pub/sqflite_common@2.5.17",
+        "pkg:pub/sqflite_platform_interface@2.4.4"
+      ]
+    },
+    {
+      "ref": "pkg:pub/material_ui@1.11.1",
+      "dependsOn": [
+        "pkg:pub/collection@1.19.1",
+        "pkg:pub/cupertino_ui@1.1.7",
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/flutter_localizations@0.0.0",
+        "pkg:pub/intl@0.20.3",
+        "pkg:pub/material_color_utilities@0.13.0",
+        "pkg:pub/vector_math@2.4.3"
+      ]
+    },
+    {
+      "ref": "pkg:pub/intl@0.20.3",
+      "dependsOn": [
+        "pkg:pub/clock@1.1.3",
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/path@1.9.1"
+      ]
+    },
+    {
+      "ref": "pkg:pub/flutter_localizations@0.0.0",
+      "dependsOn": [
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/intl@0.20.3",
+        "pkg:pub/path@1.9.1"
+      ]
+    },
+    {
+      "ref": "pkg:pub/cupertino_ui@1.1.7",
+      "dependsOn": [
+        "pkg:pub/collection@1.19.1",
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/flutter_localizations@0.0.0",
+        "pkg:pub/intl@0.20.3"
       ]
     },
     {
@@ -1327,29 +1754,6 @@
       ]
     },
     {
-      "ref": "pkg:pub/google_sign_in_android@7.2.19",
-      "dependsOn": [
-        "pkg:pub/flutter@0.0.0",
-        "pkg:pub/google_sign_in_platform_interface@3.1.0",
-        "pkg:pub/meta@1.19.0"
-      ]
-    },
-    {
-      "ref": "pkg:pub/google_sign_in_ios@6.4.0",
-      "dependsOn": [
-        "pkg:pub/flutter@0.0.0",
-        "pkg:pub/google_sign_in_platform_interface@3.1.0",
-        "pkg:pub/meta@1.19.0"
-      ]
-    },
-    {
-      "ref": "pkg:pub/google_sign_in_platform_interface@3.1.0",
-      "dependsOn": [
-        "pkg:pub/flutter@0.0.0",
-        "pkg:pub/plugin_platform_interface@2.1.8"
-      ]
-    },
-    {
       "ref": "pkg:pub/google_sign_in_web@1.1.3",
       "dependsOn": [
         "pkg:pub/flutter@0.0.0",
@@ -1358,17 +1762,6 @@
         "pkg:pub/google_sign_in_platform_interface@3.1.0",
         "pkg:pub/http@1.6.0",
         "pkg:pub/web@1.1.2"
-      ]
-    },
-    {
-      "ref": "pkg:pub/hooks@2.2.0",
-      "dependsOn": [
-        "pkg:pub/collection@1.19.1",
-        "pkg:pub/crypto@3.0.8",
-        "pkg:pub/logging@1.3.0",
-        "pkg:pub/pub_semver@2.2.1",
-        "pkg:pub/record_use@1.1.1",
-        "pkg:pub/yaml@3.1.4"
       ]
     },
     {
@@ -1390,311 +1783,106 @@
       ]
     },
     {
-      "ref": "pkg:pub/intl@0.20.3",
-      "dependsOn": [
-        "pkg:pub/clock@1.1.3",
-        "pkg:pub/meta@1.19.0",
-        "pkg:pub/path@1.9.1"
-      ]
-    },
-    {
-      "ref": "pkg:pub/leak_tracker@11.0.2",
-      "dependsOn": [
-        "pkg:pub/clock@1.1.3",
-        "pkg:pub/collection@1.19.1",
-        "pkg:pub/meta@1.19.0",
-        "pkg:pub/path@1.9.1",
-        "pkg:pub/vm_service@15.4.0"
-      ]
-    },
-    {
-      "ref": "pkg:pub/leak_tracker_flutter_testing@3.0.10",
+      "ref": "pkg:pub/google_sign_in_platform_interface@3.1.0",
       "dependsOn": [
         "pkg:pub/flutter@0.0.0",
-        "pkg:pub/leak_tracker@11.0.2",
-        "pkg:pub/leak_tracker_testing@3.0.2",
-        "pkg:pub/matcher@0.12.20",
-        "pkg:pub/meta@1.19.0"
+        "pkg:pub/plugin_platform_interface@2.1.8"
       ]
     },
     {
-      "ref": "pkg:pub/leak_tracker_testing@3.0.2",
-      "dependsOn": [
-        "pkg:pub/leak_tracker@11.0.2",
-        "pkg:pub/matcher@0.12.20",
-        "pkg:pub/meta@1.19.0"
-      ]
-    },
-    {
-      "ref": "pkg:pub/lints@6.1.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:pub/listen@1.0.1",
-      "dependsOn": [
-        "pkg:pub/meta@1.19.0"
-      ]
-    },
-    {
-      "ref": "pkg:pub/logging@1.3.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:pub/matcher@0.12.20",
-      "dependsOn": [
-        "pkg:pub/async@2.13.1",
-        "pkg:pub/meta@1.19.0",
-        "pkg:pub/stack_trace@1.12.2",
-        "pkg:pub/term_glyph@1.2.2",
-        "pkg:pub/test_api@0.7.14"
-      ]
-    },
-    {
-      "ref": "pkg:pub/material_color_utilities@0.13.0",
-      "dependsOn": [
-        "pkg:pub/collection@1.19.1"
-      ]
-    },
-    {
-      "ref": "pkg:pub/material_ui@1.11.1",
-      "dependsOn": [
-        "pkg:pub/collection@1.19.1",
-        "pkg:pub/cupertino_ui@1.1.7",
-        "pkg:pub/flutter@0.0.0",
-        "pkg:pub/flutter_localizations@0.0.0",
-        "pkg:pub/intl@0.20.3",
-        "pkg:pub/material_color_utilities@0.13.0",
-        "pkg:pub/vector_math@2.4.3"
-      ]
-    },
-    {
-      "ref": "pkg:pub/meta@1.19.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:pub/native_toolchain_c@0.19.6",
-      "dependsOn": [
-        "pkg:pub/code_assets@2.2.0",
-        "pkg:pub/file@7.0.1",
-        "pkg:pub/glob@2.2.0",
-        "pkg:pub/hooks@2.2.0",
-        "pkg:pub/logging@1.3.0",
-        "pkg:pub/meta@1.19.0",
-        "pkg:pub/process@5.0.6",
-        "pkg:pub/pub_semver@2.2.1"
-      ]
-    },
-    {
-      "ref": "pkg:pub/path@1.9.1",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:pub/platform@3.2.0",
-      "dependsOn": [
-        "pkg:pub/meta@1.19.0"
-      ]
-    },
-    {
-      "ref": "pkg:pub/plugin_platform_interface@2.1.8",
-      "dependsOn": [
-        "pkg:pub/meta@1.19.0"
-      ]
-    },
-    {
-      "ref": "pkg:pub/process@5.0.6",
-      "dependsOn": [
-        "pkg:pub/file@7.0.1",
-        "pkg:pub/path@1.9.1",
-        "pkg:pub/platform@3.2.0"
-      ]
-    },
-    {
-      "ref": "pkg:pub/pub_semver@2.2.1",
-      "dependsOn": [
-        "pkg:pub/collection@1.19.1"
-      ]
-    },
-    {
-      "ref": "pkg:pub/record_use@1.1.1",
-      "dependsOn": [
-        "pkg:pub/collection@1.19.1",
-        "pkg:pub/meta@1.19.0",
-        "pkg:pub/pub_semver@2.2.1"
-      ]
-    },
-    {
-      "ref": "pkg:pub/sky_engine@0.0.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:pub/source_span@1.10.2",
-      "dependsOn": [
-        "pkg:pub/collection@1.19.1",
-        "pkg:pub/path@1.9.1",
-        "pkg:pub/term_glyph@1.2.2"
-      ]
-    },
-    {
-      "ref": "pkg:pub/sqflite@2.4.6",
-      "dependsOn": [
-        "pkg:pub/flutter@0.0.0",
-        "pkg:pub/path@1.9.1",
-        "pkg:pub/sqflite_android@2.4.6",
-        "pkg:pub/sqflite_common@2.5.17",
-        "pkg:pub/sqflite_darwin@2.4.6",
-        "pkg:pub/sqflite_platform_interface@2.4.4"
-      ]
-    },
-    {
-      "ref": "pkg:pub/sqflite_android@2.4.6",
-      "dependsOn": [
-        "pkg:pub/flutter@0.0.0",
-        "pkg:pub/path@1.9.1",
-        "pkg:pub/sqflite_common@2.5.17",
-        "pkg:pub/sqflite_platform_interface@2.4.4"
-      ]
-    },
-    {
-      "ref": "pkg:pub/sqflite_common@2.5.17",
+      "ref": "pkg:pub/google_identity_services_web@0.3.3%2B1",
       "dependsOn": [
         "pkg:pub/meta@1.19.0",
-        "pkg:pub/path@1.9.1",
-        "pkg:pub/synchronized@3.6.1%2B1"
-      ]
-    },
-    {
-      "ref": "pkg:pub/sqflite_common_ffi@2.4.7",
-      "dependsOn": [
-        "pkg:pub/meta@1.19.0",
-        "pkg:pub/path@1.9.1",
-        "pkg:pub/sqflite_common@2.5.17",
-        "pkg:pub/sqlite3@3.9.2",
-        "pkg:pub/synchronized@3.6.1%2B1"
-      ]
-    },
-    {
-      "ref": "pkg:pub/sqflite_darwin@2.4.6",
-      "dependsOn": [
-        "pkg:pub/flutter@0.0.0",
-        "pkg:pub/meta@1.19.0",
-        "pkg:pub/path@1.9.1",
-        "pkg:pub/sqflite_common@2.5.17",
-        "pkg:pub/sqflite_platform_interface@2.4.4"
-      ]
-    },
-    {
-      "ref": "pkg:pub/sqflite_platform_interface@2.4.4",
-      "dependsOn": [
-        "pkg:pub/flutter@0.0.0",
-        "pkg:pub/meta@1.19.0",
-        "pkg:pub/platform@3.2.0",
-        "pkg:pub/plugin_platform_interface@2.1.8",
-        "pkg:pub/sqflite_common@2.5.17"
-      ]
-    },
-    {
-      "ref": "pkg:pub/sqlite3@3.9.2",
-      "dependsOn": [
-        "pkg:pub/code_assets@2.2.0",
-        "pkg:pub/collection@1.19.1",
-        "pkg:pub/crypto@3.0.8",
-        "pkg:pub/ffi@2.2.0",
-        "pkg:pub/hooks@2.2.0",
-        "pkg:pub/meta@1.19.0",
-        "pkg:pub/native_toolchain_c@0.19.6",
-        "pkg:pub/path@1.9.1",
-        "pkg:pub/typed_data@1.4.0",
         "pkg:pub/web@1.1.2"
       ]
     },
     {
-      "ref": "pkg:pub/stack_trace@1.12.2",
+      "ref": "pkg:pub/flutter_web_plugins@0.0.0",
       "dependsOn": [
-        "pkg:pub/path@1.9.1"
+        "pkg:pub/flutter@0.0.0"
       ]
     },
     {
-      "ref": "pkg:pub/stream_channel@2.1.4",
+      "ref": "pkg:pub/google_sign_in_ios@6.4.0",
       "dependsOn": [
-        "pkg:pub/async@2.13.1"
-      ]
-    },
-    {
-      "ref": "pkg:pub/string_scanner@1.4.1",
-      "dependsOn": [
-        "pkg:pub/source_span@1.10.2"
-      ]
-    },
-    {
-      "ref": "pkg:pub/synchronized@3.6.1%2B1",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:pub/term_glyph@1.2.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:pub/test_api@0.7.14",
-      "dependsOn": [
-        "pkg:pub/async@2.13.1",
-        "pkg:pub/boolean_selector@2.1.2",
-        "pkg:pub/collection@1.19.1",
-        "pkg:pub/meta@1.19.0",
-        "pkg:pub/source_span@1.10.2",
-        "pkg:pub/stack_trace@1.12.2",
-        "pkg:pub/stream_channel@2.1.4",
-        "pkg:pub/string_scanner@1.4.1",
-        "pkg:pub/term_glyph@1.2.2"
-      ]
-    },
-    {
-      "ref": "740060f9-667b-43ab-bc7c-4ba7ecaccabe",
-      "dependsOn": [
-        "pkg:pub/crypto@3.0.8",
         "pkg:pub/flutter@0.0.0",
-        "pkg:pub/flutter_lints@6.0.0",
-        "pkg:pub/flutter_localizations@0.0.0",
-        "pkg:pub/flutter_test@0.0.0",
-        "pkg:pub/google_sign_in@7.2.0",
-        "pkg:pub/intl@0.20.3",
-        "pkg:pub/material_ui@1.11.1",
-        "pkg:pub/path@1.9.1",
-        "pkg:pub/sqflite@2.4.6",
-        "pkg:pub/sqflite_common_ffi@2.4.7",
-        "pkg:pub/uuid@4.6.0"
+        "pkg:pub/google_sign_in_platform_interface@3.1.0",
+        "pkg:pub/meta@1.19.0"
       ]
     },
     {
-      "ref": "pkg:pub/typed_data@1.4.0",
+      "ref": "pkg:pub/google_sign_in_android@7.2.19",
       "dependsOn": [
-        "pkg:pub/collection@1.19.1"
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/google_sign_in_platform_interface@3.1.0",
+        "pkg:pub/meta@1.19.0"
       ]
     },
     {
-      "ref": "pkg:pub/uuid@4.6.0",
+      "ref": "pkg:pub/firebase_core@5.2.0",
       "dependsOn": [
-        "pkg:pub/crypto@3.0.8",
-        "pkg:pub/fixnum@1.1.1"
+        "pkg:pub/firebase_core_platform_interface@8.2.0",
+        "pkg:pub/firebase_core_web@4.2.0",
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/meta@1.19.0"
       ]
     },
     {
-      "ref": "pkg:pub/vector_math@2.4.3",
-      "dependsOn": []
+      "ref": "pkg:pub/firebase_core_web@4.2.0",
+      "dependsOn": [
+        "pkg:pub/firebase_core_platform_interface@8.2.0",
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/web@1.1.2"
+      ]
     },
     {
-      "ref": "pkg:pub/vm_service@15.4.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:pub/web@1.1.2",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:pub/yaml@3.1.4",
+      "ref": "pkg:pub/firebase_core_platform_interface@8.2.0",
       "dependsOn": [
         "pkg:pub/collection@1.19.1",
-        "pkg:pub/source_span@1.10.2",
-        "pkg:pub/string_scanner@1.4.1"
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/plugin_platform_interface@2.1.8"
+      ]
+    },
+    {
+      "ref": "pkg:pub/firebase_analytics@13.1.0",
+      "dependsOn": [
+        "pkg:pub/firebase_analytics_platform_interface@6.1.0",
+        "pkg:pub/firebase_analytics_web@0.6.4%2B16",
+        "pkg:pub/firebase_core@5.2.0",
+        "pkg:pub/firebase_core_platform_interface@8.2.0",
+        "pkg:pub/flutter@0.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:pub/firebase_analytics_web@0.6.4%2B16",
+      "dependsOn": [
+        "pkg:pub/_flutterfire_internals@1.4.0",
+        "pkg:pub/firebase_analytics_platform_interface@6.1.0",
+        "pkg:pub/firebase_core@5.2.0",
+        "pkg:pub/firebase_core_web@4.2.0",
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/flutter_web_plugins@0.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:pub/firebase_analytics_platform_interface@6.1.0",
+      "dependsOn": [
+        "pkg:pub/_flutterfire_internals@1.4.0",
+        "pkg:pub/firebase_core@5.2.0",
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/meta@1.19.0",
+        "pkg:pub/plugin_platform_interface@2.1.8"
+      ]
+    },
+    {
+      "ref": "pkg:pub/_flutterfire_internals@1.4.0",
+      "dependsOn": [
+        "pkg:pub/collection@1.19.1",
+        "pkg:pub/firebase_core@5.2.0",
+        "pkg:pub/firebase_core_platform_interface@8.2.0",
+        "pkg:pub/flutter@0.0.0",
+        "pkg:pub/meta@1.19.0"
       ]
     }
   ],

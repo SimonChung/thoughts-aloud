@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:83262c84-6c15-4fb1-8357-77d680b2179e",
+  "serialNumber": "urn:uuid:899f65a8-2d25-4e3b-a256-d45557d7f0ef",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-01T16:28:39+00:00",
+    "timestamp": "2026-12-03T14:53:38+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "716ed981-ac48-4de2-94c5-a88d0ae04c5d",
+      "bom-ref": "96c455e6-4a5c-4c43-b886-789e9a34627f",
       "type": "application",
       "name": ".",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "c2eade44-3396-4845-a3cf-287714967144",
+      "bom-ref": "6be85854-96d4-42fb-a6c0-8932ae998b41",
       "type": "application",
       "name": "gradle.lockfile",
       "properties": [
@@ -598,6 +598,331 @@
       ]
     },
     {
+      "bom-ref": "pkg:maven/androidx.datastore/datastore-android@1.1.7",
+      "type": "library",
+      "group": "androidx.datastore",
+      "name": "datastore-android",
+      "version": "1.1.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/androidx.datastore/datastore-android@1.1.7",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "androidx.datastore:datastore-android:1.1.7"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/androidx.datastore/datastore-core-android@1.1.7",
+      "type": "library",
+      "group": "androidx.datastore",
+      "name": "datastore-core-android",
+      "version": "1.1.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/androidx.datastore/datastore-core-android@1.1.7",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "androidx.datastore:datastore-core-android:1.1.7"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/androidx.datastore/datastore-core-okio-jvm@1.1.7",
+      "type": "library",
+      "group": "androidx.datastore",
+      "name": "datastore-core-okio-jvm",
+      "version": "1.1.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/androidx.datastore/datastore-core-okio-jvm@1.1.7",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "androidx.datastore:datastore-core-okio-jvm:1.1.7"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/androidx.datastore/datastore-core-okio@1.1.7",
+      "type": "library",
+      "group": "androidx.datastore",
+      "name": "datastore-core-okio",
+      "version": "1.1.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/androidx.datastore/datastore-core-okio@1.1.7",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "androidx.datastore:datastore-core-okio:1.1.7"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/androidx.datastore/datastore-core@1.1.7",
+      "type": "library",
+      "group": "androidx.datastore",
+      "name": "datastore-core",
+      "version": "1.1.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/androidx.datastore/datastore-core@1.1.7",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "androidx.datastore:datastore-core:1.1.7"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/androidx.datastore/datastore-preferences-android@1.1.7",
+      "type": "library",
+      "group": "androidx.datastore",
+      "name": "datastore-preferences-android",
+      "version": "1.1.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/androidx.datastore/datastore-preferences-android@1.1.7",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "androidx.datastore:datastore-preferences-android:1.1.7"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/androidx.datastore/datastore-preferences-core-android@1.1.7",
+      "type": "library",
+      "group": "androidx.datastore",
+      "name": "datastore-preferences-core-android",
+      "version": "1.1.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/androidx.datastore/datastore-preferences-core-android@1.1.7",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "androidx.datastore:datastore-preferences-core-android:1.1.7"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/androidx.datastore/datastore-preferences-core@1.1.7",
+      "type": "library",
+      "group": "androidx.datastore",
+      "name": "datastore-preferences-core",
+      "version": "1.1.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/androidx.datastore/datastore-preferences-core@1.1.7",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "androidx.datastore:datastore-preferences-core:1.1.7"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/androidx.datastore/datastore-preferences-external-protobuf@1.1.7",
+      "type": "library",
+      "group": "androidx.datastore",
+      "name": "datastore-preferences-external-protobuf",
+      "version": "1.1.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:maven/androidx.datastore/datastore-preferences-external-protobuf@1.1.7",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "androidx.datastore:datastore-preferences-external-protobuf:1.1.7"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/androidx.datastore/datastore-preferences-proto@1.1.7",
+      "type": "library",
+      "group": "androidx.datastore",
+      "name": "datastore-preferences-proto",
+      "version": "1.1.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/androidx.datastore/datastore-preferences-proto@1.1.7",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "androidx.datastore:datastore-preferences-proto:1.1.7"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/androidx.datastore/datastore-preferences@1.1.7",
+      "type": "library",
+      "group": "androidx.datastore",
+      "name": "datastore-preferences",
+      "version": "1.1.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/androidx.datastore/datastore-preferences@1.1.7",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "androidx.datastore:datastore-preferences:1.1.7"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/androidx.datastore/datastore@1.1.7",
+      "type": "library",
+      "group": "androidx.datastore",
+      "name": "datastore",
+      "version": "1.1.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/androidx.datastore/datastore@1.1.7",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "androidx.datastore:datastore:1.1.7"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/androidx.documentfile/documentfile@1.0.0",
+      "type": "library",
+      "group": "androidx.documentfile",
+      "name": "documentfile",
+      "version": "1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/androidx.documentfile/documentfile@1.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "androidx.documentfile:documentfile:1.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
       "bom-ref": "pkg:maven/androidx.drawerlayout/drawerlayout@1.0.0",
       "type": "library",
       "group": "androidx.drawerlayout",
@@ -690,6 +1015,31 @@
         {
           "name": "aquasecurity:trivy:PkgID",
           "value": "androidx.interpolator:interpolator:1.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/androidx.legacy/legacy-support-core-utils@1.0.0",
+      "type": "library",
+      "group": "androidx.legacy",
+      "name": "legacy-support-core-utils",
+      "version": "1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/androidx.legacy/legacy-support-core-utils@1.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "androidx.legacy:legacy-support-core-utils:1.0.0"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -965,6 +1315,99 @@
         {
           "name": "aquasecurity:trivy:PkgID",
           "value": "androidx.loader:loader:1.1.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/androidx.localbroadcastmanager/localbroadcastmanager@1.0.0",
+      "type": "library",
+      "group": "androidx.localbroadcastmanager",
+      "name": "localbroadcastmanager",
+      "version": "1.0.0",
+      "purl": "pkg:maven/androidx.localbroadcastmanager/localbroadcastmanager@1.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "androidx.localbroadcastmanager:localbroadcastmanager:1.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/androidx.print/print@1.0.0",
+      "type": "library",
+      "group": "androidx.print",
+      "name": "print",
+      "version": "1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/androidx.print/print@1.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "androidx.print:print:1.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/androidx.privacysandbox.ads/ads-adservices-java@1.1.0-beta11",
+      "type": "library",
+      "group": "androidx.privacysandbox.ads",
+      "name": "ads-adservices-java",
+      "version": "1.1.0-beta11",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/androidx.privacysandbox.ads/ads-adservices-java@1.1.0-beta11",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "androidx.privacysandbox.ads:ads-adservices-java:1.1.0-beta11"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/androidx.privacysandbox.ads/ads-adservices@1.1.0-beta11",
+      "type": "library",
+      "group": "androidx.privacysandbox.ads",
+      "name": "ads-adservices",
+      "version": "1.1.0-beta11",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/androidx.privacysandbox.ads/ads-adservices@1.1.0-beta11",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "androidx.privacysandbox.ads:ads-adservices:1.1.0-beta11"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -1273,6 +1716,31 @@
       ]
     },
     {
+      "bom-ref": "pkg:maven/com.google.android.gms/play-services-ads-identifier@18.0.0",
+      "type": "library",
+      "group": "com.google.android.gms",
+      "name": "play-services-ads-identifier",
+      "version": "18.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Android-Software-Development-Kit-License"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.android.gms/play-services-ads-identifier@18.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.android.gms:play-services-ads-identifier:18.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
       "bom-ref": "pkg:maven/com.google.android.gms/play-services-auth-api-phone@18.0.2",
       "type": "library",
       "group": "com.google.android.gms",
@@ -1473,11 +1941,11 @@
       ]
     },
     {
-      "bom-ref": "pkg:maven/com.google.android.gms/play-services-tasks@18.2.0",
+      "bom-ref": "pkg:maven/com.google.android.gms/play-services-measurement-api@24.0.0",
       "type": "library",
       "group": "com.google.android.gms",
-      "name": "play-services-tasks",
-      "version": "18.2.0",
+      "name": "play-services-measurement-api",
+      "version": "24.0.0",
       "licenses": [
         {
           "license": {
@@ -1485,11 +1953,186 @@
           }
         }
       ],
-      "purl": "pkg:maven/com.google.android.gms/play-services-tasks@18.2.0",
+      "purl": "pkg:maven/com.google.android.gms/play-services-measurement-api@24.0.0",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "com.google.android.gms:play-services-tasks:18.2.0"
+          "value": "com.google.android.gms:play-services-measurement-api:24.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.android.gms/play-services-measurement-base@24.0.0",
+      "type": "library",
+      "group": "com.google.android.gms",
+      "name": "play-services-measurement-base",
+      "version": "24.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Android-Software-Development-Kit-License"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.android.gms/play-services-measurement-base@24.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.android.gms:play-services-measurement-base:24.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.android.gms/play-services-measurement-impl@24.0.0",
+      "type": "library",
+      "group": "com.google.android.gms",
+      "name": "play-services-measurement-impl",
+      "version": "24.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Android-Software-Development-Kit-License"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.android.gms/play-services-measurement-impl@24.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.android.gms:play-services-measurement-impl:24.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.android.gms/play-services-measurement-sdk-api@24.0.0",
+      "type": "library",
+      "group": "com.google.android.gms",
+      "name": "play-services-measurement-sdk-api",
+      "version": "24.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Android-Software-Development-Kit-License"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.android.gms/play-services-measurement-sdk-api@24.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.android.gms:play-services-measurement-sdk-api:24.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.android.gms/play-services-measurement-sdk@24.0.0",
+      "type": "library",
+      "group": "com.google.android.gms",
+      "name": "play-services-measurement-sdk",
+      "version": "24.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Android-Software-Development-Kit-License"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.android.gms/play-services-measurement-sdk@24.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.android.gms:play-services-measurement-sdk:24.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.android.gms/play-services-measurement@24.0.0",
+      "type": "library",
+      "group": "com.google.android.gms",
+      "name": "play-services-measurement",
+      "version": "24.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Android-Software-Development-Kit-License"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.android.gms/play-services-measurement@24.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.android.gms:play-services-measurement:24.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.android.gms/play-services-stats@17.0.2",
+      "type": "library",
+      "group": "com.google.android.gms",
+      "name": "play-services-stats",
+      "version": "17.0.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "Android-Software-Development-Kit-License"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.android.gms/play-services-stats@17.0.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.android.gms:play-services-stats:17.0.2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.android.gms/play-services-tasks@18.4.0",
+      "type": "library",
+      "group": "com.google.android.gms",
+      "name": "play-services-tasks",
+      "version": "18.4.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Android-Software-Development-Kit-License"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.android.gms/play-services-tasks@18.4.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.android.gms:play-services-tasks:18.4.0"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -1523,16 +2166,345 @@
       ]
     },
     {
-      "bom-ref": "pkg:maven/com.google.guava/listenablefuture@1.0",
+      "bom-ref": "pkg:maven/com.google.errorprone/error_prone_annotations@2.50.0",
       "type": "library",
-      "group": "com.google.guava",
-      "name": "listenablefuture",
-      "version": "1.0",
-      "purl": "pkg:maven/com.google.guava/listenablefuture@1.0",
+      "group": "com.google.errorprone",
+      "name": "error_prone_annotations",
+      "version": "2.50.0",
+      "purl": "pkg:maven/com.google.errorprone/error_prone_annotations@2.50.0",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "com.google.guava:listenablefuture:1.0"
+          "value": "com.google.errorprone:error_prone_annotations:2.50.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.firebase/firebase-analytics@24.0.0",
+      "type": "library",
+      "group": "com.google.firebase",
+      "name": "firebase-analytics",
+      "version": "24.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Android-Software-Development-Kit-License"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.firebase/firebase-analytics@24.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.firebase:firebase-analytics:24.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.firebase/firebase-annotations@18.0.0",
+      "type": "library",
+      "group": "com.google.firebase",
+      "name": "firebase-annotations",
+      "version": "18.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.firebase/firebase-annotations@18.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.firebase:firebase-annotations:18.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.firebase/firebase-bom@35.2.0",
+      "type": "library",
+      "group": "com.google.firebase",
+      "name": "firebase-bom",
+      "version": "35.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.firebase/firebase-bom@35.2.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.firebase:firebase-bom:35.2.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.firebase/firebase-common@23.0.0",
+      "type": "library",
+      "group": "com.google.firebase",
+      "name": "firebase-common",
+      "version": "23.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.firebase/firebase-common@23.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.firebase:firebase-common:23.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.firebase/firebase-components@20.0.0",
+      "type": "library",
+      "group": "com.google.firebase",
+      "name": "firebase-components",
+      "version": "20.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.firebase/firebase-components@20.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.firebase:firebase-components:20.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.firebase/firebase-installations-interop@18.0.0",
+      "type": "library",
+      "group": "com.google.firebase",
+      "name": "firebase-installations-interop",
+      "version": "18.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.firebase/firebase-installations-interop@18.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.firebase:firebase-installations-interop:18.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.firebase/firebase-installations@20.0.0",
+      "type": "library",
+      "group": "com.google.firebase",
+      "name": "firebase-installations",
+      "version": "20.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.firebase/firebase-installations@20.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.firebase:firebase-installations:20.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.firebase/firebase-measurement-connector@19.0.0",
+      "type": "library",
+      "group": "com.google.firebase",
+      "name": "firebase-measurement-connector",
+      "version": "19.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Android-Software-Development-Kit-License"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.firebase/firebase-measurement-connector@19.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.firebase:firebase-measurement-connector:19.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.guava/failureaccess@1.0.3",
+      "type": "library",
+      "group": "com.google.guava",
+      "name": "failureaccess",
+      "version": "1.0.3",
+      "purl": "pkg:maven/com.google.guava/failureaccess@1.0.3",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.guava:failureaccess:1.0.3"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.guava/guava@33.7.2-android",
+      "type": "library",
+      "group": "com.google.guava",
+      "name": "guava",
+      "version": "33.7.2-android",
+      "purl": "pkg:maven/com.google.guava/guava@33.7.2-android",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.guava:guava:33.7.2-android"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava",
+      "type": "library",
+      "group": "com.google.guava",
+      "name": "listenablefuture",
+      "version": "9999.0-empty-to-avoid-conflict-with-guava",
+      "purl": "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.google.j2objc/j2objc-annotations@3.1",
+      "type": "library",
+      "group": "com.google.j2objc",
+      "name": "j2objc-annotations",
+      "version": "3.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.google.j2objc/j2objc-annotations@3.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.google.j2objc:j2objc-annotations:3.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.squareup.okio/okio-jvm@3.4.0",
+      "type": "library",
+      "group": "com.squareup.okio",
+      "name": "okio-jvm",
+      "version": "3.4.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.squareup.okio/okio-jvm@3.4.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.squareup.okio:okio-jvm:3.4.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/com.squareup.okio/okio@3.4.0",
+      "type": "library",
+      "group": "com.squareup.okio",
+      "name": "okio",
+      "version": "3.4.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/com.squareup.okio/okio@3.4.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "com.squareup.okio:okio:3.4.0"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -1757,6 +2729,81 @@
       ]
     },
     {
+      "bom-ref": "pkg:maven/javax.inject/javax.inject@1",
+      "type": "library",
+      "group": "javax.inject",
+      "name": "javax.inject",
+      "version": "1",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/javax.inject/javax.inject@1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "javax.inject:javax.inject:1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-android-extensions-runtime@1.9.22",
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-android-extensions-runtime",
+      "version": "1.9.22",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-android-extensions-runtime@1.9.22",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "org.jetbrains.kotlin:kotlin-android-extensions-runtime:1.9.22"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-parcelize-runtime@1.9.22",
+      "type": "library",
+      "group": "org.jetbrains.kotlin",
+      "name": "kotlin-parcelize-runtime",
+      "version": "1.9.22",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-parcelize-runtime@1.9.22",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "org.jetbrains.kotlin:kotlin-parcelize-runtime:1.9.22"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
       "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-common@2.4.20",
       "type": "library",
       "group": "org.jetbrains.kotlin",
@@ -1907,6 +2954,31 @@
       ]
     },
     {
+      "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.10.2",
+      "type": "library",
+      "group": "org.jetbrains.kotlinx",
+      "name": "kotlinx-coroutines-android",
+      "version": "1.10.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.10.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
+    },
+    {
       "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.7.1",
       "type": "library",
       "group": "org.jetbrains.kotlinx",
@@ -1932,11 +3004,11 @@
       ]
     },
     {
-      "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.9.0",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-bom@1.10.2",
       "type": "library",
       "group": "org.jetbrains.kotlinx",
-      "name": "kotlinx-coroutines-android",
-      "version": "1.9.0",
+      "name": "kotlinx-coroutines-bom",
+      "version": "1.10.2",
       "licenses": [
         {
           "license": {
@@ -1944,11 +3016,11 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.9.0",
+      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-bom@1.10.2",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0"
+          "value": "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.10.2"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -1982,11 +3054,11 @@
       ]
     },
     {
-      "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-bom@1.9.0",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.10.2",
       "type": "library",
       "group": "org.jetbrains.kotlinx",
-      "name": "kotlinx-coroutines-bom",
-      "version": "1.9.0",
+      "name": "kotlinx-coroutines-core-jvm",
+      "version": "1.10.2",
       "licenses": [
         {
           "license": {
@@ -1994,11 +3066,11 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-bom@1.9.0",
+      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.10.2",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.9.0"
+          "value": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -2032,11 +3104,11 @@
       ]
     },
     {
-      "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.9.0",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.10.2",
       "type": "library",
       "group": "org.jetbrains.kotlinx",
-      "name": "kotlinx-coroutines-core-jvm",
-      "version": "1.9.0",
+      "name": "kotlinx-coroutines-core",
+      "version": "1.10.2",
       "licenses": [
         {
           "license": {
@@ -2044,11 +3116,11 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.9.0",
+      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.10.2",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0"
+          "value": "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -2082,36 +3154,11 @@
       ]
     },
     {
-      "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.9.0",
-      "type": "library",
-      "group": "org.jetbrains.kotlinx",
-      "name": "kotlinx-coroutines-core",
-      "version": "1.9.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0"
-          }
-        }
-      ],
-      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.9.0",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:PkgID",
-          "value": "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0"
-        },
-        {
-          "name": "aquasecurity:trivy:PkgType",
-          "value": "gradle"
-        }
-      ]
-    },
-    {
-      "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-play-services@1.9.0",
+      "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-play-services@1.10.2",
       "type": "library",
       "group": "org.jetbrains.kotlinx",
       "name": "kotlinx-coroutines-play-services",
-      "version": "1.9.0",
+      "version": "1.10.2",
       "licenses": [
         {
           "license": {
@@ -2119,11 +3166,11 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-play-services@1.9.0",
+      "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-play-services@1.10.2",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.9.0"
+          "value": "org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -2180,21 +3227,47 @@
           "value": "gradle"
         }
       ]
+    },
+    {
+      "bom-ref": "pkg:maven/org.jspecify/jspecify@1.0.1",
+      "type": "library",
+      "group": "org.jspecify",
+      "name": "jspecify",
+      "version": "1.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/org.jspecify/jspecify@1.0.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "org.jspecify:jspecify:1.0.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "gradle"
+        }
+      ]
     }
   ],
   "dependencies": [
     {
-      "ref": "716ed981-ac48-4de2-94c5-a88d0ae04c5d",
-      "dependsOn": [
-        "c2eade44-3396-4845-a3cf-287714967144"
-      ]
-    },
-    {
-      "ref": "c2eade44-3396-4845-a3cf-287714967144",
+      "ref": "6be85854-96d4-42fb-a6c0-8932ae998b41",
       "dependsOn": [
         "pkg:maven/androidx.core/core-ktx@1.15.0",
         "pkg:maven/androidx.credentials/credentials-play-services-auth@1.6.0",
         "pkg:maven/androidx.credentials/credentials@1.6.0",
+        "pkg:maven/androidx.datastore/datastore-core-okio@1.1.7",
+        "pkg:maven/androidx.datastore/datastore-core@1.1.7",
+        "pkg:maven/androidx.datastore/datastore-preferences-core-android@1.1.7",
+        "pkg:maven/androidx.datastore/datastore-preferences-core@1.1.7",
+        "pkg:maven/androidx.datastore/datastore-preferences-external-protobuf@1.1.7",
+        "pkg:maven/androidx.datastore/datastore-preferences-proto@1.1.7",
+        "pkg:maven/androidx.datastore/datastore@1.1.7",
         "pkg:maven/androidx.lifecycle/lifecycle-livedata-core-ktx@2.7.0",
         "pkg:maven/androidx.lifecycle/lifecycle-livedata-core@2.7.0",
         "pkg:maven/androidx.lifecycle/lifecycle-livedata@2.7.0",
@@ -2202,7 +3275,18 @@
         "pkg:maven/androidx.lifecycle/lifecycle-viewmodel@2.7.0",
         "pkg:maven/androidx.window/window@1.2.0",
         "pkg:maven/com.google.android.gms/play-services-auth@21.6.0",
+        "pkg:maven/com.google.android.gms/play-services-measurement-base@24.0.0",
+        "pkg:maven/com.google.android.gms/play-services-measurement-impl@24.0.0",
+        "pkg:maven/com.google.android.gms/play-services-measurement-sdk-api@24.0.0",
         "pkg:maven/com.google.android.libraries.identity.googleid/googleid@1.2.0",
+        "pkg:maven/com.google.errorprone/error_prone_annotations@2.50.0",
+        "pkg:maven/com.google.firebase/firebase-analytics@24.0.0",
+        "pkg:maven/com.google.firebase/firebase-bom@35.2.0",
+        "pkg:maven/com.google.firebase/firebase-installations@20.0.0",
+        "pkg:maven/com.google.guava/failureaccess@1.0.3",
+        "pkg:maven/com.google.guava/guava@33.7.2-android",
+        "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava",
+        "pkg:maven/com.google.j2objc/j2objc-annotations@3.1",
         "pkg:maven/io.flutter/arm64_v8a_debug@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
         "pkg:maven/io.flutter/arm64_v8a_profile@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
         "pkg:maven/io.flutter/arm64_v8a_release@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
@@ -2216,10 +3300,17 @@
         "pkg:maven/io.flutter/x86_64_profile@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
         "pkg:maven/io.flutter/x86_64_release@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
         "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-common@2.4.20",
-        "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.9.0",
+        "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.10.2",
+        "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-bom@1.10.2",
         "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-bom@1.7.1",
-        "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-bom@1.9.0",
-        "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-play-services@1.9.0"
+        "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.10.2",
+        "pkg:maven/org.jspecify/jspecify@1.0.1"
+      ]
+    },
+    {
+      "ref": "96c455e6-4a5c-4c43-b886-789e9a34627f",
+      "dependsOn": [
+        "6be85854-96d4-42fb-a6c0-8932ae998b41"
       ]
     },
     {
@@ -2294,9 +3385,7 @@
     },
     {
       "ref": "pkg:maven/androidx.concurrent/concurrent-futures@1.1.0",
-      "dependsOn": [
-        "pkg:maven/com.google.guava/listenablefuture@1.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:maven/androidx.core/core-ktx@1.15.0",
@@ -2343,7 +3432,6 @@
         "pkg:maven/androidx.annotation/annotation@1.8.1",
         "pkg:maven/androidx.biometric/biometric@1.1.0",
         "pkg:maven/androidx.core/core@1.15.0",
-        "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.9.0",
         "pkg:maven/org.jspecify/jspecify@1.0.0"
       ]
     },
@@ -2353,6 +3441,77 @@
     },
     {
       "ref": "pkg:maven/androidx.customview/customview@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/androidx.datastore/datastore-android@1.1.7",
+      "dependsOn": [
+        "pkg:maven/com.squareup.okio/okio-jvm@3.4.0"
+      ]
+    },
+    {
+      "ref": "pkg:maven/androidx.datastore/datastore-core-android@1.1.7",
+      "dependsOn": [
+        "pkg:maven/org.jetbrains.kotlin/kotlin-parcelize-runtime@1.9.22"
+      ]
+    },
+    {
+      "ref": "pkg:maven/androidx.datastore/datastore-core-okio-jvm@1.1.7",
+      "dependsOn": [
+        "pkg:maven/com.squareup.okio/okio-jvm@3.4.0"
+      ]
+    },
+    {
+      "ref": "pkg:maven/androidx.datastore/datastore-core-okio@1.1.7",
+      "dependsOn": [
+        "pkg:maven/androidx.datastore/datastore-core-okio-jvm@1.1.7",
+        "pkg:maven/com.squareup.okio/okio@3.4.0"
+      ]
+    },
+    {
+      "ref": "pkg:maven/androidx.datastore/datastore-core@1.1.7",
+      "dependsOn": [
+        "pkg:maven/androidx.datastore/datastore-core-android@1.1.7"
+      ]
+    },
+    {
+      "ref": "pkg:maven/androidx.datastore/datastore-preferences-android@1.1.7",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/androidx.datastore/datastore-preferences-core-android@1.1.7",
+      "dependsOn": [
+        "pkg:maven/com.squareup.okio/okio-jvm@3.4.0"
+      ]
+    },
+    {
+      "ref": "pkg:maven/androidx.datastore/datastore-preferences-core@1.1.7",
+      "dependsOn": [
+        "pkg:maven/com.squareup.okio/okio@3.4.0"
+      ]
+    },
+    {
+      "ref": "pkg:maven/androidx.datastore/datastore-preferences-external-protobuf@1.1.7",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/androidx.datastore/datastore-preferences-proto@1.1.7",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/androidx.datastore/datastore-preferences@1.1.7",
+      "dependsOn": [
+        "pkg:maven/androidx.datastore/datastore-preferences-android@1.1.7"
+      ]
+    },
+    {
+      "ref": "pkg:maven/androidx.datastore/datastore@1.1.7",
+      "dependsOn": [
+        "pkg:maven/androidx.datastore/datastore-android@1.1.7"
+      ]
+    },
+    {
+      "ref": "pkg:maven/androidx.documentfile/documentfile@1.0.0",
       "dependsOn": []
     },
     {
@@ -2384,6 +3543,15 @@
     {
       "ref": "pkg:maven/androidx.interpolator/interpolator@1.0.0",
       "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/androidx.legacy/legacy-support-core-utils@1.0.0",
+      "dependsOn": [
+        "pkg:maven/androidx.documentfile/documentfile@1.0.0",
+        "pkg:maven/androidx.loader/loader@1.0.0",
+        "pkg:maven/androidx.localbroadcastmanager/localbroadcastmanager@1.0.0",
+        "pkg:maven/androidx.print/print@1.0.0"
+      ]
     },
     {
       "ref": "pkg:maven/androidx.lifecycle/lifecycle-common-java8@2.7.0",
@@ -2449,11 +3617,31 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:maven/androidx.localbroadcastmanager/localbroadcastmanager@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/androidx.print/print@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/androidx.privacysandbox.ads/ads-adservices-java@1.1.0-beta11",
+      "dependsOn": [
+        "pkg:maven/androidx.annotation/annotation@1.8.1",
+        "pkg:maven/androidx.concurrent/concurrent-futures@1.1.0"
+      ]
+    },
+    {
+      "ref": "pkg:maven/androidx.privacysandbox.ads/ads-adservices@1.1.0-beta11",
+      "dependsOn": [
+        "pkg:maven/androidx.annotation/annotation@1.8.1"
+      ]
+    },
+    {
       "ref": "pkg:maven/androidx.profileinstaller/profileinstaller@1.3.1",
       "dependsOn": [
         "pkg:maven/androidx.concurrent/concurrent-futures@1.1.0",
-        "pkg:maven/androidx.startup/startup-runtime@1.1.1",
-        "pkg:maven/com.google.guava/listenablefuture@1.0"
+        "pkg:maven/androidx.startup/startup-runtime@1.1.1"
       ]
     },
     {
@@ -2515,6 +3703,10 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:maven/com.google.android.gms/play-services-ads-identifier@18.0.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:maven/com.google.android.gms/play-services-auth-api-phone@18.0.2",
       "dependsOn": []
     },
@@ -2525,8 +3717,7 @@
     {
       "ref": "pkg:maven/com.google.android.gms/play-services-auth-blockstore@16.4.0",
       "dependsOn": [
-        "pkg:maven/com.google.android.gms/play-services-base@18.5.0",
-        "pkg:maven/com.google.android.gms/play-services-tasks@18.2.0"
+        "pkg:maven/com.google.android.gms/play-services-base@18.5.0"
       ]
     },
     {
@@ -2536,15 +3727,12 @@
         "pkg:maven/com.google.android.gms/play-services-auth-api-phone@18.0.2",
         "pkg:maven/com.google.android.gms/play-services-auth-base@18.0.10",
         "pkg:maven/com.google.android.gms/play-services-base@18.5.0",
-        "pkg:maven/com.google.android.gms/play-services-basement@18.9.0",
-        "pkg:maven/com.google.android.gms/play-services-tasks@18.2.0"
+        "pkg:maven/com.google.android.gms/play-services-basement@18.9.0"
       ]
     },
     {
       "ref": "pkg:maven/com.google.android.gms/play-services-base@18.5.0",
-      "dependsOn": [
-        "pkg:maven/com.google.android.gms/play-services-tasks@18.2.0"
-      ]
+      "dependsOn": []
     },
     {
       "ref": "pkg:maven/com.google.android.gms/play-services-basement@18.9.0",
@@ -2559,12 +3747,65 @@
     {
       "ref": "pkg:maven/com.google.android.gms/play-services-identity-credentials@16.0.0-alpha08",
       "dependsOn": [
-        "pkg:maven/com.google.android.gms/play-services-base@18.5.0",
-        "pkg:maven/com.google.android.gms/play-services-tasks@18.2.0"
+        "pkg:maven/com.google.android.gms/play-services-base@18.5.0"
       ]
     },
     {
-      "ref": "pkg:maven/com.google.android.gms/play-services-tasks@18.2.0",
+      "ref": "pkg:maven/com.google.android.gms/play-services-measurement-api@24.0.0",
+      "dependsOn": [
+        "pkg:maven/com.google.android.gms/play-services-ads-identifier@18.0.0",
+        "pkg:maven/com.google.android.gms/play-services-basement@18.9.0",
+        "pkg:maven/com.google.firebase/firebase-common@23.0.0",
+        "pkg:maven/com.google.firebase/firebase-components@20.0.0",
+        "pkg:maven/com.google.firebase/firebase-measurement-connector@19.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:maven/com.google.android.gms/play-services-measurement-base@24.0.0",
+      "dependsOn": [
+        "pkg:maven/com.google.android.gms/play-services-basement@18.9.0"
+      ]
+    },
+    {
+      "ref": "pkg:maven/com.google.android.gms/play-services-measurement-impl@24.0.0",
+      "dependsOn": [
+        "pkg:maven/androidx.privacysandbox.ads/ads-adservices-java@1.1.0-beta11",
+        "pkg:maven/androidx.privacysandbox.ads/ads-adservices@1.1.0-beta11",
+        "pkg:maven/com.google.android.gms/play-services-ads-identifier@18.0.0",
+        "pkg:maven/com.google.android.gms/play-services-base@18.5.0",
+        "pkg:maven/com.google.android.gms/play-services-basement@18.9.0",
+        "pkg:maven/com.google.android.gms/play-services-stats@17.0.2"
+      ]
+    },
+    {
+      "ref": "pkg:maven/com.google.android.gms/play-services-measurement-sdk-api@24.0.0",
+      "dependsOn": [
+        "pkg:maven/com.google.android.gms/play-services-basement@18.9.0"
+      ]
+    },
+    {
+      "ref": "pkg:maven/com.google.android.gms/play-services-measurement-sdk@24.0.0",
+      "dependsOn": [
+        "pkg:maven/com.google.android.gms/play-services-basement@18.9.0"
+      ]
+    },
+    {
+      "ref": "pkg:maven/com.google.android.gms/play-services-measurement@24.0.0",
+      "dependsOn": [
+        "pkg:maven/androidx.legacy/legacy-support-core-utils@1.0.0",
+        "pkg:maven/com.google.android.gms/play-services-ads-identifier@18.0.0",
+        "pkg:maven/com.google.android.gms/play-services-basement@18.9.0",
+        "pkg:maven/com.google.android.gms/play-services-stats@17.0.2"
+      ]
+    },
+    {
+      "ref": "pkg:maven/com.google.android.gms/play-services-stats@17.0.2",
+      "dependsOn": [
+        "pkg:maven/androidx.legacy/legacy-support-core-utils@1.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:maven/com.google.android.gms/play-services-tasks@18.4.0",
       "dependsOn": []
     },
     {
@@ -2574,8 +3815,93 @@
       ]
     },
     {
-      "ref": "pkg:maven/com.google.guava/listenablefuture@1.0",
+      "ref": "pkg:maven/com.google.errorprone/error_prone_annotations@2.50.0",
       "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/com.google.firebase/firebase-analytics@24.0.0",
+      "dependsOn": [
+        "pkg:maven/com.google.android.gms/play-services-measurement-api@24.0.0",
+        "pkg:maven/com.google.android.gms/play-services-measurement-sdk@24.0.0",
+        "pkg:maven/com.google.android.gms/play-services-measurement@24.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:maven/com.google.firebase/firebase-annotations@18.0.0",
+      "dependsOn": [
+        "pkg:maven/javax.inject/javax.inject@1"
+      ]
+    },
+    {
+      "ref": "pkg:maven/com.google.firebase/firebase-bom@35.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/com.google.firebase/firebase-common@23.0.0",
+      "dependsOn": [
+        "pkg:maven/androidx.annotation/annotation@1.8.1",
+        "pkg:maven/androidx.concurrent/concurrent-futures@1.1.0",
+        "pkg:maven/androidx.datastore/datastore-preferences@1.1.7",
+        "pkg:maven/com.google.android.gms/play-services-basement@18.9.0",
+        "pkg:maven/com.google.android.gms/play-services-tasks@18.4.0",
+        "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-play-services@1.10.2"
+      ]
+    },
+    {
+      "ref": "pkg:maven/com.google.firebase/firebase-components@20.0.0",
+      "dependsOn": [
+        "pkg:maven/androidx.annotation/annotation@1.8.1"
+      ]
+    },
+    {
+      "ref": "pkg:maven/com.google.firebase/firebase-installations-interop@18.0.0",
+      "dependsOn": [
+        "pkg:maven/com.google.android.gms/play-services-tasks@18.4.0",
+        "pkg:maven/com.google.firebase/firebase-annotations@18.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:maven/com.google.firebase/firebase-installations@20.0.0",
+      "dependsOn": [
+        "pkg:maven/androidx.datastore/datastore-preferences@1.1.7",
+        "pkg:maven/com.google.android.gms/play-services-tasks@18.4.0",
+        "pkg:maven/com.google.firebase/firebase-annotations@18.0.0",
+        "pkg:maven/com.google.firebase/firebase-common@23.0.0",
+        "pkg:maven/com.google.firebase/firebase-components@20.0.0",
+        "pkg:maven/com.google.firebase/firebase-installations-interop@18.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:maven/com.google.firebase/firebase-measurement-connector@19.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/com.google.guava/failureaccess@1.0.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/com.google.guava/guava@33.7.2-android",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/com.google.j2objc/j2objc-annotations@3.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/com.squareup.okio/okio-jvm@3.4.0",
+      "dependsOn": [
+        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-jdk8@1.8.0"
+      ]
+    },
+    {
+      "ref": "pkg:maven/com.squareup.okio/okio@3.4.0",
+      "dependsOn": [
+        "pkg:maven/com.squareup.okio/okio-jvm@3.4.0"
+      ]
     },
     {
       "ref": "pkg:maven/io.flutter/arm64_v8a_debug@1.0.0-4d35714800b9266b6693a58e1225ecd7e9e45ed7",
@@ -2662,6 +3988,20 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:maven/javax.inject/javax.inject@1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/org.jetbrains.kotlin/kotlin-android-extensions-runtime@1.9.22",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/org.jetbrains.kotlin/kotlin-parcelize-runtime@1.9.22",
+      "dependsOn": [
+        "pkg:maven/org.jetbrains.kotlin/kotlin-android-extensions-runtime@1.9.22"
+      ]
+    },
+    {
       "ref": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-common@2.4.20",
       "dependsOn": [
         "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.4.20"
@@ -2690,6 +4030,12 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.10.2",
+      "dependsOn": [
+        "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.10.2"
+      ]
+    },
+    {
       "ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.7.1",
       "dependsOn": [
         "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-jdk8@1.8.20",
@@ -2697,18 +4043,18 @@
       ]
     },
     {
-      "ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.9.0",
-      "dependsOn": [
-        "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.9.0"
-      ]
+      "ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-bom@1.10.2",
+      "dependsOn": []
     },
     {
       "ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-bom@1.7.1",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-bom@1.9.0",
-      "dependsOn": []
+      "ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.10.2",
+      "dependsOn": [
+        "pkg:maven/org.jetbrains/annotations@23.0.0"
+      ]
     },
     {
       "ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.7.1",
@@ -2718,9 +4064,9 @@
       ]
     },
     {
-      "ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.9.0",
+      "ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.10.2",
       "dependsOn": [
-        "pkg:maven/org.jetbrains/annotations@23.0.0"
+        "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.10.2"
       ]
     },
     {
@@ -2730,15 +4076,9 @@
       ]
     },
     {
-      "ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.9.0",
+      "ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-play-services@1.10.2",
       "dependsOn": [
-        "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.9.0"
-      ]
-    },
-    {
-      "ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-play-services@1.9.0",
-      "dependsOn": [
-        "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.9.0"
+        "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.10.2"
       ]
     },
     {
@@ -2747,6 +4087,10 @@
     },
     {
       "ref": "pkg:maven/org.jspecify/jspecify@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/org.jspecify/jspecify@1.0.1",
       "dependsOn": []
     }
   ],

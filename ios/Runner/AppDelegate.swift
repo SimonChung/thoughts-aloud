@@ -1,3 +1,4 @@
+import AppTrackingTransparency
 import Flutter
 import Network
 import UIKit
@@ -15,6 +16,16 @@ import UIKit
   }
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
+    let analytics = FlutterMethodChannel(
+      name: "io.github.simonchung.thoughts_aloud/analytics",
+      binaryMessenger: engineBridge.applicationRegistrar.messenger()
+    )
+    analytics.setMethodCallHandler { call, result in
+      guard call.method == "requestTracking" else { result(FlutterMethodNotImplemented); return }
+      ATTrackingManager.requestTrackingAuthorization { _ in
+        DispatchQueue.main.async { result(nil) }
+      }
+    }
     let language = FlutterMethodChannel(
       name: "io.github.simonchung.thoughts_aloud/language",
       binaryMessenger: engineBridge.applicationRegistrar.messenger()

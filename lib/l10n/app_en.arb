@@ -1,4 +1,7 @@
 {
+  "usageAnalytics": "Share usage statistics",
+  "usageAnalyticsDetail": "Share app usage and approximate location with Google Analytics. Where permitted, a device advertising identifier helps estimate age groups. Card content, recordings and account details are excluded.",
+  "usageAnalyticsError": "Usage statistics are unavailable. Tap to retry.",
   "estimatedSpeechTimestamps": "Estimated speech time",
   "speechTimestamps": "Original speech timestamps",
   "driveRecovery": "Original card deleted. Review your unsynced text.",

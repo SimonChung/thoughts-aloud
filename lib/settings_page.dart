@@ -8,6 +8,7 @@ import 'l10n/l10n.dart';
 import 'network_policy.dart';
 import 'sync/drive_controller.dart';
 import 'sync/drive_settings_page.dart';
+import 'usage_analytics.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key, this.drive, required this.network});
@@ -49,6 +50,7 @@ class SettingsPage extends StatelessWidget {
                             },
                     ),
                   ),
+                  const UsageAnalyticsTile(),
                   if (drive case final controller?)
                     ListTile(
                       leading: const Icon(Icons.cloud_outlined),

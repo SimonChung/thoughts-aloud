@@ -74,6 +74,7 @@ class DriveController extends ChangeNotifier with WidgetsBindingObserver {
   int _generation = 0, _failures = 0;
   bool _again = false;
   Future<void> _initSdk() => _sdk ??= GoogleSignIn.instance.initialize(
+    clientId: Platform.isIOS ? iosDriveClientId : null,
     serverClientId: Platform.isAndroid ? androidAudience : null,
   );
   void emit() {

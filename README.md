@@ -26,6 +26,10 @@
 
 第一次點「開始錄音」時，請允許麥克風權限。若 iOS 顯示語音辨識授權提示，也請允許。App 使用 iOS 提供的裝置端辨識，語言模型由系統管理。若曾拒絕權限，可以到系統「設定」中調整。裝置或語言缺少本機辨識支援時，仍可保留原音並手動填稿。
 
+## 使用統計
+
+Android 與 iOS 使用 Firebase 專案 `thoughtsaloud-1bf3b` 的 Google Analytics。使用者可在「設定 → 分享使用統計」開啟或關閉這台裝置的統計，預設關閉。開啟後，Analytics 可統計活躍使用者、工作階段、App 版本與連線的大致地區。年齡分布取決於裝置識別碼、使用者同意、Google signals 設定及報表門檻。iOS 會在啟用時詢問追蹤權限，使用者可拒絕並繼續分享基本使用統計。錄音、逐字稿、標題與 Google 帳號資料不會加入分析事件。Drive 同步沿用原有 OAuth 專案。
+
 ## 使用行動網路
 
 Google Drive 同步與 Gemini 預設使用 Wi-Fi。在手機上開啟「設定 → 允許使用行動網路」，這兩項功能就可透過行動網路連線。此選擇會保存在這台裝置上。若手機系統限制了「想唸」的行動數據，也需要在系統設定中允許。原音上傳仍依「上傳此裝置的原始錄音」開關決定。
@@ -121,4 +125,4 @@ flutter run
 
 ## 套件清單
 
-[Pub 套件 SBOM](sbom/pub.cdx.json) 與 [Android Gradle 元件 SBOM](sbom/android.cdx.json) 採用 CycloneDX 格式，Pub 元件依鎖檔產生，直接、開發與間接相依關係依 `dart pub deps --json` 核對。Android 清單涵蓋應用與測試組態的 Gradle 解析結果。iOS 原生登入套件依 SwiftPM 鎖檔產生 [Swift 套件 SBOM](sbom/swift.cdx.json)。
+[Pub 套件 SBOM](sbom/pub.cdx.json) 與 [Android Gradle 元件 SBOM](sbom/android.cdx.json) 採用 CycloneDX 格式，Pub 元件依鎖檔產生，直接、開發與間接相依關係依 `dart pub deps --json` 核對。Android 清單涵蓋應用與測試組態的 Gradle 解析結果。iOS 原生登入與 Firebase 套件依 SwiftPM 鎖檔產生 [Swift 套件 SBOM](sbom/swift.cdx.json)。

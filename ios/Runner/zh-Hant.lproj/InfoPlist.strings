@@ -2,3 +2,4 @@
 "CFBundleName" = "想唸";
 "NSMicrophoneUsageDescription" = "使用麥克風錄製語音卡片。";
 "NSSpeechRecognitionUsageDescription" = "在此裝置上將錄音轉為逐字稿。";
+"NSUserTrackingUsageDescription" = "允許 Google Analytics 使用廣告識別碼，估算使用者的整體年齡分布。";

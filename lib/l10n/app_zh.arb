@@ -1,4 +1,7 @@
 {
+  "usageAnalytics": "分享使用統計",
+  "usageAnalyticsDetail": "與 Google Analytics 分享 App 使用情形與大致地區。裝置允許時，會使用廣告識別碼估算年齡分布。統計不包含卡片內容、錄音或帳號資料。",
+  "usageAnalyticsError": "目前無法存取使用統計設定，請點一下重試。",
   "estimatedSpeechTimestamps": "整段語音時間（估計）",
   "speechTimestamps": "原始語音時間戳",
   "driveRecovery": "原卡已刪除，檢視本機尚未同步的文字",

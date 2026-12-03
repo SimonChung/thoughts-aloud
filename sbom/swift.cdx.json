@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:3d7a3cfc-3525-4561-a679-5c7ff7c709f3",
+  "serialNumber": "urn:uuid:04c38103-c418-4b98-b2ec-e285de3b48d9",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-30T01:14:32+00:00",
+    "timestamp": "2026-12-03T14:52:18+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "8d0dab17-3397-4357-83ba-36ce96fbcae5",
+      "bom-ref": "04de1fe4-eb84-4ec9-beca-39a82829fc6c",
       "type": "application",
       "name": ".",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "90cf62eb-bc28-4e61-bbeb-7be154f227ac",
+      "bom-ref": "ae1ddcad-aed5-45b9-a0e6-665f575b6cf0",
       "type": "application",
       "name": "Package.resolved",
       "properties": [
@@ -48,6 +48,57 @@
       ]
     },
     {
+      "bom-ref": "pkg:swift/github.com/firebase/firebase-ios-sdk@13.2.0",
+      "type": "library",
+      "name": "github.com/firebase/firebase-ios-sdk",
+      "version": "13.2.0",
+      "purl": "pkg:swift/github.com/firebase/firebase-ios-sdk@13.2.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/firebase/firebase-ios-sdk@13.2.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "swift"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:swift/github.com/firebase/leveldb@1.22.5",
+      "type": "library",
+      "name": "github.com/firebase/leveldb",
+      "version": "1.22.5",
+      "purl": "pkg:swift/github.com/firebase/leveldb@1.22.5",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/firebase/leveldb@1.22.5"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "swift"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:swift/github.com/firebase/nanopb@2.30910.1",
+      "type": "library",
+      "name": "github.com/firebase/nanopb",
+      "version": "2.30910.1",
+      "purl": "pkg:swift/github.com/firebase/nanopb@2.30910.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/firebase/nanopb@2.30910.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "swift"
+        }
+      ]
+    },
+    {
       "bom-ref": "pkg:swift/github.com/google/GTMAppAuth@6.0.0",
       "type": "library",
       "name": "github.com/google/GTMAppAuth",
@@ -57,6 +108,40 @@
         {
           "name": "aquasecurity:trivy:PkgID",
           "value": "github.com/google/GTMAppAuth@6.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "swift"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:swift/github.com/google/GoogleAppMeasurement@13.2.0",
+      "type": "library",
+      "name": "github.com/google/GoogleAppMeasurement",
+      "version": "13.2.0",
+      "purl": "pkg:swift/github.com/google/GoogleAppMeasurement@13.2.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/google/GoogleAppMeasurement@13.2.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "swift"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:swift/github.com/google/GoogleDataTransport@10.1.1",
+      "type": "library",
+      "name": "github.com/google/GoogleDataTransport",
+      "version": "10.1.1",
+      "purl": "pkg:swift/github.com/google/GoogleDataTransport@10.1.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/google/GoogleDataTransport@10.1.1"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -99,6 +184,23 @@
       ]
     },
     {
+      "bom-ref": "pkg:swift/github.com/google/abseil-cpp-binary@1.2025051202.0",
+      "type": "library",
+      "name": "github.com/google/abseil-cpp-binary",
+      "version": "1.2025051202.0",
+      "purl": "pkg:swift/github.com/google/abseil-cpp-binary@1.2025051202.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/google/abseil-cpp-binary@1.2025051202.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "swift"
+        }
+      ]
+    },
+    {
       "bom-ref": "pkg:swift/github.com/google/app-check@12.1.0",
       "type": "library",
       "name": "github.com/google/app-check",
@@ -108,6 +210,23 @@
         {
           "name": "aquasecurity:trivy:PkgID",
           "value": "github.com/google/app-check@12.1.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "swift"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:swift/github.com/google/grpc-binary@1.83.1",
+      "type": "library",
+      "name": "github.com/google/grpc-binary",
+      "version": "1.83.1",
+      "purl": "pkg:swift/github.com/google/grpc-binary@1.83.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/google/grpc-binary@1.83.1"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -150,6 +269,40 @@
       ]
     },
     {
+      "bom-ref": "pkg:swift/github.com/google/promises@2.4.1",
+      "type": "library",
+      "name": "github.com/google/promises",
+      "version": "2.4.1",
+      "purl": "pkg:swift/github.com/google/promises@2.4.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/google/promises@2.4.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "swift"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:swift/github.com/googleads/google-ads-on-device-conversion-ios-sdk@3.8.0",
+      "type": "library",
+      "name": "github.com/googleads/google-ads-on-device-conversion-ios-sdk",
+      "version": "3.8.0",
+      "purl": "pkg:swift/github.com/googleads/google-ads-on-device-conversion-ios-sdk@3.8.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/googleads/google-ads-on-device-conversion-ios-sdk@3.8.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "swift"
+        }
+      ]
+    },
+    {
       "bom-ref": "pkg:swift/github.com/openid/AppAuth-iOS@3.0.0",
       "type": "library",
       "name": "github.com/openid/AppAuth-iOS",
@@ -169,25 +322,54 @@
   ],
   "dependencies": [
     {
-      "ref": "8d0dab17-3397-4357-83ba-36ce96fbcae5",
+      "ref": "04de1fe4-eb84-4ec9-beca-39a82829fc6c",
       "dependsOn": [
-        "90cf62eb-bc28-4e61-bbeb-7be154f227ac"
+        "ae1ddcad-aed5-45b9-a0e6-665f575b6cf0"
       ]
     },
     {
-      "ref": "90cf62eb-bc28-4e61-bbeb-7be154f227ac",
+      "ref": "ae1ddcad-aed5-45b9-a0e6-665f575b6cf0",
       "dependsOn": [
+        "pkg:swift/github.com/firebase/firebase-ios-sdk@13.2.0",
+        "pkg:swift/github.com/firebase/leveldb@1.22.5",
+        "pkg:swift/github.com/firebase/nanopb@2.30910.1",
         "pkg:swift/github.com/google/GTMAppAuth@6.0.0",
+        "pkg:swift/github.com/google/GoogleAppMeasurement@13.2.0",
+        "pkg:swift/github.com/google/GoogleDataTransport@10.1.1",
         "pkg:swift/github.com/google/GoogleSignIn-iOS@10.1.0",
         "pkg:swift/github.com/google/GoogleUtilities@8.1.5",
+        "pkg:swift/github.com/google/abseil-cpp-binary@1.2025051202.0",
         "pkg:swift/github.com/google/app-check@12.1.0",
+        "pkg:swift/github.com/google/grpc-binary@1.83.1",
         "pkg:swift/github.com/google/gtm-session-fetcher@5.3.1",
         "pkg:swift/github.com/google/interop-ios-for-google-sdks@101.0.0",
+        "pkg:swift/github.com/google/promises@2.4.1",
+        "pkg:swift/github.com/googleads/google-ads-on-device-conversion-ios-sdk@3.8.0",
         "pkg:swift/github.com/openid/AppAuth-iOS@3.0.0"
       ]
     },
     {
+      "ref": "pkg:swift/github.com/firebase/firebase-ios-sdk@13.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:swift/github.com/firebase/leveldb@1.22.5",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:swift/github.com/firebase/nanopb@2.30910.1",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:swift/github.com/google/GTMAppAuth@6.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:swift/github.com/google/GoogleAppMeasurement@13.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:swift/github.com/google/GoogleDataTransport@10.1.1",
       "dependsOn": []
     },
     {
@@ -199,7 +381,15 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:swift/github.com/google/abseil-cpp-binary@1.2025051202.0",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:swift/github.com/google/app-check@12.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:swift/github.com/google/grpc-binary@1.83.1",
       "dependsOn": []
     },
     {
@@ -208,6 +398,14 @@
     },
     {
       "ref": "pkg:swift/github.com/google/interop-ios-for-google-sdks@101.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:swift/github.com/google/promises@2.4.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:swift/github.com/googleads/google-ads-on-device-conversion-ios-sdk@3.8.0",
       "dependsOn": []
     },
     {

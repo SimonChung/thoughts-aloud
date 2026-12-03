@@ -10,6 +10,9 @@ import '../network_policy.dart';
 import 'card_revision.dart';
 
 const driveScope = 'https://www.googleapis.com/auth/drive.appdata';
+// Drive grants belong to the original OAuth project on both platforms.
+const iosDriveClientId =
+    '953237221809-ofmhfjbkgmcoctfivnu08e5qt2ks8i0t.apps.googleusercontent.com';
 const androidAudience =
     '953237221809-fvjl4i7s3tkus33j1s4ubfc3796fa09j.apps.googleusercontent.com';
 
