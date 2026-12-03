@@ -6,6 +6,7 @@ import android.media.MediaPlayer
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import io.flutter.plugin.common.StandardMethodCodec
 import java.io.File
 import java.util.UUID
 
@@ -22,6 +23,24 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        val messenger = flutterEngine.dartExecutor.binaryMessenger
+        val languagePrefs = getSharedPreferences("app-language", MODE_PRIVATE)
+        MethodChannel(
+            messenger, "io.github.simonchung.thoughts_aloud/language",
+            StandardMethodCodec.INSTANCE, messenger.makeBackgroundTaskQueue()
+        ).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "read" -> result.success(languagePrefs.getString("locale", null))
+                "write" -> {
+                    if (languagePrefs.edit().putString("locale", call.arguments as String?).commit()) {
+                        result.success(null)
+                    } else {
+                        result.error("storage", "Could not save app language", null)
+                    }
+                }
+                else -> result.notImplemented()
+            }
+        }
         network = CloudNetwork(this, flutterEngine.dartExecutor.binaryMessenger)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger,
             "io.github.simonchung.thoughts_aloud/gemini-settings").setMethodCallHandler(GeminiSettingsStore(this))

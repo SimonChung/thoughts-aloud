@@ -15,6 +15,19 @@ import UIKit
   }
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
+    let language = FlutterMethodChannel(
+      name: "io.github.simonchung.thoughts_aloud/language",
+      binaryMessenger: engineBridge.applicationRegistrar.messenger()
+    )
+    language.setMethodCallHandler { call, result in
+      switch call.method {
+      case "read": result(UserDefaults.standard.string(forKey: "appLanguage"))
+      case "write":
+        UserDefaults.standard.set(call.arguments as? String, forKey: "appLanguage")
+        result(nil)
+      default: result(FlutterMethodNotImplemented)
+      }
+    }
     registerNetwork(messenger: engineBridge.applicationRegistrar.messenger())
     GeminiSettingsStore.register(messenger: engineBridge.applicationRegistrar.messenger())
     voice = VoiceMedia(messenger: engineBridge.applicationRegistrar.messenger())

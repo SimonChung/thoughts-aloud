@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'app_language.dart';
 import 'appearance.dart';
 import 'gemini_api.dart';
 import 'gemini_settings.dart';
@@ -24,6 +25,7 @@ class SettingsPage extends StatelessWidget {
             Expanded(
               child: ListView(
                 children: [
+                  const _LanguageTile(),
                   ListenableBuilder(
                     listenable: network,
                     builder: (context, _) => SwitchListTile(
@@ -76,6 +78,57 @@ class SettingsPage extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _LanguageTile extends StatelessWidget {
+  const _LanguageTile();
+
+  @override
+  Widget build(BuildContext context) {
+    final language = LanguageScope.of(context);
+    final s = context.l10n;
+    final change = language.onChanged;
+    return ListTile(
+      leading: const Icon(Icons.language),
+      title: Text(s.appLanguage),
+      subtitle: Text(language.selected.label(s)),
+      trailing: const Icon(Icons.arrow_drop_down),
+      onTap: change == null
+          ? null
+          : () async {
+              final choice = await showDialog<AppLanguage>(
+                context: context,
+                builder: (dialogContext) {
+                  final strings = dialogContext.l10n;
+                  return SimpleDialog(
+                    title: Text(strings.appLanguage),
+                    children: [
+                      for (final option in AppLanguage.values)
+                        ListTile(
+                          title: Text(option.label(strings)),
+                          selected: option == language.selected,
+                          trailing: option == language.selected
+                              ? const Icon(Icons.check)
+                              : null,
+                          onTap: () => Navigator.pop(dialogContext, option),
+                        ),
+                    ],
+                  );
+                },
+              );
+              if (choice == null || !context.mounted) return;
+              try {
+                await change(choice);
+              } catch (_) {
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(context.l10n.languageSaveError)),
+                  );
+                }
+              }
+            },
     );
   }
 }

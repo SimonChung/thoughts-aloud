@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:thoughts_aloud/app_language.dart';
 import 'package:thoughts_aloud/l10n/l10n.dart';
 import 'package:thoughts_aloud/main.dart';
 import 'package:thoughts_aloud/network_policy.dart';
@@ -164,7 +166,11 @@ Future<void> launch(
     };
   });
   await tester.pumpWidget(
-    ThoughtsAloudApp(store: store ?? MemoryStore(), geminiApi: geminiApi),
+    ThoughtsAloudApp(
+      store: store ?? MemoryStore(),
+      geminiApi: geminiApi,
+      initialLanguage: await AppLanguage.load(),
+    ),
   );
   await tester.pumpAndSettle();
 }
@@ -214,6 +220,68 @@ class FakeGemini extends Fake implements GeminiApi {
 }
 
 void main() {
+  testWidgets('介面語言可立即切換、重啟保留，並可恢復跟隨系統', (tester) async {
+    String? saved;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      languageChannel,
+      (call) async {
+        if (call.method == 'read') return saved;
+        saved = call.arguments as String?;
+        return null;
+      },
+    );
+    await launch(tester, size: const Size(320, 568), scale: 2);
+    await tap(tester, find.byTooltip('設定'));
+    expect(find.text('跟隨系統'), findsOneWidget);
+    await tap(tester, find.text('介面語言'));
+    await tap(tester, find.text('English'));
+    expect(saved, 'en');
+    expect(find.text('Settings'), findsOneWidget);
+    expect(find.text('English'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    await launch(tester, locale: const Locale('zh', 'TW'));
+    expect(find.text('My cards'), findsOneWidget);
+    tester.platformDispatcher.localesTestValue = [const Locale('en')];
+    await tester.pumpAndSettle();
+    await tap(tester, find.byTooltip('Settings'));
+    await tap(tester, find.text('App language'));
+    await tap(tester, find.text('繁體中文'));
+    expect(saved, 'zh-Hant');
+    expect(find.text('設定'), findsOneWidget);
+    await tap(tester, find.text('介面語言'));
+    await tap(tester, find.text('跟隨系統'));
+    expect(saved, isNull);
+    expect(find.text('Follow system'), findsOneWidget);
+    tester.platformDispatcher.localesTestValue = [const Locale('zh', 'TW')];
+    await tester.pumpAndSettle();
+    expect(find.text('跟隨系統'), findsOneWidget);
+  });
+
+  testWidgets('未知語言會跟隨系統，儲存失敗時保留原選擇並可重試', (tester) async {
+    var failWrite = true;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      languageChannel,
+      (call) async {
+        if (call.method == 'read') return 'unknown';
+        if (failWrite) throw PlatformException(code: 'storage');
+        return null;
+      },
+    );
+    await launch(tester, locale: const Locale('en'));
+    await tap(tester, find.byTooltip('Settings'));
+    await tap(tester, find.text('App language'));
+    await tap(tester, find.text('繁體中文'));
+    expect(find.text('Follow system'), findsOneWidget);
+    expect(
+      find.text('Couldn’t save the language setting. Try again.'),
+      findsOneWidget,
+    );
+    failWrite = false;
+    await tap(tester, find.text('App language'));
+    await tap(tester, find.text('繁體中文'));
+    expect(find.text('設定'), findsOneWidget);
+  });
+
   testWidgets('行動網路設定預設關閉，變更後重新開啟仍生效', (tester) async {
     var saved = false;
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
