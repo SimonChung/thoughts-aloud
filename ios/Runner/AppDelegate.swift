@@ -28,10 +28,35 @@ import UIKit
       default: result(FlutterMethodNotImplemented)
       }
     }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "TranscriptShare") {
+      registerShare(registrar: registrar)
+    }
     registerNetwork(messenger: engineBridge.applicationRegistrar.messenger())
     GeminiSettingsStore.register(messenger: engineBridge.applicationRegistrar.messenger())
     voice = VoiceMedia(messenger: engineBridge.applicationRegistrar.messenger())
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+  }
+
+  private func registerShare(registrar: FlutterPluginRegistrar) {
+    let channel = FlutterMethodChannel(
+      name: "io.github.simonchung.thoughts_aloud/share", binaryMessenger: registrar.messenger()
+    )
+    channel.setMethodCallHandler { call, result in
+      guard call.method == "shareText" else { result(FlutterMethodNotImplemented); return }
+      guard let args = call.arguments as? [String: Any], let text = args["text"] as? String,
+            let x = args["x"] as? CGFloat, let y = args["y"] as? CGFloat,
+            let presenter = registrar.viewController, presenter.viewIfLoaded?.window != nil,
+            presenter.presentedViewController == nil else {
+        result(FlutterError(code: "share", message: "Share sheet unavailable", details: nil))
+        return
+      }
+      let sheet = UIActivityViewController(activityItems: [text], applicationActivities: nil)
+      if let popover = sheet.popoverPresentationController {
+        popover.sourceView = presenter.view
+        popover.sourceRect = CGRect(x: x, y: y, width: 1, height: 1)
+      }
+      presenter.present(sheet, animated: true) { result(nil) }
+    }
   }
 
   private func registerNetwork(messenger: FlutterBinaryMessenger) {

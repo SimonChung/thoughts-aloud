@@ -1,6 +1,7 @@
 package io.github.simonchung.thoughts_aloud
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.MediaPlayer
 import io.flutter.embedding.android.FlutterActivity
@@ -24,6 +25,22 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
+        MethodChannel(messenger, "io.github.simonchung.thoughts_aloud/share").setMethodCallHandler { call, result ->
+            if (call.method != "shareText") {
+                result.notImplemented()
+                return@setMethodCallHandler
+            }
+            try {
+                val send = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_TEXT, requireNotNull(call.argument<String>("text")))
+                }
+                startActivity(Intent.createChooser(send, null))
+                result.success(null)
+            } catch (e: RuntimeException) {
+                result.error("share", e.localizedMessage, null)
+            }
+        }
         val languagePrefs = getSharedPreferences("app-language", MODE_PRIVATE)
         MethodChannel(
             messenger, "io.github.simonchung.thoughts_aloud/language",

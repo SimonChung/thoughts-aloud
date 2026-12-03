@@ -44,6 +44,8 @@
   "allCards": "全部",
   "savedCards": "收藏",
   "archivedCards": "已封存",
+  "shareTranscript": "分享逐字稿",
+  "shareError": "無法開啟分享選單，請再試一次。",
   "cardActions": "卡片操作",
   "archiveCard": "封存卡片",
   "editTranscript": "編輯逐字稿",

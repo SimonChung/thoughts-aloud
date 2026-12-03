@@ -497,15 +497,15 @@ void main() {
     expect(find.text('≈ 00:00.500   你好\n00:01.200   世界'), findsOneWidget);
   });
 
-  testWidgets('卡片詳情的四個操作集中在同一選單，窄螢幕放大字級仍能選取', (tester) async {
+  testWidgets('卡片詳情的五個操作集中在同一選單，窄螢幕放大字級仍能選取', (tester) async {
     await launch(tester, size: const Size(320, 568), scale: 2);
     final card = find.text('把散步留在行事曆裡');
     await tester.scrollUntilVisible(card, 200);
     await tap(tester, card);
     expect(find.text('封存卡片'), findsNothing);
     await tap(tester, find.byTooltip('卡片操作'));
-    expect(find.byType(MenuItemButton), findsNWidgets(4));
-    for (final label in ['編輯卡片', '加入收藏', '封存卡片', '刪除卡片']) {
+    expect(find.byType(MenuItemButton), findsNWidgets(5));
+    for (final label in ['編輯卡片', '分享逐字稿', '加入收藏', '封存卡片', '刪除卡片']) {
       expect(find.widgetWithText(MenuItemButton, label), findsOneWidget);
     }
     await tap(tester, find.widgetWithText(MenuItemButton, '加入收藏'));
@@ -518,6 +518,48 @@ void main() {
     expect(find.byType(MenuItemButton), findsNothing);
     expect(find.byTooltip('卡片操作'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('分享編輯後的標題和多行逐字稿，空白逐字稿無法分享', (tester) async {
+    final store = MemoryStore();
+    await store.save(
+      VoiceDraft('share', '/share/voice.wav'),
+      (title: '分享測試', transcript: ''),
+      DateTime(2026),
+      5,
+    );
+    await launch(tester, store: store);
+    final shared = <MethodCall>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('io.github.simonchung.thoughts_aloud/share'),
+      (call) async {
+        shared.add(call);
+        return null;
+      },
+    );
+    await tap(tester, find.text('分享測試'));
+    await openCardActions(tester);
+    expect(
+      tester
+          .widget<MenuItemButton>(find.widgetWithText(MenuItemButton, '分享逐字稿'))
+          .onPressed,
+      isNull,
+    );
+    await tap(tester, find.widgetWithText(MenuItemButton, '編輯卡片'));
+    await tester.enterText(find.byType(TextFormField).first, '新標題');
+    await tester.enterText(
+      find.byType(TextFormField).last,
+      '第一行\nSecond line 🎙️',
+    );
+    await tap(tester, find.text('儲存變更'));
+    await chooseCardAction(tester, '分享逐字稿');
+    expect(shared.single.method, 'shareText');
+    expect(shared.single.arguments, {
+      'text': '新標題\n\n第一行\nSecond line 🎙️',
+      'x': isA<double>(),
+      'y': isA<double>(),
+    });
+    expect(find.byTooltip('卡片操作'), findsOneWidget);
   });
 
   testWidgets('編輯已收藏的錄音卡可以取消、驗證標題、重試並依新逐字稿搜尋', (tester) async {

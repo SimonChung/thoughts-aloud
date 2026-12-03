@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'appearance.dart';
@@ -27,6 +28,10 @@ class DetailPage extends StatefulWidget {
 }
 
 class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
+  static const shareChannel = MethodChannel(
+    'io.github.simonchung.thoughts_aloud/share',
+  );
+  final actionsButtonKey = GlobalKey();
   Timer? timer;
   int position = 0;
   int positionMs = 0;
@@ -266,7 +271,25 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
     }
   }
 
-  Widget cardActions(VoiceCard card) {
+  Future<void> shareTranscript(CardText text) async {
+    final button =
+        actionsButtonKey.currentContext!.findRenderObject() as RenderBox;
+    final origin = button.localToGlobal(button.size.center(Offset.zero));
+    try {
+      await shareChannel.invokeMethod<void>('shareText', {
+        'text': '${text.title}\n\n${text.transcript}',
+        'x': origin.dx,
+        'y': origin.dy,
+      });
+    } on PlatformException {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(context.l10n.shareError)));
+      }
+    }
+  }
+
+  Widget cardActions(VoiceCard card, CardText text) {
     final strings = context.l10n;
     final library = widget.library;
     final busy = library.saving(card);
@@ -281,6 +304,7 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
           if (!didPop && controller.isOpen) controller.close();
         },
         child: IconButton(
+          key: actionsButtonKey,
           tooltip: strings.cardActions,
           icon: const Icon(Icons.more_vert),
           onPressed: busy
@@ -295,6 +319,13 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
           leadingIcon: const Icon(Icons.edit_outlined),
           onPressed: busy ? null : () => openEditor(card),
           child: Text(strings.editSavedCard),
+        ),
+        MenuItemButton(
+          leadingIcon: const Icon(Icons.share_outlined),
+          onPressed: busy || text.transcript.trim().isEmpty
+              ? null
+              : () => shareTranscript(text),
+          child: Text(strings.shareTranscript),
         ),
         MenuItemButton(
           leadingIcon: Icon(saved ? Icons.bookmark : Icons.bookmark_outline),
@@ -375,7 +406,7 @@ class _DetailPageState extends State<DetailPage> with WidgetsBindingObserver {
                 PageBar(
                   strings.voiceCard,
                   onBack: () => Navigator.pop(context),
-                  trailing: cardActions(card),
+                  trailing: cardActions(card, text),
                 ),
                 Expanded(
                   child: PageSections(

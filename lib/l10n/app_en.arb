@@ -59,6 +59,8 @@
   "allCards": "All",
   "savedCards": "Saved",
   "archivedCards": "Archived",
+  "shareTranscript": "Share transcript",
+  "shareError": "Couldn’t open the share sheet. Please try again.",
   "cardActions": "Card actions",
   "archiveCard": "Archive card",
   "editTranscript": "Edit transcript",
